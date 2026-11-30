@@ -374,6 +374,15 @@ dec-reasoner/
 - The project is designed to demonstrate the DEC model, not to replace a
   general-purpose RDF store.
 
+## Efficiency evaluation
+
+The 1.0 release has been evaluated for efficiency and correctness on datasets of Renaissance paintings extracted from Wikidata, in three sizes, with 80 seeded test cases, on four RDFS/OWL engines (RDFS, OWL Micro, OWL Mini, OWL Full) and three configurations. The report covers naive measurements, measurements with the improved infrastructure, and measurements with a dataset optimized by slicing.
+
+- Full report: [`evaluation/evaluation-dec-1.0.md`](evaluation/evaluation-dec-1.0.md)
+- Evaluation folder: [`evaluation/`](evaluation/); to reproduce the measurements, see [`evaluation/README.md`](evaluation/README.md)
+
+Draft: this document is not in its final form and will be revised.
+
 ## Related projects
 
 - DEC live demonstrator: <https://w3id.org/conjectures/dec>

@@ -1,3 +1,5 @@
+*Draft — not in final form; this document will be revised.*
+
 # Evaluation of the DEC 1.0 reasoner: correctness and usability
 
 This document reports in full the evaluation of the DEC 1.0 reasoner, the reference implementation of DEC (doxastic-epistemic-conjectural) worlds on Apache Jena and Fuseki (`DEC/dec-graphs`, jar `dec-1.0.0.jar`, Jena 4.8.0). Every number below comes from the measurement files of the reproducibility package in this folder ([data/](data/), [scripts/](scripts/), [queries/](queries/), [README.md](README.md); Section 10); nothing was estimated.
