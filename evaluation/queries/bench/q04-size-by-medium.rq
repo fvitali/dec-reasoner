@@ -1,0 +1,15 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Traditional analysis: count, mean area and largest side of the paintings with known size, by medium and support.
+SELECT ?mediumLabel ?supportLabel (COUNT(?p) AS ?paintings) (AVG(?area) AS ?meanAreaSqCm) (MAX(?h) AS ?maxHeightCm)
+WHERE {
+  ?p a ex:Painting ; ex:primaryMedium ?medium ; ex:support ?support ; ex:areaSqCm ?area ; ex:heightCm ?h .
+  ?medium rdfs:label ?mediumLabel .
+  ?support rdfs:label ?supportLabel .
+}
+GROUP BY ?mediumLabel ?supportLabel
+ORDER BY DESC(?paintings)

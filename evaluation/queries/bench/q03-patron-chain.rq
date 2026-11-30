@@ -1,0 +1,19 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Traditional analysis: chain patron -> commissioned work -> main author -> teacher -> holding institution -> city -> country
+# (ex:commissioned and ex:authorOf are derived by owl:inverseOf).
+SELECT ?patronLabel ?workLabel ?authorLabel ?teacherLabel ?holderLabel ?cityLabel ?countryLabel
+WHERE {
+  ?patron ex:commissioned ?work ; rdfs:label ?patronLabel .
+  ?work rdfs:label ?workLabel ; ex:mainAuthor ?author ; ex:heldBy ?holder .
+  ?author rdfs:label ?authorLabel .
+  OPTIONAL { ?author ex:pupilOf ?teacher . ?teacher rdfs:label ?teacherLabel }
+  ?holder rdfs:label ?holderLabel ; ex:locatedIn ?city .
+  ?city rdfs:label ?cityLabel ; ex:inCountry ?country .
+  ?country rdfs:label ?countryLabel .
+}
+ORDER BY ?patronLabel ?workLabel

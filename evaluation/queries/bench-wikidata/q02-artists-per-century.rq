@@ -1,0 +1,15 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Traditional analysis: painters per century of birth, with the number of paintings that have them as main author (as in E05-T014b).
+SELECT ?century (COUNT(DISTINCT ?artist) AS ?artists) (COUNT(DISTINCT ?p) AS ?paintings)
+WHERE {
+  ?artist a ex:Painter ; ex:birthYear ?born .
+  BIND (FLOOR(?born / 100) + 1 AS ?century)
+  OPTIONAL { ?p ex:mainAuthor ?artist }
+}
+GROUP BY ?century
+ORDER BY ?century

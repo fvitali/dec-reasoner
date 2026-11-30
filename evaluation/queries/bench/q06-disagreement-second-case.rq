@@ -1,0 +1,17 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Epistemic analysis: disagreement between specific pairs of worlds on other disputed values
+# (sitter of the Mona Lisa against reality, commissioner of the Tempest, date of the Primavera).
+SELECT ?a ?b ?disagree
+WHERE {
+  VALUES (?a ?b) {
+    (ex:ML_SitterIsabellaAragon dec:reality)
+    (ex:Tempest_Contarini ex:Tempest_Vendramin)
+    (ex:Prim_Date1477 ex:Prim_Date1482)
+  }
+  BIND (EXISTS { ?a dec:disagreesWith ?b } AS ?disagree)
+}

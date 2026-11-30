@@ -1,0 +1,15 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Epistemic analysis: who holds which opinion on the Salvator Mundi (any property), read inside each world,
+# and whether the world is delusional.
+SELECT ?believer ?world ?property ?value (EXISTS { ?world a dec:delusionalWorld } AS ?delusional)
+WHERE {
+  ?claim ex:aboutWork ex:SalvatorMundi ; ex:aboutProperty ?property ; ex:inWorld ?world .
+  ?believer ex:believes ?world .
+  OPTIONAL { GRAPH ?world { ex:SalvatorMundi ?property ?value } }
+}
+ORDER BY ?world ?property ?believer

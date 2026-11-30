@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MIT
+     Only resolves the libraries that the DEC reasoner 1.0 needs at run time (same versions as dec-graphs/pom.xml, plus the Log4j 2.20.0
+     binding that Fuseki 4.8.0 needs to start). Used by `./run.sh setup option` to write lib/classpath.txt; nothing is built from here. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.w3id.conjectures</groupId>
+  <artifactId>dec-eval-deps</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <dependencyManagement><dependencies>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>1.7.36</version></dependency>
+  </dependencies></dependencyManagement>
+  <dependencies>
+    <dependency><groupId>org.apache.jena</groupId><artifactId>jena-core</artifactId><version>4.8.0</version></dependency>
+    <dependency><groupId>org.apache.jena</groupId><artifactId>jena-arq</artifactId><version>4.8.0</version></dependency>
+    <dependency><groupId>org.apache.jena</groupId><artifactId>jena-fuseki-main</artifactId><version>4.8.0</version></dependency>
+    <dependency><groupId>org.apache.jena</groupId><artifactId>jena-tdb2</artifactId><version>4.8.0</version></dependency>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>2.20.0</version></dependency>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>2.20.0</version></dependency>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-slf4j2-impl</artifactId><version>2.20.0</version></dependency>
+  </dependencies>
+</project>

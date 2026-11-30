@@ -1,0 +1,14 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Epistemic analysis: delusional worlds (worlds that disagree with reality) with the work their claim is about (the claim carries ex:inWorld and ex:aboutWork).
+SELECT ?world ?label ?work
+WHERE {
+  ?world a dec:delusionalWorld .
+  OPTIONAL { ?world rdfs:label ?label }
+  OPTIONAL { ?claim ex:inWorld ?world ; ex:aboutWork ?work }
+}
+ORDER BY ?world ?work
