@@ -1,5 +1,3 @@
-*Draft — not in final form; this document will be revised.*
-
 # Evaluation of the DEC 1.0 reasoner: correctness and usability
 
 This document reports in full the evaluation of the DEC 1.0 reasoner, the reference implementation of DEC (doxastic-epistemic-conjectural) worlds on Apache Jena and Fuseki (`DEC/dec-graphs`, jar `dec-1.0.0.jar`, Jena 4.8.0). Every number below comes from the measurement files of the reproducibility package in this folder ([data/](data/), [scripts/](scripts/), [queries/](queries/), [README.md](README.md); Section 10); nothing was estimated.
@@ -128,19 +126,7 @@ The hand slicing combines four well-known ideas. All references below were check
 - **Partitioned reasoning with replicated schema.** WebPIE (Urbani, Kotoulas, Maassen, van Harmelen, Bal 2012; conference version ESWC 2010 with a different title) materialises RDFS and OWL-Horst closure with MapReduce by partitioning instance data and replicating the small schema on every node; Weaver and Hendler (2009) show that with the ontology replicated, the RDFS closure of arbitrary partitions is computed without communication and the union equals the global closure; Soma and Prasanna (2008) compare rule and data partitioning for OWL rule reasoning, the latter with the schema on every node. Our slices are data partitions with a replicated schema module, with the additional requirement that a slice be closed under the comparisons between worlds.
 - **Contexts and slicing.** DEC worlds are contexts in the sense of Ghidini and Giunchiglia (2001), locality plus compatibility; the shared world replicated in each slice plays the role of the general context inherited along coverage in Serafini and Homola (2012). Weiser (1984; first version ICSE 1981) gives the name and the correctness criterion of a slice: the same behaviour as the whole on the chosen criterion.
 
-References:
-
-- P. Christen. A Survey of Indexing Techniques for Scalable Record Linkage and Deduplication. *IEEE TKDE* 24(9):1537-1555, 2012. doi:10.1109/TKDE.2011.127
-- G. Papadakis, D. Skoutas, E. Thanos, T. Palpanas. Blocking and Filtering Techniques for Entity Resolution: A Survey. *ACM Computing Surveys* 53(2), art. 31, 2020. doi:10.1145/3377455
-- V. Lifschitz, H. Turner. Splitting a Logic Program. *ICLP 1994*, MIT Press, pp. 23-37.
-- B. Cuenca Grau, I. Horrocks, Y. Kazakov, U. Sattler. Modular Reuse of Ontologies: Theory and Practice. *JAIR* 31:273-318, 2008. doi:10.1613/jair.2375
-- H. Stuckenschmidt, M. Klein. Structure-Based Partitioning of Large Concept Hierarchies. *ISWC 2004*, LNCS 3298, pp. 289-303. doi:10.1007/978-3-540-30475-3_21
-- J. Urbani, S. Kotoulas, J. Maassen, F. van Harmelen, H. Bal. WebPIE: A Web-scale Parallel Inference Engine using MapReduce. *J. Web Semantics* 10:59-75, 2012. doi:10.1016/j.websem.2011.05.004
-- J. Weaver, J. A. Hendler. Parallel Materialization of the Finite RDFS Closure for Hundreds of Millions of Triples. *ISWC 2009*, LNCS 5823, pp. 682-697. doi:10.1007/978-3-642-04930-9_43
-- R. Soma, V. K. Prasanna. Parallel Inferencing for OWL Knowledge Bases. *ICPP 2008*, IEEE, pp. 75-82. doi:10.1109/ICPP.2008.64
-- C. Ghidini, F. Giunchiglia. Local Models Semantics, or Contextual Reasoning = Locality + Compatibility. *Artificial Intelligence* 127(2):221-259, 2001. doi:10.1016/S0004-3702(01)00064-9
-- L. Serafini, M. Homola. Contextualized Knowledge Repositories for the Semantic Web. *J. Web Semantics* 12-13:64-87, 2012. doi:10.1016/j.websem.2011.12.003
-- M. Weiser. Program Slicing. *IEEE TSE* SE-10(4):352-357, 1984. doi:10.1109/TSE.1984.5010248
+The full bibliographic entries are in the References section at the end of this document.
 
 ## 7. Results
 
@@ -431,3 +417,21 @@ This document and its reproducibility package are published together in the `eva
 - Java: `JAVA_HOME` defaults to Temurin 24 in `run-t005p.sh`; Java 11 or later is required by DEC 1.0.
 
 **Limits.** One repetition for groups 2 and 3 and for the fifth measure (three for the fourth); a machine with other processes running; group 1 mixes two rounds with different caps; the sliced results depend on hand-written slicing rules.
+
+## References
+
+All the works below are cited in the text (Section 6).
+
+### Cited
+
+- Peter Christen. A Survey of Indexing Techniques for Scalable Record Linkage and Deduplication. *IEEE TKDE* 24(9):1537–1555, 2012. [doi:10.1109/TKDE.2011.127](https://doi.org/10.1109/TKDE.2011.127)
+- George Papadakis, Dimitrios Skoutas, Emmanouil Thanos, Themis Palpanas. Blocking and Filtering Techniques for Entity Resolution: A Survey. *ACM Computing Surveys* 53(2), Article 31, 2020. [doi:10.1145/3377455](https://doi.org/10.1145/3377455)
+- Vladimir Lifschitz, Hudson Turner. Splitting a Logic Program. *ICLP 1994*, MIT Press, pp. 23–37.
+- Bernardo Cuenca Grau, Ian Horrocks, Yevgeny Kazakov, Ulrike Sattler. Modular Reuse of Ontologies: Theory and Practice. *JAIR* 31:273–318, 2008. [doi:10.1613/jair.2375](https://doi.org/10.1613/jair.2375)
+- Jesse Weaver, James A. Hendler. Parallel Materialization of the Finite RDFS Closure for Hundreds of Millions of Triples. *ISWC 2009*, LNCS 5823, pp. 682–697. [doi:10.1007/978-3-642-04930-9_43](https://doi.org/10.1007/978-3-642-04930-9_43)
+- Jacopo Urbani, Spyros Kotoulas, Jason Maassen, Frank van Harmelen, Henri Bal. WebPIE: A Web-scale Parallel Inference Engine using MapReduce. *Journal of Web Semantics* 10:59–75, 2012. [doi:10.1016/j.websem.2011.05.004](https://doi.org/10.1016/j.websem.2011.05.004)
+- Heiner Stuckenschmidt, Michel Klein. Structure-Based Partitioning of Large Concept Hierarchies. *ISWC 2004*, LNCS 3298, pp. 289–303. [doi:10.1007/978-3-540-30475-3_21](https://doi.org/10.1007/978-3-540-30475-3_21)
+- Ramakrishna Soma, Viktor K. Prasanna. Parallel Inferencing for OWL Knowledge Bases. *ICPP 2008*, IEEE, pp. 75–82. [doi:10.1109/ICPP.2008.64](https://doi.org/10.1109/ICPP.2008.64)
+- Chiara Ghidini, Fausto Giunchiglia. Local Models Semantics, or Contextual Reasoning = Locality + Compatibility. *Artificial Intelligence* 127(2):221–259, 2001. [doi:10.1016/S0004-3702(01)00064-9](https://doi.org/10.1016/S0004-3702(01)00064-9)
+- Luciano Serafini, Martin Homola. Contextualized Knowledge Repositories for the Semantic Web. *Journal of Web Semantics* 12–13:64–87, 2012. [doi:10.1016/j.websem.2011.12.003](https://doi.org/10.1016/j.websem.2011.12.003)
+- Mark Weiser. Program Slicing. *IEEE TSE* SE-10(4):352–357, 1984. [doi:10.1109/TSE.1984.5010248](https://doi.org/10.1109/TSE.1984.5010248) (Earlier version: *ICSE 1981*, pp. 439–449.)

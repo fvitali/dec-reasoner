@@ -381,8 +381,6 @@ The 1.0 release has been evaluated for efficiency and correctness on datasets of
 - Full report: [`evaluation/evaluation-dec-1.0.md`](evaluation/evaluation-dec-1.0.md)
 - Evaluation folder: [`evaluation/`](evaluation/); to reproduce the measurements, see [`evaluation/README.md`](evaluation/README.md)
 
-Draft: this document is not in its final form and will be revised.
-
 ## Related projects
 
 - DEC live demonstrator: <https://w3id.org/conjectures/dec>
