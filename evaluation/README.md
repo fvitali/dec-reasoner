@@ -42,7 +42,7 @@ The groups run one after the other, never together, because they compete for the
 
 ## The reasoner 1.0 (jar)
 
-The measured jar is `lib/dec-1.0.0.jar` (72,313 bytes, SHA-256 `05a24fc96885d85b4f5dfc4fd2cce082236b66d15e783d81c0b4e9b34a2dd76c`): it is small, so it is included, so that the measurement does not depend on how a later source tree evolved. To rebuild it from source, run in the directory of the repository that contains the 1.0 `pom.xml` (the repository root of `dec-reasoner`):
+The measured jar is `lib/dec-1.0.0.jar` (72,313 bytes, SHA-256 `05a24fc96885d85b4f5dfc4fd2cce082236b66d15e783d81c0b4e9b34a2dd76c`): it is small, so it is included, so that the measurement does not depend on how a later source tree evolved. To rebuild it from source, check out the tag `v1.0` (`git checkout v1.0`), which contains the 1.0 `pom.xml` at the repository root, and run there:
 
     mvn -q package -DskipTests        # produces target/dec-1.0.0.jar
 
