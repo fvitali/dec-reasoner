@@ -1,0 +1,57 @@
+package org.w3id.conjectures;
+
+import java.util.*;
+import org.apache.jena.graph.Graph;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.reasoner.Reasoner;
+import org.apache.jena.reasoner.ValidityReport;
+import org.apache.jena.reasoner.rulesys.GenericRuleReasoner;
+import org.apache.jena.reasoner.rulesys.Rule;
+import org.apache.jena.sparql.graph.GraphFactory;
+
+/**
+ * review of the tester of the invariants (2026-12-10): NOT a violation, a case that reaches the one branch of SliceLinks#candidates that no test reaches, the one that merges the list of
+ * the node with the entries that do not know the place (counter SliceLinks.MERGED, "candidates with entries that do not know the place"). None of the four base reasoners gets there (Full's
+ * min1b and some1b are not read as virtual statements with a missing node, checked on 6 worlds); a rule set of the user does: the rule mk makes a fresh value with makeTemp for every instance of the domain
+ * of a property, so the pool has (x has ?), and the rule inv reads (?b ?p ?o) with ?p and ?o known, where the list of the object (with the entry that does not know it) is shorter than the one of the 12 statements
+ * of ex:has. Expected: whole and cut INVALID (u and w share the value ex:o of an inverse functional property, and they are said different), MERGED greater than 0, the same verdict with
+ * SliceLinks.shortestCandidates false (the list of the first known place, as before E08-T076a). Prints "** DIFF" and exits 1 if it is not so.
+ */
+public class C35 {
+	static String rules = "@prefix ex: <urn:ex:>.\n"
+		+ "[mk: (?p rdfs:domain ?c), (?x rdf:type ?c), makeTemp(?t) -> (?x ?p ?t)]\n"
+		+ "[inv: (?p rdf:type owl:InverseFunctionalProperty), (?a ?p ?o), (?b ?p ?o), notEqual(?a, ?b) -> (?a owl:sameAs ?b)]\n"
+		+ "[v: (?v rb:validation on()) -> [vb: (?X rb:violation error('conflict', 'same and different', ?Y)) <- (?X owl:differentFrom ?Y), (?X owl:sameAs ?Y)]]\n";
+
+	public static void main(String[] args) {
+		Kit.init();
+		Map<String, int[]> stats = new java.util.concurrent.ConcurrentHashMap<>();
+		SliceLinks.stats = stats;
+		Reasoner backend = new GenericRuleReasoner(Rule.parseRules(rules));
+		StringBuilder many = new StringBuilder();
+		for (int i = 0; i < 12; i++) many.append("ex:y" + i + " ex:has ex:z" + i + " . ");
+		Graph a = Kit.parse("ex:has a owl:InverseFunctionalProperty . ex:has rdfs:domain ex:C . ex:x a ex:C . " + many + "ex:u ex:has ex:o .");
+		Graph b = Kit.parse("ex:w ex:has ex:o . ex:u owl:differentFrom ex:w .");
+		Graph whole = GraphFactory.createDefaultGraph();
+		a.find().forEachRemaining(whole::add);
+		b.find().forEachRemaining(whole::add);
+		boolean expected = ModelFactory.createInfModel(backend, ModelFactory.createModelForGraph(whole)).validate().isValid();
+		int diffs = 0;
+		for (boolean shortest : new boolean[] { true, false }) {
+			SliceLinks.shortestCandidates = shortest;
+			stats.clear();
+			List<String> why = new ArrayList<>();
+			SlicedValidation.declined = why::add;
+			ValidityReport cut = new SlicedValidation().validate(backend, whole, List.of(a, b), part -> ModelFactory.createInfModel(backend, ModelFactory.createModelForGraph(part)).validate().isValid());
+			SlicedValidation.declined = null;
+			int merged = stats.getOrDefault(SliceLinks.MERGED, new int[1])[0];
+			boolean bad = cut == null || cut.isValid() != expected || shortest && merged == 0;
+			if (bad) {
+				diffs++;
+			}
+			System.out.println((bad ? "** DIFF " : "   ") + "C35 shortestCandidates=" + shortest + " whole=" + (expected ? "valid" : "INVALID") + " cut=" + (cut == null ? "declined " + why : cut.isValid() ? "valid" : "INVALID") + " merged=" + merged);
+		}
+		SliceLinks.shortestCandidates = true;
+		System.exit(diffs > 0 ? 1 : 0);
+	}
+}

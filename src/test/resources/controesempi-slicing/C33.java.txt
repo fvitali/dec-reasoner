@@ -1,0 +1,4 @@
+package org.w3id.conjectures;
+/** ex:f functional, ex:a ex:f n1_1, n1_2, and ex:nk_i ex:f ex:n(k+1)_i for seven steps, n7_1 a A, n7_2 a B, A disjointWith B: the identity travels seven steps, and the passes of SliceLinks stopped at four (the closure lost n7_1 sameAs n7_2 and what follows). The parts are cut in the middle of the chain. Fixed in the test SlicingDifferentialTest#aChainOfIdentitiesOfSevenStepsIsCutLikeTheWholeWorld and SlicedValidationCounterexamplesTest. */
+public class C33 {
+}

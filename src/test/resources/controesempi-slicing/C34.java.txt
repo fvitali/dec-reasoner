@@ -1,0 +1,4 @@
+package org.w3id.conjectures;
+/** classes C0..C12, for i in 0..11: ex:Ri a owl:Restriction; owl:onProperty ex:P; owl:allValuesFrom ex:C(i+1). ex:Ci rdfs:subClassOf ex:Ri; ex:C12 owl:disjointWith ex:E. ex:x0 a ex:C0. Part 1: schema and ex:x0 ex:P ex:x1... ex:x5 ex:P ex:x6; part 2: ex:x6 ex:P ex:x7... ex:x11 ex:P ex:x12. ex:x12 a ex:E. Twelve restrictions need twelve passes; with four the chain stays broken, and the same content gave 41 or 46 groups by the order of the statements. Built in SlicedValidationCounterexamplesTest (C34 and the order test). */
+public class C34 {
+}

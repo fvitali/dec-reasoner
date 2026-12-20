@@ -1,727 +1,490 @@
 /*
- * Copyright (c) 2025 Fabio Vitali
- * 
- * Permission to use, copy, modify, and/or distribute this software for any
- * purpose with or without fee is hereby granted, provided that the above
- * copyright notice and this permission notice appear in all copies.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
- * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
- * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
- * SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
- * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
- * OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
- * CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ * SPDX-License-Identifier: MIT
+ * DecUtils.java - vocabulary, permeation matrix, type precedence and small helpers shared by the reasoner.
  */
-
 package org.w3id.conjectures;
 
-import org.w3id.conjectures.handler.*;
-import org.apache.jena.graph.*;
-import org.apache.jena.rdf.model.*;
-import org.apache.jena.query.*;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-import org.apache.jena.util.iterator.ExtendedIterator;
-import org.apache.jena.riot.RDFDataMgr;
-import org.apache.jena.riot.Lang;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.NodeFactory;
+import org.apache.jena.graph.Triple;
 import org.apache.jena.sparql.core.Quad;
-import org.apache.jena.sparql.core.DatasetGraph;
-import org.apache.jena.reasoner.ValidityReport;
 
-
-
-import java.util.*;
-import java.util.stream.Collectors;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.StringWriter;
-import java.io.File;
-
-@SuppressWarnings("unused")
+/**
+ * Vocabulary, constants and helpers shared by the whole reasoner.
+ *
+ * <p>Place in the model: the leaf every other class depends on. It holds the namespaces and the nodes of the standard
+ * vocabularies the reasoner reads, the DEC namespace and the names of the DEC types, the types the default graph can
+ * have, the permeation matrix ({@link #DecPermeations}: the row receives from the column) with the inference setting
+ * per type ({@link #DecInferenceSetting}), the rules by which a world with several types receives ({@link #receives}, a
+ * decision of 2026-11-26 in docs/architettura.md), the triviality test used to keep the backend's own axioms out of
+ * permeation, and the digest that makes derived blank node labels stable. The log is {@link DecLog}.
+ *
+ * <p>State: constants, nothing else. The matrix is read per context by {@link WorldRegistry}.
+ */
 public class DecUtils {
-	private static int debug = 0;
-	private static int countTrivial = 0;
-	/**
-	 * Private constructor to prevent instantiation of the utility class.
-	 */
+	/** Not instantiable: the class only holds constants and static helpers. */
+	private DecUtils() {
+	}
 
+	/** Namespace of {@code rdf:}. */
+	public static final String RDF_NS = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
+	/** Namespace of {@code rdfs:}. */
+	public static final String RDFS_NS = "http://www.w3.org/2000/01/rdf-schema#";
+	/** Namespace of {@code owl:}. */
+	public static final String OWL_NS = "http://www.w3.org/2002/07/owl#";
+	/** Namespace of {@code xsd:}. */
+	public static final String XSD_NS = "http://www.w3.org/2001/XMLSchema#";
+	/** Namespace of {@code sh:}, the SHACL vocabulary. */
+	public static final String SHACL_NS = "http://www.w3.org/ns/shacl#";
+
+	/** {@code rdf:type}. */
+	public static final Node RDF_TYPE = NodeFactory.createURI(RDF_NS + "type");
+	/** {@code rdf:subject}, a component of a classical reification. */
+	public static final Node RDF_SUBJECT = NodeFactory.createURI(RDF_NS + "subject");
+	/** {@code rdf:predicate}, a component of a classical reification. */
+	public static final Node RDF_PREDICATE = NodeFactory.createURI(RDF_NS + "predicate");
+	/** {@code rdf:object}, a component of a classical reification. */
+	public static final Node RDF_OBJECT = NodeFactory.createURI(RDF_NS + "object");
+	/** {@code rdf:Statement}, the class of a classical reification. */
+	public static final Node RDF_STATEMENT = NodeFactory.createURI(RDF_NS + "Statement");
+	/** {@code rdfs:range}: with a DEC class of worlds or predicates it is an axiom that has no effect on the nature of worlds and predicates ({@link IgnoredAxioms}). */
+	public static final Node RDFS_RANGE = NodeFactory.createURI(RDFS_NS + "range");
+	/** {@code owl:range}, ignored like {@link #RDFS_RANGE}. */
+	public static final Node OWL_RANGE = NodeFactory.createURI(OWL_NS + "range");
+	/** {@code owl:sameAs}, used by the closedFor control to equate values. */
+	public static final Node OWL_SAME_AS = NodeFactory.createURI(OWL_NS + "sameAs");
+
+	/** Namespace of the DEC vocabulary. */
 	public static final String decPrefix = "http://w3id.org/conjectures/";
-//	public static final String disagreementsPrefix = "http://disagreements.fabiovitali.it/";
-	public static final String disagreementsPrefix = decPrefix + "disagreements/";
-	public static final String decStatementGraph = decPrefix + "statements" ;
+	/** Predicate that qualifies two worlds as disagreeing; written by {@link WorldControls}. */
 	public static final String disagreesWith = decPrefix + "disagreesWith";
-	public static final String disagreementType = decPrefix + "DisagreementReport";
+	/** The name the reality (the default graph) takes in answers, e.g. as the subject of {@code dec:disagreesWith}. */
 	public static final String realityGraph = decPrefix + "reality";
-
-	public static final String DEFAULT_LOCATION = "/tmp/dec-dataset";
-	public static final String SERVICE_NAME = "dec";
-
-	public static final String DEFAULT_GRAPH_DEC_TYPE = "reality" ;
-	public static final String DEFAULT_NAMED_GRAPH_DEC_TYPE = "verbatim" ;
-	public static final String DEFAULT_REIFICATION_DEC_TYPE = "verbatim" ;
-	public static final String DEFAULT_RDF_STAR_DEC_TYPE = "verbatim" ;
-	public static final String DEFAULT_SPECIAL_DEC_TYPE = "special" ;
-
+	/** The name the default graph takes in diagnoses when it is not epistemic (then it is a world like any other, and dec:reality is the union of the epistemic worlds). */
+	public static final String defaultGraph = decPrefix + "defaultGraph";
+	/** Class that qualifies a world that disagrees with the reality; written by {@link WorldControls}. */
 	public static final String delusionalWorld = decPrefix + "delusionalWorld";
+	/** The class {@code dec:sharedWorld}, the declared type of a shared world. */
+	static final Node SHARED_WORLD = NodeFactory.createURI(decPrefix + "sharedWorld");
+	/** The type name of a shared world, as a list for {@link #receives}. */
+	static final List<String> SHARED_TYPE = List.of("shared");
 
-	public static final boolean DEFAULT_GRAPH_ENABLED = true ;
-	public static final boolean DEFAULT_NAMED_GRAPH_ENABLED = false ;
-	public static final boolean DEFAULT_REIFICATION_ENABLED = false ;
-	public static final boolean DEFAULT_RDF_STAR_ENABLED = false ;
-	public static final boolean DEFAULT_SPECIAL_ENABLED = false ;
-
-	public static final String VERIFY_DISAGREEMENTS = decPrefix + "verifyDisagreements" ;
-	public static final String GENERATE_REPORT_ANALYSIS = decPrefix + "generateReportAnalysis" ;
-	
-	// DEC type constants
-	public static final int VERBATIM = 0;
-	public static final int DOXASTIC = 1;
-	public static final int EPISTEMIC = 2;
-	public static final int CONJECTURAL = 3;
-	public static final int NIRVANA = 4;
-	public static final int SHARED = 5;
-	public static final int REALITY = 6;
-	public static final int UNION = 7;
-	public static final int COLORED = 8;
-	public static final int SPECIAL = 9;
-	public static final int ERROR = 10;
-
-	// Permeation matrix
-	static int numOfDecTypes = 11;
-	public static final boolean[][] DecPermeations = new boolean[numOfDecTypes][numOfDecTypes];
-	public static final boolean[]   DecInferenceSetting = new boolean[numOfDecTypes];
-
-	// RDF Vocabulary URIs
-	public static final String RDF_TYPE_URI = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" ;
-	public static final String RDFS_RANGE_URI = "http://www.w3.org/2000/01/rdf-schema#range" ;
-	public static final String OWL_RANGE_URI = "http://www.w3.org/2002/07/owl#range" ;
-	public static final String RDF_SUBJECT_URI = "http://www.w3.org/1999/02/22-rdf-syntax-ns#subject";
-	public static final String RDF_PREDICATE_URI = "http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate";
-	public static final String RDF_OBJECT_URI = "http://www.w3.org/1999/02/22-rdf-syntax-ns#object";
-	public static final String RDF_STATEMENT_URI = "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement";
-	public static final String OWL_SAME_AS_URI = "http://www.w3.org/2002/07/owl#sameAs";
-	
-	// Schema Graph URI
-	public static final String SCHEMA_GRAPH_URI = decPrefix + "schemaGraph";
-
-	public static final List<String> decCategories = List.of(
-		"verbatim", "doxastic", "epistemic", "conjectural",
-		"nirvana", "shared", "reality", "union", "colored", "error", "special"
-	);
-
+	/**
+	 * Whether a world with these types is a shared world.
+	 *
+	 * @param types the types of the world
+	 * @return true if the types include {@link #SHARED_TYPE}
+	 */
+	static boolean isShared(Collection<String> types) {
+		return types.contains("shared");
+	}
+	/** Class of a predicate that makes the world it cites a declared delusion: {@code :LoisLane :denies :W} (read by {@link Declarations}, a world cited by it is also doxastic). */
+	public static final String delusionalPredicate = decPrefix + "delusionalPredicate";
+	/** The reverse of {@link #delusionalPredicate}: {@code :W :deniedBy :LoisLane}. */
+	public static final String delusionalReversePredicate = decPrefix + "delusionalReversePredicate";
+	/** Abstract class, superclass of every world type and qualification except {@code dec:reality}; written in the default graph of the answers only. */
+	public static final String cognitiveWorld = decPrefix + "cognitiveWorld";
+	/** Abstract class, superclass of the classes that declare a predicate governing ({@code dec:epistemicPredicate}, ...); written in the default graph of the answers only. */
+	public static final String cognitivePredicate = decPrefix + "cognitivePredicate";
+	/** Predicate {@code <counterpart> dec:counterpartOf <world>}: the named graph the counterpart is a copy of, in another context. */
+	public static final String counterpartOf = decPrefix + "counterpartOf";
+	/** Namespace of the opaque names of the counterparts of the worlds cited inside other worlds. */
+	public static final String counterpartPrefix = decPrefix + "counterpart/";
+	/** The qualification of a world in a cycle of the graph of the citations between worlds. */
+	public static final String circularWorld = decPrefix + "circularWorld";
+	/** The qualification of a world that is inconsistent by itself. */
+	public static final String inconsistentWorld = decPrefix + "inconsistentWorld";
+	/** Predicate {@code rdf:Subject dec:closedFor p} / {@code rdf:Object dec:closedFor p}: the values of p must agree across worlds. */
 	public static final String CLOSED_FOR = decPrefix + "closedFor";
 
-	public static final String POINT_OF_VIEW = decPrefix + "pointofview";
-	public static final String POINT_OF_VIEW_PREDICATE = decPrefix + "pointofviewPredicate";
-	public static final String POINT_OF_VIEW_REVERSE_PREDICATE = decPrefix + "pointofviewReversePredicate";
+	/** Location of a dataset when the configuration gives none. */
+	public static final String DEFAULT_LOCATION = "/tmp/dec-dataset";
 
+	/** The type the default graph has when {@code dec:defaultGraphType} is absent. */
+	public static final String DEFAULT_GRAPH_TYPE = "epistemic";
+	/** The types the default graph can have ({@code dec:defaultGraphType}). */
+	public static final List<String> DEFAULT_GRAPH_TYPES = List.of(DEFAULT_GRAPH_TYPE, "doxastic", "verbatim");
+
+	// DEC type indices, in the order of decCategories (the rows and columns of the matrices below)
+	/** Index of the verbatim type: registered, never inferred upon, receives nothing. */
+	public static final int VERBATIM = 0;
+	/** Index of the doxastic type. */
+	public static final int DOXASTIC = 1;
+	/** Index of the epistemic type. */
+	public static final int EPISTEMIC = 2;
+	/** Index of the conjectural type. */
+	public static final int CONJECTURAL = 3;
+	/** Index of the shared type: a fragment that the curator writes once and that every world below its context that is not verbatim holds as written; it receives nothing. */
+	public static final int SHARED = 4;
+
+	/** Number of DEC types. */
+	private static final int numOfDecTypes = 5;
+	/** {@code DecPermeations[x][y]}: a world of type x receives the content of the worlds of type y (in the same context). */
+	public static final boolean[][] DecPermeations = new boolean[numOfDecTypes][numOfDecTypes];
+	/** Whether a world of a given type is closed with the inference of the domain backend. */
+	public static final boolean[]   DecInferenceSetting = new boolean[numOfDecTypes];
+	/**
+	 * The types of a child world whose content its context receives. The context is the reality for the worlds
+	 * cited in the reality, and a world in the role of reality for the worlds cited inside it. The reality is not a
+	 * type: it is the default graph, the union of what was asserted and of every epistemic world.
+	 */
+	private static final List<String> CONTEXT_RECEIVES = List.of("epistemic", "shared");
+	/** The types of a child world that receives the content of its context. */
+	private static final List<String> RECEIVES_CONTEXT = List.of("conjectural");
+
+	/** The DEC type names, in the order of the indices above. */
+	public static final List<String> decCategories = List.of(
+		"verbatim", "doxastic", "epistemic", "conjectural", "shared"
+	);
+
+	/**
+	 * The types a predicate can govern: every type but {@code shared}. A shared world is what the dataset says everybody knows, not what an
+	 * agent says (decision of the user), so no predicate attributes it: a world is shared only by the type declaration
+	 * {@code :S a dec:sharedWorld}, written and true epistemically. {@code dec:sharedPredicate} and {@code dec:sharedReversePredicate}
+	 * are not recognised: like {@code dec:realityPredicate} they are content like any other.
+	 */
+	public static final List<String> governingCategories = List.of("verbatim", "doxastic", "epistemic", "conjectural");
+
+	/** URI of a world type ({@code dec:epistemicWorld}) to its name ({@code epistemic}). */
 	public static final Map<String, String> DECtypes = new HashMap<>();
+	/** URI of a governing-predicate class ({@code dec:epistemicPredicate}) to the type of the world it governs. */
 	public static final Map<String, String> DECpredicateTypes = new HashMap<>();
+	/** URI of a reverse governing-predicate class ({@code dec:epistemicReversePredicate}) to the type of the world it governs. */
 	public static final Map<String, String> DECReversePredicateTypes = new HashMap<>();
 
-	private static int[] loggingLevels;
-	private static final int DEFAULT_LOG_LEVEL = 1;
-	private static final int LOGGING_LEVELS_SIZE = 11;
+	/** The namespaces {@link #replacePrefixes} shortens, each with the prefix at the same position of {@link #PREFIXES}. */
+	private static final String[] NAMESPACES = {
+		"urn:x-arq:", RDF_NS, RDFS_NS, OWL_NS, XSD_NS, decPrefix,
+		"https://www.dublincore.org/", "http://www.w3.org/ns/prov#", "http://example.org/"
+	};
+	private static final String[] PREFIXES = { "", "rdf:", "rdfs:", "owl:", "xsd:", "dec:", "dc:", "prov:", "ex:" };
+
+	/**
+	 * The beginnings of a subject that make a statement trivial: the standard namespaces, the Jena rule-engine
+	 * namespace, and the bare prefixes {@code rdf}, {@code rdfs}, {@code owl} and {@code xsd}, which match any subject
+	 * whose text begins with those letters (the label of a blank node, for example). The log output and the permeation
+	 * depend on the bare prefixes.
+	 */
+	private static final String[] TRIVIAL_BEGINNINGS = {
+		RDF_NS, RDFS_NS, OWL_NS, XSD_NS, "urn:x-hp-jena:rubrik/", "rdf", "rdfs", "owl", "xsd"
+	};
 
 	static {
 		for (String category : decCategories) {
 			DECtypes.put(decPrefix + category + "World", category);
+		}
+		for (String category : governingCategories) {
 			DECpredicateTypes.put(decPrefix + category + "Predicate", category);
 			DECReversePredicateTypes.put(decPrefix + category + "ReversePredicate", category);
 		}
 
-		// Set permeations
-		   // No permeations for VERBATIM worlds
-		   DecInferenceSetting[VERBATIM] = false;
+		// a delusional predicate cites a doxastic world that is declared delusional too: the delusion is read by Declarations
+		DECpredicateTypes.put(delusionalPredicate, "doxastic");
+		DECReversePredicateTypes.put(delusionalReversePredicate, "doxastic");
 
-		   // Permeations for DOXASTIC worlds
-		   DecInferenceSetting[DOXASTIC] = true;
-		   DecPermeations[DOXASTIC][SHARED] = true;
+		// Permeations: DecPermeations[x][y] = true means that x receives the content of y (among the worlds of one context).
+		// Verbatim worlds receive nothing and are not inferred upon.
+		DecInferenceSetting[VERBATIM] = false;
 
-		   // Permeations for EPISTEMIC worlds
-		   DecInferenceSetting[EPISTEMIC] = true;
-		   DecPermeations[EPISTEMIC][SHARED] = true;
+		DecInferenceSetting[DOXASTIC] = true;
+		DecPermeations[DOXASTIC][SHARED] = true;
 
-		   // Permeations for CONJECTURAL worlds
-		   DecInferenceSetting[CONJECTURAL] = true;
-		   DecPermeations[CONJECTURAL][SHARED] = true;
-		   DecPermeations[CONJECTURAL][REALITY] = true;
+		DecInferenceSetting[EPISTEMIC] = true;
+		DecPermeations[EPISTEMIC][SHARED] = true;
 
-		   // Permeations for NIRVANA worlds
-		   DecInferenceSetting[NIRVANA] = true;
-		   DecPermeations[NIRVANA][SHARED] = true;
-		   DecPermeations[NIRVANA][REALITY] = true ;
+		DecInferenceSetting[CONJECTURAL] = true;
+		DecPermeations[CONJECTURAL][SHARED] = true;
 
-		   // Permeations for SHARED worlds	
-		   DecInferenceSetting[SHARED] = true;
-		   DecPermeations[SHARED][SHARED] = true;
-
-		   // Permeations for REALITY worlds	
-		   DecInferenceSetting[REALITY] = true;
-		   DecPermeations[REALITY][REALITY] = true;
-		   DecPermeations[REALITY][SHARED] = true;
-		   DecPermeations[REALITY][EPISTEMIC] = true;
-		   DecPermeations[REALITY][NIRVANA] = true;
-		   DecPermeations[REALITY][UNION] = true;
-
-		   // No permeations for UNION worlds
-		   DecInferenceSetting[UNION] = false;
-		   
-		   // Permeations for COLORED worlds
-		   DecInferenceSetting[COLORED] = true;
-		   DecPermeations[COLORED][SHARED] = true;
-
-		   // No permeations for ERROR worlds
-		   DecInferenceSetting[ERROR] = false;
-
-		   // No permeations for SPECIAL worlds
-		   DecInferenceSetting[SPECIAL] = false;
+		// a shared world is no cognitive world (decision of the user, 2026-12-05): it receives nothing, from nobody and not from itself, and is not
+		// inferred upon; it only gives what it holds, as written, to every world that is not verbatim
+		DecInferenceSetting[SHARED] = false;
 	}
 
-	/**
-	 * Computes a hash for the given subject, predicate, and object with a prefix.
-	 *
-	 * @param s the subject
-	 * @param p the predicate
-	 * @param o the object
-	 * @param prefix the prefix to use
-	 * @return the computed hash
-	 */
-	public static String hash(String s, String p, String o, String prefix) {
-		String combined = String.join("_", 
-			s != null ? replacePrefixes(s) : "",
-			p != null ? replacePrefixes(p) : "",
-			o != null ? replacePrefixes(o) : ""
-		);
-		return prefix + Integer.toHexString(combined.hashCode())+ "#" + (s=="TRIPLES"? o: s);
-//		return combined;
-	}
+	/** The position of each type in {@link #decCategories}, looked up by hash: the order of the types of a world is asked for at every comparison of two of them. */
+	private static final Map<String, Integer> CATEGORY_INDEX = new HashMap<>();
 
-	/**
-	 * Prints the stack trace up to a specified limit.
-	 *
-	 * @param limit the maximum number of stack trace elements to print
-	 */
-	public static void printStack(int limit) {
-		Exception e = new Exception();
-		StackTraceElement[] stackTrace = e.getStackTrace();
-		limit = Math.min(stackTrace.length, limit);
-		for (int i = 0; i < limit; i++) {
-			DecUtils.out(stackTrace[i].toString());
+	static {
+		for (int i = 0; i < decCategories.size(); i++) {
+			CATEGORY_INDEX.put(decCategories.get(i), i);
 		}
 	}
 
 	/**
-	 * Dumps the given content to a file.
+	 * The position of a type in {@link #decCategories}.
 	 *
-	 * @param filename the name of the file
-	 * @param content the content to write
+	 * @param type a type name
+	 * @return its index, or -1 as {@code List#indexOf} says when it is none
 	 */
-	public static void dump(String filename, String content) {
-		try {
-			File file = new File(filename);
-			File parent = file.getParentFile();
-			if (parent != null) {
-				parent.mkdirs();
-			}
-			try (FileWriter writer = new FileWriter(file)) {
-				writer.write(content);
-			}
-		} catch (IOException e) {
-			out("Error writing to file " + filename + ": " + e.getMessage());
-		}
+	static int categoryIndex(String type) {
+		Integer index = CATEGORY_INDEX.get(type);
+		return index == null ? -1 : index;
 	}
 
 	/**
-	 * Dumps the given model to a file in N-Quads format.
+	 * The error for a {@code dec:defaultGraphType} that is none of {@link #DEFAULT_GRAPH_TYPES}.
 	 *
-	 * @param filename the name of the file
-	 * @param model the model to dump
+	 * @param found what the configuration gave
+	 * @return the exception to throw
 	 */
-	public static void dump(String filename, Model model) {
-		StringWriter writer = new StringWriter();
-		RDFDataMgr.write(writer, model.getGraph(), Lang.NQUADS);
-		dump(filename, writer.toString());
+	public static IllegalArgumentException badDefaultGraphType(Object found) {
+		return new IllegalArgumentException("dec:defaultGraphType must be dec:epistemicWorld, dec:doxasticWorld or dec:verbatimWorld, not " + found);
 	}
 
 	/**
-	 * Dumps the given inference model to a file in N-Quads format.
+	 * Whether a context receives the content of a child with these types: when any of them is epistemic or shared.
 	 *
-	 * @param filename the name of the file
-	 * @param model the inference model to dump
+	 * @param childTypes the types of the child
+	 * @return true if the context receives the child
 	 */
-	public static void dump(String filename, InfModel model) {
-		StringWriter writer = new StringWriter();
-		RDFDataMgr.write(writer, model.getGraph(), Lang.NQUADS);
-		dump(filename, writer.toString());
-	}
-
-	/**
-	 * Counts the number of triples in a graph.
-	 *
-	 * @param g the graph to count triples in
-	 * @return the number of triples
-	 */
-	public static int countTriples(Graph g) {
-		if (g.isEmpty()) return 0;
-		ExtendedIterator<Triple> it = g.find();
-		int count = 0;
-		while (it.hasNext()) {
-			Triple t = it.next();
-			count++;
-		}
-		return count;
-	}
-
-	/**
-	 * Counts the number of triples in a dataset graph.
-	 *
-	 * @param dsg the dataset graph to count triples in
-	 * @return the number of triples
-	 */
-	public static int countTriples(DatasetGraph dsg) {
-		return countTriples(dsg, 10);
-	}
-
-	/**
-	 * Counts the number of triples in a dataset graph, printing them if below a threshold.
-	 *
-	 * @param dsg the dataset graph to count triples in
-	 * @param printIfLess the threshold for printing triples
-	 * @return the number of triples
-	 */
-	public static int countTriples(DatasetGraph dsg, int printIfLess) {
-		int total = dsg.getDefaultGraph().isEmpty() ? 0 : countTriples(dsg.getDefaultGraph());
-		Iterator<Node> graphNodes = dsg.listGraphNodes();
-		while (graphNodes.hasNext()) {
-			Node graphNode = graphNodes.next();
-			Graph g = dsg.getGraph(graphNode);
-			if (!g.isEmpty()) {
-				total += countTriples(g);
+	public static boolean contextReceives(Collection<String> childTypes) {
+		for (String type : childTypes) {
+			if (CONTEXT_RECEIVES.contains(type)) {
+				return true;
 			}
 		}
-		
-		if (printIfLess >= 0 && total <= printIfLess) {
-			out("\nAll quads in dataset (" + total + " total):");
-			dsg.find().forEachRemaining(quad -> {
-				out("  " + quad.getGraph() + " { " + 
-					quad.getSubject() + " " + 
-					quad.getPredicate() + " " + 
-					quad.getObject() + " }");
-			});
-		}
-		
-		return total;
+		return false;
 	}
 
 	/**
-	 * Checks if a dataset graph is empty.
+	 * Whether a child with these types receives the content of its context: when any of them is conjectural.
 	 *
-	 * @param dsg the dataset graph to check
-	 * @return true if the dataset graph is empty, false otherwise
+	 * @param childTypes the types of the child
+	 * @return true if the child receives the context
 	 */
-	public static boolean isEmpty(DatasetGraph dsg) {
-		if (!dsg.getDefaultGraph().isEmpty()) return false;
-		Iterator<Node> graphNodes = dsg.listGraphNodes();
-		while (graphNodes.hasNext()) {
-			if (!dsg.getGraph(graphNodes.next()).isEmpty()) return false;
+	public static boolean receivesContext(Collection<String> childTypes) {
+		for (String type : childTypes) {
+			if (RECEIVES_CONTEXT.contains(type)) {
+				return true;
+			}
 		}
-		return true;
+		return false;
 	}
 
 	/**
-	 * Replaces prefixes in a string with their corresponding short forms.
+	 * Whether any world could receive from a world with these types in the permeation matrix, whatever it is itself: when not, {@link #receives} is false for every receiver, which lets
+	 * a loop over the siblings of a world skip the ones that cannot give.
 	 *
-	 * @param s the string to replace prefixes in
-	 * @param hard whether to perform a hard replacement
-	 * @return the string with replaced prefixes
+	 * @param donor the types of the world that would give
+	 * @return true if some column of {@link #DecPermeations} of one of the types has a true entry
 	 */
-	public static String replacePrefixes(String s, boolean hard) {
+	public static boolean canGive(Collection<String> donor) {
+		for (String d : donor) {
+			int column = categoryIndex(d);
+			for (boolean[] row : DecPermeations) {
+				if (row[column]) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether any type of a receiving world admits any type of a donor world, both among the worlds of one context, in the permeation matrix: a world with
+	 * several types receives according to the union of the rules of all of them.
+	 *
+	 * @param receiver the types of the world that would receive
+	 * @param donor the types of the world that would give
+	 * @return true if some pair of types is allowed by {@link #DecPermeations}
+	 */
+	public static boolean receives(Collection<String> receiver, Collection<String> donor) {
+		if (receiver.contains("shared")) {
+			return false;
+		}
+		for (String r : receiver) {
+			for (String d : donor) {
+				if (DecPermeations[categoryIndex(r)][categoryIndex(d)]) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether a world with these types is closed with the inference of the backend: it is if any of its types is.
+	 *
+	 * @param types the types of the world
+	 * @return true if some type has inference enabled in {@link #DecInferenceSetting}
+	 */
+	public static boolean infers(Collection<String> types) {
+		if (types.contains("shared")) {
+			return false;
+		}
+		for (String type : types) {
+			if (DecInferenceSetting[categoryIndex(type)]) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Whether an IRI belongs to the standard vocabularies the backend knows (RDF, RDFS, OWL, XSD).
+	 *
+	 * @param iri an IRI
+	 * @return true if it starts with one of those namespaces
+	 */
+	public static boolean isStandardVocabulary(String iri) {
+		return iri.startsWith(RDF_NS) || iri.startsWith(RDFS_NS) || iri.startsWith(OWL_NS) || iri.startsWith(XSD_NS);
+	}
+
+	/**
+	 * Whether a statement is about the schema of a world and not about its individuals: a statement with a predicate of RDFS, OWL or SHACL
+	 * other than the annotations and the identity of individuals, or the typing of a term as a class, a property or a shape. The statement of
+	 * a world that the reality has to contain for the world to contradict it leaves these out.
+	 *
+	 * @param t the statement
+	 * @return true for the statements of the schema of a world
+	 */
+	public static boolean isSchemaTriple(Triple t) {
+		Node p = t.getPredicate();
+		Node o = t.getObject();
+		if (p.equals(RDF_TYPE)) {
+			return o.isURI() && (o.getURI().startsWith(RDFS_NS) || o.getURI().startsWith(SHACL_NS)
+				|| (o.getURI().startsWith(OWL_NS) && !o.getURI().equals(OWL_NS + "NamedIndividual")) || o.getURI().equals(RDF_NS + "Property"));
+		}
+		if (!p.isURI()) {
+			return false;
+		}
+		String uri = p.getURI();
+		if (uri.startsWith(SHACL_NS)) {
+			return true;
+		}
+		if (uri.startsWith(RDFS_NS)) {
+			return !SCHEMA_EXCEPTIONS.contains(uri);
+		}
+		return uri.startsWith(OWL_NS) && !SCHEMA_EXCEPTIONS.contains(uri);
+	}
+
+	/** The predicates of RDFS and OWL that are about individuals, not about the schema. */
+	private static final Set<String> SCHEMA_EXCEPTIONS = Set.of(RDFS_NS + "label", RDFS_NS + "comment", RDFS_NS + "seeAlso",
+		RDFS_NS + "isDefinedBy", OWL_NS + "sameAs", OWL_NS + "differentFrom");
+
+	/**
+	 * Whether a statement is a DEC statement: any of its terms is in the DEC namespace. In the reality such statements
+	 * are kept apart from the inference (see {@link Permeation}).
+	 *
+	 * @param t the statement
+	 * @return true if its subject, predicate or object starts with the DEC namespace
+	 */
+	public static boolean isDecStatement(Triple t) {
+		return isDecTerm(t.getSubject()) || isDecTerm(t.getPredicate()) || isDecTerm(t.getObject());
+	}
+
+	/**
+	 * Whether a node is an IRI of the DEC namespace.
+	 *
+	 * @param node any node
+	 * @return true for an IRI that starts with the DEC namespace
+	 */
+	public static boolean isDecTerm(Node node) {
+		return node.isURI() && node.getURI().startsWith(decPrefix);
+	}
+
+	/**
+	 * Replaces the namespaces the reasoner knows with their short forms, for log output and for the tests.
+	 *
+	 * @param s a string containing IRIs
+	 * @return the string with {@code rdf:}, {@code rdfs:}, {@code owl:}, {@code xsd:}, {@code dec:}, {@code dc:},
+	 *         {@code prov:} and {@code ex:} in place of the long namespaces
+	 */
+	public static String replacePrefixes(String s) {
 		String t = s;
-		String[] namespaces = {
-			"urn:x-arq:",
-			"http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-			"http://www.w3.org/2000/01/rdf-schema#",
-			"http://www.w3.org/2002/07/owl#",
-			"http://www.w3.org/2001/XMLSchema#",
-			"http://w3id.org/conjectures/",
-			"https://www.dublincore.org/",
-			"http://www.w3.org/ns/prov#",
-			"http://example.org/"
-		};
-		String[] prefixes = {
-			"",
-			"rdf:",
-			"rdfs:",
-			"owl:",	
-			"xsd:",
-			"dec:",
-			"dc:",
-			"prov:",
-			"ex:"
-		};	
-		boolean done = false;
-		for (int i = 0; i < namespaces.length; i++) {
-			t = t.replace(namespaces[i], prefixes[i]);
-			done = true;
-		}
-		if (!done && hard) {
-			int lastHash = s.lastIndexOf('#');
-			int lastSlash = s.lastIndexOf('/');
-			if (lastHash != -1) {
-				s = s.substring(lastHash + 1);
-			} else if (lastSlash != -1) {
-				s = s.substring(lastSlash + 1);
-			}
-			out("Warning: replacePrefixes: " + s + " not found in namespaces");
+		for (int i = 0; i < NAMESPACES.length; i++) {
+			t = t.replace(NAMESPACES[i], PREFIXES[i]);
 		}
 		return t;
 	}
 
 	/**
-	 * Replaces prefixes in a string with their corresponding short forms.
+	 * Whether a statement is the backend's own noise (RDF, RDFS, OWL, XSD axioms and their consequences), which must
+	 * not be handed on from a world to the worlds that receive it. Only the subject counts: the statement is trivial
+	 * when its subject starts with one of the standard namespaces (RDF, RDFS, OWL, XSD, or the Jena rule-engine
+	 * namespace), except {@code rdf:subject} and {@code rdf:object}, or with one of the bare prefixes {@code rdf},
+	 * {@code rdfs}, {@code owl} and {@code xsd}, which match any subject whose text begins with those letters (the
+	 * label of a blank node, for example). The predicate and the object never matter.
 	 *
-	 * @param s the string to replace prefixes in
-	 * @return the string with replaced prefixes
+	 * @param s the subject, as a string
+	 * @return true if the statement is trivial
 	 */
-	public static String replacePrefixes(String s) {	
-		return replacePrefixes(s, false);
+	public static boolean isTrivial(String s) {
+		if (s == null || s.equals(RDF_SUBJECT.getURI()) || s.equals(RDF_OBJECT.getURI())) {
+			return false;
+		}
+		for (String beginning : TRIVIAL_BEGINNINGS) {
+			if (s.startsWith(beginning)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
-	 * Replaces prefixes in a node with their corresponding short forms.
+	 * Whether a statement is trivial; see {@link #isTrivial(String)}. Called by {@link Permeation}
+	 * on every statement a world receives, and by {@link Evaluation} on the content of the worlds it restores.
 	 *
-	 * @param n the node to replace prefixes in
-	 * @param hard whether to perform a hard replacement
-	 * @return the node with replaced prefixes
-	 */
-	public static String replacePrefixes(Node n, boolean hard) {
-		return n.isNodeTriple() ? "<<" + replacePrefixes(n.getTriple(), hard) + ">>" : replacePrefixes(n.toString(), hard);
-	}
-	/**
-	 * Replaces prefixes in a node with their corresponding short forms.
-	 *
-	 * @param n the node to replace prefixes in
-	 * @return the node with replaced prefixes
-	 */
-	public static String replacePrefixes(Node n) {
-		return replacePrefixes(n, false);
-	}
-
-	/**
-	 * Replaces prefixes in a triple with their corresponding short forms.
-	 *
-	 * @param t the triple to replace prefixes in
-	 * @param hard whether to perform a hard replacement
-	 * @return the triple with replaced prefixes
-	 */
-	public static String replacePrefixes(Triple t, boolean hard) {
-		return replacePrefixes(t.getSubject()) + " " + replacePrefixes(t.getPredicate()) + " " + replacePrefixes(t.getObject());
-	}
-
-	/**
-	 * Replaces prefixes in a triple with their corresponding short forms.
-	 *
-	 * @param t the triple to replace prefixes in
-	 * @return the triple with replaced prefixes
-	 */
-	public static String replacePrefixes(Triple t) {
-		return replacePrefixes(t, false);
-	}
-
-	/**
-	 * Replaces prefixes in a quad with their corresponding short forms.
-	 *
-	 * @param q the quad to replace prefixes in
-	 * @param hard whether to perform a hard replacement
-	 * @return the quad with replaced prefixes
-	 */
-	public static String replacePrefixes(Quad q, boolean hard) {
-		return replacePrefixes(q.getGraph()) + " " + replacePrefixes(q.getSubject()) + " " + replacePrefixes(q.getPredicate()) + " " + replacePrefixes(q.getObject(), hard);
-	}
-
-	/**
-	 * Replaces prefixes in a quad with their corresponding short forms.
-	 *
-	 * @param q the quad to replace prefixes in
-	 * @return the quad with replaced prefixes
-	 */
-	public static String replacePrefixes(Quad q) {
-		return replacePrefixes(q, false);
-	}
-
-
-	/**
-	 * Checks if a triple is trivial based on its subject, predicate, and object.
-	 *
-	 * @param s the subject
-	 * @param p the predicate
-	 * @param o the object
-	 * @return true if the triple is trivial, false otherwise
-	 */
-	public static boolean isTrivial(String s, String p, String o) {
-		String[] trivial = {
-			"http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-			"http://www.w3.org/2000/01/rdf-schema#",
-			"http://www.w3.org/2002/07/owl#",
-			"http://www.w3.org/2001/XMLSchema#",
-			"urn:x-hp-jena:rubrik/",
-			"rdf",
-			"rdfs",	
-			"owl",
-			"xsd"
-		};
-
-		return s != null && 
-       		!s.equals("http://www.w3.org/1999/02/22-rdf-syntax-ns#subject") && 
-       		!s.equals("http://www.w3.org/1999/02/22-rdf-syntax-ns#object") && 
-       		Arrays.stream(trivial).anyMatch(ns -> s.startsWith(ns));
-	}
-
-	/**
-	 * Checks if a triple is trivial.
-	 *
-	 * @param t the triple to check
-	 * @return true if the triple is trivial, false otherwise
+	 * @param t the statement
+	 * @return true if its subject is in a standard namespace
 	 */
 	public static boolean isTrivial(Triple t) {
-		return isTrivial(t.getSubject().toString(), t.getPredicate().toString(), t.getObject().toString());
+		return isTrivial(t.getSubject().toString());
 	}
 
 	/**
-	 * Checks if a quad is trivial.
+	 * Whether a quad is trivial; see {@link #isTrivial(String)}. Used only by the log output.
 	 *
-	 * @param q the quad to check
-	 * @return true if the quad is trivial, false otherwise
+	 * @param q the quad
+	 * @return true if its subject is in a standard namespace
 	 */
 	public static boolean isTrivial(Quad q) {
-		return isTrivial(Triple.create(q.getSubject(), q.getPredicate(), q.getObject()));
+		return isTrivial(q.getSubject().toString());
 	}
 
-
 	/**
-	 * Outputs a formatted string representation of a graph, subject, predicate, and object.
+	 * First 16 hexadecimal digits of the SHA-256 of a text: the stable part of a derived blank node label, the same
+	 * for the same text in every evaluation.
 	 *
-	 * @param g the graph
-	 * @param s the subject
-	 * @param p the predicate
-	 * @param o the object
+	 * @param text the text to digest
+	 * @return the 16 hexadecimal digits
 	 */
-	public static void outS(String g, String s, String p, String o) {
-		out(replacePrefixes(g) + " { " + replacePrefixes(s) + " " + replacePrefixes(p) + " " + replacePrefixes(o) + " }");
+	public static String digest(String text) {
+		try {
+			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8)), 0, 8);
+		} catch (NoSuchAlgorithmException e) {
+			throw new IllegalStateException("SHA-256 is required by every Java platform", e);
+		}
 	}
 
 	/**
-	 * Outputs the given arguments to the console.
+	 * Prints the arguments to the console whatever the log level, as {@link DecLog#print} does. Kept for the test
+	 * classes, which print with it; the reasoner itself logs through {@link DecLog}. Remove together with the calls in
+	 * {@code src/test} when they use {@link DecLog}.
 	 *
-	 * @param args the arguments to output
+	 * @param args what to print
 	 */
 	public static void out(Object... args) {
-		List<String> list = collect(true, args);
-		for (String s : list) System.out.print(s);
+		DecLog.print(args);
 	}
-
 
 	/**
-	 * Collects a list of strings from the given arguments.
+	 * The configured logging level of a position, as {@link DecLog#level} gives it. Kept for the test base class, which
+	 * reads position 10; remove together with that call when it uses {@link DecLog}.
 	 *
-	 * @param first whether this is the first call in a sequence
-	 * @param args the arguments to collect
-	 * @return a list of collected strings
+	 * @param n the position
+	 * @return its level
 	 */
-	public static List<String> collect(Boolean first, Object... args) {
-		String NL = "\n" ;
-		List<String> list = new ArrayList<>();
-		String prefix = "";
-		int maxLength = 16;
-		boolean singleLine = true;
-
-		for (Object arg : args) {
-			if (arg instanceof String) {
-				list.add((String) arg);
-				list.add(NL) ; 
-			} else if (arg instanceof Integer) {
-				if (prefix.isEmpty()) {
-					prefix = " ".repeat( (Integer) arg);
-				} else {
-					maxLength = (Integer) arg;
-				}
-			} else if (arg instanceof Boolean) {
-				singleLine = (Boolean) arg;
-			} else if (arg instanceof Node) {
-				Node n = (Node) arg;
-				list.add(n.toString());
-				list.add(NL) ; 
-			} else if (arg instanceof Quad) {
-				Quad t = (Quad) arg;
-				if (!isTrivial(t)) {
-					list.add(t.getGraph()==null ? "" : t.getGraph().toString());
-					list.add(t.getSubject().toString());
-					list.add(t.getPredicate().toString());
-					list.add(t.getObject().toString());
-					list.add(NL) ; 
-				}
-			} else if (arg instanceof Triple) {
-				Triple t = (Triple) arg;
-				if (!isTrivial(t)) {
-					list.add(t.getSubject().toString());
-					list.add(t.getPredicate().toString());
-					list.add(t.getObject().toString());
-					list.add(NL) ; 
-				}
-			} else if (arg instanceof ArrayList) {
-				ArrayList<String> a = (ArrayList<String>) arg;
-				for (String s : a) {
-					list.add(s);
-					list.add(NL) ; 
-				}
-			} else if (arg instanceof Map) {
-				Map<?, ?> map = (Map<?, ?>) arg;
-				for (Map.Entry<?, ?> entry : map.entrySet()) {
-					Object key = entry.getKey();
-					Object value = entry.getValue();
-		
-					List<String> a = collect(false, value);
-					list.add(key.toString());
-					list.addAll(a);
-					list.add(NL) ; 
-				}
-			} else if (arg instanceof HashSet) {
-				HashSet<?> set = (HashSet<?>) arg;
-				for (Object entry : set) {
-					List<String> a = collect(false, entry);
-					list.addAll(a);
-				}
-			} else if (arg instanceof Graph) {
-				Graph g = (Graph) arg;
-				g.find().forEachRemaining(triple -> {
-					if (isTrivial(triple)) return;
-					list.addAll(collect(false,triple));
-				});		
-				list.add(NL) ; 
-			} else if (arg instanceof ResultSetRewindable) {
-				ResultSetRewindable rewindable = (ResultSetRewindable) arg;
-				rewindable.reset(); // Reset to the beginning
-				countTrivial = 0;
-				while (rewindable.hasNext()) {
-					QuerySolution solution = rewindable.next();
-					List<String> a = collect(false, solution);
-					list.addAll(a);
-//					list.add(NL) ; 
-				}
-				if (countTrivial > 0) {
-					list.add("plus " + countTrivial + " trivial triples") ; 
-					list.add(NL) ; 
-				}
-		} else if (arg instanceof QuerySolution) {
-					QuerySolution solution = (QuerySolution) arg;
-					// Try to gather g, s, p, o in order
-					String[] vars = {"g", "s", "p", "o"};
-					Node[] nodes = new Node[4];
-					for (int i = 0; i < vars.length; i++) {
-						if (solution.contains(vars[i])) {
-							Node n = solution.get(vars[i]).asNode();
-							nodes[i] = n;
-						}
-					}	
-					Quad t = new Quad(nodes[0], nodes[1], nodes[2], nodes[3]);
-					if (!isTrivial(t)) {
-						list.add(t.getGraph()==null ? "" : t.getGraph().toString());
-						list.add(t.getSubject().toString());
-						list.add(t.getPredicate().toString());
-						list.add(t.getObject().toString());
-						list.add(NL) ; 
-					} else {
-						countTrivial++;
-					}
-
-					// Gather other variables
-					List<Object> values = new ArrayList<>();
-					for (Iterator<String> it = solution.varNames(); it.hasNext();) {
-						String var = it.next();
-						if (!Arrays.asList(vars).contains(var)) {
-							Node n = solution.get(var).asNode();
-							if (n != null) {
-								values.add(var + ": "+ n);
-							}
-						}
-					}
-					// Collect on the values
-					List<String> valuesList = collect(false, values.toArray());
-					if(valuesList.size()>0) {
-						list.add(valuesList.get(0));
-						list.add(NL);
-					}
-			} else {
-				// Handle unknown type
-				list.add(arg.getClass().getName());
-				list.add(NL);
-				list.add(arg.toString());
-			}
-		}
-
-		if (first) {
-			for (int i = 0; i < list.size(); i++) {
-				String s = list.get(i);
-				if (i==0) {
-					s = prefix + s;
-				}
-				if (s.equals(NL)) {
-					if (singleLine) {
-						s = "";
-					} else {
-						s += prefix;
-					}
-				} else {
-					String s1 = replacePrefixes(s);
-					String padding = " ".repeat(maxLength);
-					int blocks = (s1.length() / maxLength) + 1;
-					s = (s1 + padding).substring(0, maxLength * blocks);
-				}
-				list.set(i, s); // Update the list with the modified string
-			}
-			if (!singleLine) {
-				list.add(0, NL);
-			}
-			list.add(NL);
-		}
-		return list;
-	}
-
-
-	public static void setDebugLevel(String levels) {
-		String[] levelStrings = levels.split(" ");
-		loggingLevels = new int[LOGGING_LEVELS_SIZE];
-		if (levelStrings.length == 1) {
-			try {
-				int level = Integer.parseInt(levelStrings[0]);
-				Arrays.fill(loggingLevels, level);
-			} catch (NumberFormatException e) {
-				Arrays.fill(loggingLevels, DEFAULT_LOG_LEVEL);
-			}
-		} else {
-			for (int i = 0; i < LOGGING_LEVELS_SIZE; i++) {
-				try {
-					if (i < levelStrings.length) {
-						loggingLevels[i] = Integer.parseInt(levelStrings[i]);
-					} else {
-						loggingLevels[i] = DEFAULT_LOG_LEVEL;
-					}
-				} catch (NumberFormatException e) {
-					loggingLevels[i] = DEFAULT_LOG_LEVEL;
-				}
-			}
-		}
-		debug = loggingLevels[4]; // The first level is the DecUtils level
-		DecUtils.out("DecUtils: debug level (4): " + debug);
-
-	}
 	public static int getDebugLevel(int n) {
-		if (n >= 0 && n < loggingLevels.length) {
-			return loggingLevels[n];
-		}
-		return 1; // Default level if out of bounds
+		return DecLog.level(n);
 	}
-	
-
 }

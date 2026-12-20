@@ -1,0 +1,8 @@
+package org.w3id.conjectures;
+/** countLiteralValues reads the values of ex:p of ex:x, which no atom of the body names; the cut put the typing of x (by the range of q, in part 1) and the two values (part 2) in different pieces: valid, Jena INVALID. Micro, raw parts, rules. */
+public class C30 {
+	public static void main(String[] args) {
+		String schema = "ex:R a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality \"1\"^^xsd:nonNegativeInteger . ex:C rdfs:subClassOf ex:R . ";
+		System.exit(Kit.run("C30", schema + "ex:q rdfs:range ex:C . ex:s ex:q ex:x .", "ex:x ex:p \"a\" , \"b\" .") > 0 ? 1 : 0);
+	}
+}

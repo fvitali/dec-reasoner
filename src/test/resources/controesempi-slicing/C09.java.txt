@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** production form: sub-property of rdfs:label stated only in B, FP on rdfs:label in A; x p y1, x p y2, y1 differentFrom y2 in A; label is not a data predicate in either closure */
+public class C09 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C09", "rdfs:label a owl:FunctionalProperty . ex:x ex:p ex:y1 , ex:y2 . ex:y1 owl:differentFrom ex:y2 .", "ex:p rdfs:subPropertyOf rdfs:label .") > 0 ? 1 : 0);
+	}
+}

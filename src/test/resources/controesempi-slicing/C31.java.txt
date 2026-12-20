@@ -1,0 +1,8 @@
+package org.w3id.conjectures;
+/** as C30 with maxCardinality 2, ex:p a owl:DatatypeProperty and three values. Micro, Mini, Full. */
+public class C31 {
+	public static void main(String[] args) {
+		String schema = "ex:R a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality \"1\"^^xsd:nonNegativeInteger . ex:C rdfs:subClassOf ex:R .  ex:p a owl:DatatypeProperty . ";
+		System.exit(Kit.run("C31", schema + "ex:q rdfs:range ex:C . ex:s ex:q ex:x .", "ex:x ex:p \"a\" , \"b\" , \"c\" .") > 0 ? 1 : 0);
+	}
+}

@@ -1,0 +1,16 @@
+# Complete example of Indirizzo_implementazione_DEC.md, section 2 (Guernica), plus the fixture datum
+# ":Zervos :diedIn 1970" required by Piano_test_DEC.md V01.
+@prefix : <urn:example:> .
+@prefix dec: <http://w3id.org/conjectures/> .
+
+:p { :Picasso :painted :Guernica . }
+:aliceView { :Zervos :wrote :p . }
+:brunoView { :Vasari :wrote :p . }
+:Alice :knows :aliceView .
+:Bruno :believes :brunoView .
+:knows a dec:epistemicPredicate .
+:wrote a dec:epistemicPredicate .
+:believes a dec:doxasticPredicate .
+:Vasari :diedIn 1574 .
+:Zervos :diedIn 1970 .
+:Guernica :createdIn 1937 .

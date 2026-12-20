@@ -1,0 +1,8 @@
+# regressioni.tsv - regression cases outside the 76 cases of the plan (same columns as casi.tsv)
+# codice	gruppo	requisiti	profili	decisioni
+REG01	REG	R01,R10	I0, IR, IO	-
+REG02	REG	R01,R10	I0, IR, IO	-
+REG03	REG	R01,R10	I0, IR, IO	-
+REG04	REG	R01,R10	I0, IR, IO	-
+REG05	REG	R10	I0, IR	-
+REG06	REG	R10	I0	-

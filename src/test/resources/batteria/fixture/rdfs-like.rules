@@ -1,0 +1,10 @@
+# rdfs-like.rules - Jena rules for dec:rulesFile: the RDFS consequences that the battery cases (F2) need.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+
+[subClassTransitive: (?a rdfs:subClassOf ?b) (?b rdfs:subClassOf ?c) -> (?a rdfs:subClassOf ?c)]
+[subPropertyTransitive: (?a rdfs:subPropertyOf ?b) (?b rdfs:subPropertyOf ?c) -> (?a rdfs:subPropertyOf ?c)]
+[typeInheritance: (?x rdf:type ?a) (?a rdfs:subClassOf ?b) -> (?x rdf:type ?b)]
+[propertyInheritance: (?x ?a ?y) (?a rdfs:subPropertyOf ?b) -> (?x ?b ?y)]
+[domain: (?x ?p ?y) (?p rdfs:domain ?c) -> (?x rdf:type ?c)]
+[range: (?x ?p ?y) (?p rdfs:range ?c) -> (?y rdf:type ?c)]

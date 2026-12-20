@@ -1,0 +1,16 @@
+# F5 - chronological shape of the Vasari case, flat projection form.
+# The anachronistic record has :writerDeath 1574 and :workCreation 1937; the compatible one 1950 and 1937.
+@prefix : <urn:example:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+:ChronologyFlat a sh:NodeShape ;
+  sh:targetClass :WritingRecord ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:select """
+      PREFIX : <urn:example:>
+      SELECT $this WHERE {
+        $this :writerDeath ?death ; :workCreation ?creation .
+        FILTER (?death < ?creation)
+      }
+    """
+  ] .

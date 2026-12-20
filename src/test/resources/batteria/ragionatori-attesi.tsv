@@ -1,0 +1,26 @@
+# ragionatori-attesi.tsv - expected failures of the battery run with each base reasoner selected by dec:baseReasoner
+# The build fails if a listed case passes or an unlisted case fails (BaseReasonerOutcome). A line per case and reasoner; "-" = case without reasoner parameter.
+# Reasons: limite-del-ragionatore (the reasoner does not have the inference the case needs) | difetto-noto (defect of dec) | non-realizzato (dec does not have the feature)
+# codice	ragionatore	motivo	nota
+K02	JENA_RULES	limite-del-ragionatore	the six RDFS-like rules of dec:rulesFile have nothing on owl:sameAs: the cross substitution :ClarkKent :can :fly is not derived where the case expects it (OWL Mini and Full do)
+K02	OWL_MICRO	limite-del-ragionatore	the reasoner does not use owl:sameAs: the local identity does not give the cross substitution :ClarkKent :can :fly in loisView (OWL Mini and Full do)
+K02	RDFS	limite-del-ragionatore	the reasoner does not use owl:sameAs: the local identity does not give the cross substitution :ClarkKent :can :fly in loisView (OWL Mini and Full do)
+K03	JENA_RULES	limite-del-ragionatore	the six RDFS-like rules of dec:rulesFile have nothing on owl:sameAs: the cross substitution :ClarkKent :can :fly is not derived where the case expects it (OWL Mini and Full do)
+K03	OWL_MICRO	limite-del-ragionatore	the reasoner does not use owl:sameAs: the local identity does not give the cross substitution :ClarkKent :can :fly in loisView (OWL Mini and Full do)
+K03	RDFS	limite-del-ragionatore	the reasoner does not use owl:sameAs: the local identity does not give the cross substitution :ClarkKent :can :fly in loisView (OWL Mini and Full do)
+K04	JENA_RULES	limite-del-ragionatore	the six RDFS-like rules of dec:rulesFile do not derive owl:sameAs from functional properties: no identity in R (OWL Mini and Full do)
+K04	OWL_MICRO	limite-del-ragionatore	the reasoner does not derive owl:sameAs from owl:FunctionalProperty / owl:InverseFunctionalProperty: no identity in R (OWL Mini and Full do)
+K04	RDFS	limite-del-ragionatore	the reasoner does not derive owl:sameAs from owl:FunctionalProperty / owl:InverseFunctionalProperty: no identity in R (OWL Mini and Full do)
+K06	JENA_RULES	limite-del-ragionatore	the six RDFS-like rules of dec:rulesFile have nothing on owl:sameAs: the cross substitution :ClarkKent :can :fly is not derived where the case expects it (OWL Mini and Full do)
+K06	OWL_MICRO	limite-del-ragionatore	the reasoner does not use owl:sameAs: R does not infer :ClarkKent :can :fly through the external identity (OWL Mini and Full do)
+K06	RDFS	limite-del-ragionatore	the reasoner does not use owl:sameAs: R does not infer :ClarkKent :can :fly through the external identity (OWL Mini and Full do)
+N05	JENA_RULES	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive p from R, so the cause is not the reasoner
+N05	OWL_FULL	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive p from R, so the cause is not the reasoner
+N05	OWL_MICRO	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive p from R, so the cause is not the reasoner
+N05	OWL_MINI	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive p from R, so the cause is not the reasoner
+N05	RDFS	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive p from R, so the cause is not the reasoner
+N06	JENA_RULES	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive q from its doxastic parent, so the cause is not the reasoner
+N06	OWL_FULL	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive q from its doxastic parent, so the cause is not the reasoner
+N06	OWL_MICRO	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive q from its doxastic parent, so the cause is not the reasoner
+N06	OWL_MINI	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive q from its doxastic parent, so the cause is not the reasoner
+N06	RDFS	non-realizzato	fails with all five reasoners, and in attesi.tsv for IR and IO: the conjectural world Ginner does not receive q from its doxastic parent, so the cause is not the reasoner

@@ -1,0 +1,65 @@
+package org.w3id.conjectures;
+
+import java.io.StringReader;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.apache.jena.graph.Graph;
+import org.apache.jena.reasoner.Reasoner;
+import org.apache.jena.reasoner.rulesys.OWLFBRuleReasonerFactory;
+import org.apache.jena.riot.Lang;
+import org.apache.jena.riot.RDFDataMgr;
+import org.apache.jena.sparql.graph.GraphFactory;
+
+/**
+ * tester of the invariants (2026-12-11), hole 3 of docs/paper/diagnosi-gruppo-full.md section 9.6, in a form that needs neither an identification nor a disjointness: a witness that collects statements from two data
+ * groups through two constants of the schema. C is a sub-class of some(p, D): the prototype of C has a visible witness w typed D. D has two hasValue restrictions on the transitive property P, with the
+ * constants V2 and V3 (hasValueIF: w P V2 and w P V3). The data say V2 P t2 and V3 P t3 (two groups: nothing ties V2 to V3). The backward rule transitiveProperty1b has the instances
+ * (w P V2), (V2 P t2) and (w P V3), (V3 P t3), each with a single data atom (the other is made from the schema), so SliceLinks sees no instance with sources in two groups, and the ties by hand of the
+ * members and of the hasValue constants tie what names V2 and what names V3, not V2 with V3. Whole closure: w P t2 and w P t3 on the same blank node; cut: every slice has its own copy of w, with one
+ * of the two. The control with a single constant (world W3h of the same probe) is equivalent. Probe: reasoner/bench/risultati-E08/controesempi-T103a/ProbeWorlds.java.txt, world W3g-witness-two-constants.
+ *
+ * Run (one JVM, OWL Full, one pass of Jena, the stable part of Jena as oracle as in OnePassSlicingDifferentialTest): compile this file in package org.w3id.conjectures on
+ * reasoner/target/classes + reasoner/target/test-classes + the Maven test classpath, then run it with an optional argument that is the link mode (rules, both; none: the default of Slicing.plan,
+ * which is the tight mode once E08-T102a is in). Prints "** DIFF" and exits 1 if the cut closure differs from the whole one.
+ */
+public class C38 {
+	static final String WORLD = "@prefix : <urn:example:slicing:> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
+		+ ":C a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :p ; owl:someValuesFrom :D ] .\n"
+		+ ":p a owl:ObjectProperty .\n"
+		+ ":q a owl:DatatypeProperty .\n"
+		+ ":E a owl:Class .\n"
+		+ ":P a owl:TransitiveProperty , owl:ObjectProperty .\n"
+		+ ":D a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :P ; owl:hasValue :V2 ] , [ a owl:Restriction ; owl:onProperty :P ; owl:hasValue :V3 ] .\n"
+		+ ":V2 :P :t2 . :t2 :q \"t2\" . :V3 :P :t3 . :t3 :q \"t3\" .\n"
+		+ ":a0 a :E ; :q \"v0\" .\n"
+		+ ":a1 a :E ; :q \"v1\" .\n"
+		+ ":a2 a :E ; :q \"v2\" .\n"
+		+ ":a3 a :E ; :q \"v3\" .\n"
+		+ ":a4 a :E ; :q \"v4\" .\n"
+		+ ":a5 a :E ; :q \"v5\" .\n"
+		+ ":a6 a :E ; :q \"v6\" .\n"
+		+ ":a7 a :E ; :q \"v7\" .\n"
+		+ ":a8 a :E ; :q \"v8\" .\n"
+		+ ":a9 a :E ; :q \"v9\" .\n"
+		+ ":a10 a :E ; :q \"v10\" .\n"
+		+ ":a11 a :E ; :q \"v11\" .\n"
+		+ ":a12 a :E ; :q \"v12\" .\n"
+		+ ":a13 a :E ; :q \"v13\" .\n"
+		+ ":a14 a :E ; :q \"v14\" .\n"
+		+ ":a15 a :E ; :q \"v15\" .\n";
+
+	public static void main(String[] args) {
+		org.apache.jena.sys.JenaSystem.init();
+		System.setProperty(Slicing.MIN_PROPERTY, "12");
+		System.setProperty(Slicing.SLICES_PROPERTY, "4");
+		Reasoner backend = BaseReasoners.create(OWLFBRuleReasonerFactory.URI, null, false);
+		Slicing.linkMode = args.length > 0 ? args[0] : null;
+		Graph g = GraphFactory.createDefaultGraph();
+		RDFDataMgr.read(g, new StringReader(WORLD), null, Lang.TURTLE);
+		AtomicInteger compared = new AtomicInteger(), skipped = new AtomicInteger();
+		List<String> problems = OnePassSlicingDifferentialTest.compare(backend, g, true, compared, skipped);
+		boolean bad = problems != null && !problems.isEmpty();
+		System.out.println((bad ? "** DIFF " : "   ") + "C38 mode=" + (args.length > 0 ? args[0] : "default") + " compared=" + compared + " skipped=" + skipped + (bad ? " " + problems : " equivalent"));
+		System.exit(bad ? 1 : 0);
+	}
+}

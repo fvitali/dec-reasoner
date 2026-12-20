@@ -1,0 +1,21 @@
+# F5 - chronological shape of the Vasari case, flat form: it reads the closure of a world united with the reality
+# (the data graph of the SHACL validation of the reasoner), so it needs neither GRAPH ?g nor a projection.
+# The violation: someone who wrote about a painting died before a work that is painted in the data was created.
+@prefix : <urn:example:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:WritingChronologyUnion a sh:NodeShape ;
+  sh:targetSubjectsOf :wrote ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "An author cannot describe this painting before its creation" ;
+    sh:select """
+      PREFIX : <urn:example:>
+      SELECT $this ?work WHERE {
+        $this :wrote ?g ; :diedIn ?death .
+        ?painter :painted ?work .
+        ?work :createdIn ?creation .
+        FILTER (?death < ?creation)
+      }
+    """
+  ] .

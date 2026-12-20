@@ -1,0 +1,8 @@
+# F6 - SHACL incompleteness.
+# With the data ":Book a :Publication" and no title, a conformance violation is expected,
+# not a negative commitment on the book having a title.
+@prefix : <urn:example:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+:RequiredTitle a sh:NodeShape ;
+  sh:targetNode :Book ;
+  sh:property [ sh:path :title ; sh:minCount 1 ] .

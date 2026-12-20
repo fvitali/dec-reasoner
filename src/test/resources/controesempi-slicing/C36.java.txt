@@ -1,0 +1,68 @@
+package org.w3id.conjectures;
+
+import java.io.StringReader;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.apache.jena.graph.Graph;
+import org.apache.jena.reasoner.Reasoner;
+import org.apache.jena.reasoner.rulesys.OWLFBRuleReasonerFactory;
+import org.apache.jena.riot.Lang;
+import org.apache.jena.riot.RDFDataMgr;
+import org.apache.jena.sparql.graph.GraphFactory;
+
+/**
+ * tester of the invariants (2026-12-11), hole 2 of docs/paper/diagnosi-gruppo-full.md section 9.6, a witness with two types. NOT a test of the code of today but a counterexample to the claim
+ * that the ties of the nodes born from the schema (OWL Full, one pass) are enough. C is a sub-class of some(p, D): the prototype of C gets a visible witness w, typed D. D is a sub-class of A1 and of A2,
+ * A1 and B1 are disjoint, A2 and B2 are disjoint, and the data have an instance of each of A1, B1, A2, B2 (x1, y1, x2, y2) and 16 filler statements. Rule distinct1 (owl-fb.rules) gives w
+ * "differentFrom" y1 (through A1/B1) AND y2 (through A2/B2): in the whole closure one blank node has both. The tie written by hand for the disjointness is per pair: it joins {x1, y1} and {x2, y2},
+ * two groups that nothing joins (no rule instance has atoms of both), and the slices are one per group; every slice has its own copy of w, with only one of the two statements. The group of blank
+ * nodes of the whole has no image in the cut: "w differentFrom y1" and "w differentFrom y2" are in two slices. Differs with rules, with both and with the tight mode of E08-T102a (snapshot of 12:38): the tie of distinct1 is a rule instance with two data atoms
+ * only inside one pair of classes, and here the pairs are two. Probe: reasoner/bench/risultati-E08/controesempi-T103a/ProbeWorlds.java.txt, world W2a-twotypes.
+ *
+ * Run (one JVM, OWL Full, one pass of Jena, the stable part of Jena as oracle as in OnePassSlicingDifferentialTest): compile this file in package org.w3id.conjectures on
+ * reasoner/target/classes + reasoner/target/test-classes + the Maven test classpath, then run it with an optional argument that is the link mode (rules, both; none: the default of Slicing.plan,
+ * which is the tight mode once E08-T102a is in). Prints "** DIFF" and exits 1 if the cut closure differs from the whole one.
+ */
+public class C36 {
+	static final String WORLD = "@prefix : <urn:example:slicing:> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
+		+ ":C a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :p ; owl:someValuesFrom :D ] .\n"
+		+ ":p a owl:ObjectProperty .\n"
+		+ ":q a owl:DatatypeProperty .\n"
+		+ ":E a owl:Class .\n"
+		+ ":D a owl:Class ; rdfs:subClassOf :A1, :A2 .\n"
+		+ ":A1 a owl:Class ; owl:disjointWith :B1 .\n"
+		+ ":A2 a owl:Class ; owl:disjointWith :B2 .\n"
+		+ ":B1 a owl:Class . :B2 a owl:Class .\n"
+		+ ":x1 a :A1 ; :q \"x1\" . :y1 a :B1 ; :q \"y1\" . :x2 a :A2 ; :q \"x2\" . :y2 a :B2 ; :q \"y2\" .\n"
+		+ ":a0 a :E ; :q \"v0\" .\n"
+		+ ":a1 a :E ; :q \"v1\" .\n"
+		+ ":a2 a :E ; :q \"v2\" .\n"
+		+ ":a3 a :E ; :q \"v3\" .\n"
+		+ ":a4 a :E ; :q \"v4\" .\n"
+		+ ":a5 a :E ; :q \"v5\" .\n"
+		+ ":a6 a :E ; :q \"v6\" .\n"
+		+ ":a7 a :E ; :q \"v7\" .\n"
+		+ ":a8 a :E ; :q \"v8\" .\n"
+		+ ":a9 a :E ; :q \"v9\" .\n"
+		+ ":a10 a :E ; :q \"v10\" .\n"
+		+ ":a11 a :E ; :q \"v11\" .\n"
+		+ ":a12 a :E ; :q \"v12\" .\n"
+		+ ":a13 a :E ; :q \"v13\" .\n"
+		+ ":a14 a :E ; :q \"v14\" .\n"
+		+ ":a15 a :E ; :q \"v15\" .\n";
+
+	public static void main(String[] args) {
+		org.apache.jena.sys.JenaSystem.init();
+		System.setProperty(Slicing.MIN_PROPERTY, "12");
+		System.setProperty(Slicing.SLICES_PROPERTY, "4");
+		Reasoner backend = BaseReasoners.create(OWLFBRuleReasonerFactory.URI, null, false);
+		Slicing.linkMode = args.length > 0 ? args[0] : null;
+		Graph g = GraphFactory.createDefaultGraph();
+		RDFDataMgr.read(g, new StringReader(WORLD), null, Lang.TURTLE);
+		AtomicInteger compared = new AtomicInteger(), skipped = new AtomicInteger();
+		List<String> problems = OnePassSlicingDifferentialTest.compare(backend, g, true, compared, skipped);
+		boolean bad = problems != null && !problems.isEmpty();
+		System.out.println((bad ? "** DIFF " : "   ") + "C36 mode=" + (args.length > 0 ? args[0] : "default") + " compared=" + compared + " skipped=" + skipped + (bad ? " " + problems : " equivalent"));
+		System.exit(bad ? 1 : 0);
+	}
+}

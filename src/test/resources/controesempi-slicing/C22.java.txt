@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** identity between properties, p owl:sameAs q stated in one part, q functional in the other, x p a, b with a differentFrom b: Jena gives invalid, the cut valid (a predicate that is identified is not tied). Mini and Full, raw and closed parts. */
+public class C22 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C22", "ex:x ex:p ex:a, ex:b . ex:a owl:differentFrom ex:b . ex:q a owl:FunctionalProperty .", "ex:p owl:sameAs ex:q .") > 0 ? 1 : 0);
+	}
+}

@@ -1,0 +1,10 @@
+# F4 - explicit refutation of an atomic content.
+# Expectation: NEG(R) holds the negative commitment on p; the content of :positiveBelief is kept and
+# incompatible with R. Neither q nor t is derived.
+@prefix : <urn:example:> .
+@prefix dec: <http://w3id.org/conjectures/> .
+:denied { :item :p :v . }
+:denied a dec:delusionalWorld .
+:believes a dec:doxasticPredicate .
+:Other :believes :positiveBelief .
+:positiveBelief { :item :p :v . }

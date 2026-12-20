@@ -55,8 +55,7 @@ Thumbs.db
 
 # ===== DEC REASONER SPECIFIC EXCLUSIONS =====
 
-# Docker files - not needed in source repository
-Dockerfile
+# Docker: the Dockerfile is versioned; local compose files are not
 docker-compose.yml
 .dockerignore
 
@@ -85,5 +84,5 @@ test_error.log
 *.tmp
 *.temp
 
-# Maven build directories (additional)
-dec-graphs/target/
+# Rewritten at every build (maven-antrun): not tracked
+.build/build-info.properties

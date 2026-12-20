@@ -1,0 +1,10 @@
+PREFIX : <http://example.org/bench/>
+PREFIX dec: <http://w3id.org/conjectures/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# A world nested four levels deep (W05 > W28 > W37 > W44 > W47): what it says about where people live.
+SELECT ?person ?city WHERE {
+	GRAPH :W47 { ?person :livesIn ?city }
+}

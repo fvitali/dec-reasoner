@@ -1,0 +1,12 @@
+PREFIX : <http://example.org/bench/>
+PREFIX dec: <http://w3id.org/conjectures/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Aggregation over the worlds: how many statements each named graph shows.
+SELECT ?g (COUNT(*) AS ?n) WHERE {
+	GRAPH ?g { ?s ?p ?o }
+}
+GROUP BY ?g
+ORDER BY DESC(?n) ?g

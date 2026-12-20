@@ -1,0 +1,20 @@
+# F5 - chronological shape of the Vasari case, dataset-aware form.
+# Valid only if the SHACL API in use exposes GRAPH ?g to the constraint; otherwise use F5-flat.ttl.
+@prefix : <urn:example:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:WritingChronology a sh:NodeShape ;
+  sh:targetSubjectsOf :wrote ;
+  sh:sparql [
+    a sh:SPARQLConstraint ;
+    sh:message "An author cannot describe this painting before its creation" ;
+    sh:select """
+      PREFIX : <urn:example:>
+      SELECT $this ?work WHERE {
+        $this :wrote ?g ; :diedIn ?death .
+        GRAPH ?g { ?painter :painted ?work }
+        ?work :createdIn ?creation .
+        FILTER (?death < ?creation)
+      }
+    """
+  ] .

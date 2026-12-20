@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** as C20 with a derived identity: p functional (in the other part) makes the classes A and B, its two values, the same; y a A, C and B disjointWith C. Mini and Full, raw and closed parts. */
+public class C21 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C21", "ex:x ex:p ex:A, ex:B . ex:y a ex:A, ex:C . ex:B owl:disjointWith ex:C .", "ex:p a owl:FunctionalProperty .") > 0 ? 1 : 0);
+	}
+}
