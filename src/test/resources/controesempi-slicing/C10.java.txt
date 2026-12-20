@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** same, literals (Mini flags two labels on a functional property) */
+public class C10 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C10", "rdfs:label a owl:FunctionalProperty . ex:x ex:p \"a\" , \"b\" .", "ex:p rdfs:subPropertyOf rdfs:label .") > 0 ? 1 : 0);
+	}
+}

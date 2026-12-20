@@ -1,0 +1,9 @@
+@prefix dec: <http://w3id.org/conjectures/> .
+@prefix ex:  <http://example.org/renaissance/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[]  dec:checkInconsistencies  true .
+
+rdf:subject  dec:closedFor  ex:mainAuthor , ex:commissionedBy , ex:conservationState .
+rdf:object   dec:closedFor  ex:sitter .

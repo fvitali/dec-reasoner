@@ -1,0 +1,78 @@
+# casi.tsv - manifest of the 76 cases of the acceptance battery (derived from Matrice_test_DEC.json and Piano_test_DEC.md, section 11)
+# codice	gruppo	requisiti	profili_piano	decisioni	tipo
+A01	A	R01	IR	-	meccanico
+A02	A	R02	I0, IR	-	meccanico
+A03	A	R02	I0, IR	-	meccanico
+A04	A	R02	I0, IR	-	meccanico
+A05	A	R02	I0, IR	-	meccanico
+A06	A	R01,R04	I0, IR	-	meccanico
+A07	A	R04	IR	-	meccanico
+A08	A	R04,R10	parser RDF1.2	-	meccanico
+A09	A	R02,R04	I0	-	meccanico
+A10	A	R10	I0, IR, IO	-	meccanico
+A11	A	R10	I0, IR	-	meccanico
+N01	N	R06	IR	-	meccanico
+N02	N	R06	IR	-	meccanico
+N03	N	R06	IR	-	meccanico
+N04	N	R06	IR	-	meccanico
+N05	N	R06	IR	-	meccanico
+N06	N	R06	IR	-	meccanico
+N07	N	R06,R07	IR	-	meccanico
+N08	N	R05,R07	IR	-	meccanico
+N09	N	R02,R07	I0, IR	-	meccanico
+N10	N	R07	IR	D02	meccanico
+N11	N	R05	I0, IR	D04,D07	meccanico
+K01	K	R03	IO, CP=on	-	meccanico
+K02	K	R03	IO, CP=on	-	meccanico
+K03	K	R03	IO, CP=on	-	meccanico
+K04	K	R03	IO, CP=on	-	meccanico
+K05	K	R03	IO, CP=on	D01	meccanico
+K06	K	R03	IO, CP=on	-	meccanico
+K07	K	R02,R03	I0, IO, CP=on	-	meccanico
+K08	K	R03	IO, CP=on	D03	meccanico
+K09	K	R03,R10	IO, CP=off	-	meccanico
+L01	L	R08	I0, IR	-	meccanico
+L02	L	R08	I0, IR	-	meccanico
+L03	L	R08	I0, IR	-	meccanico
+L04	L	R08	I0, IR	-	meccanico
+L05	L	R08	I0, IR	-	meccanico
+L06	L	R08	I0, IR	-	meccanico
+L07	L	R08	I0, IR	-	meccanico
+L08	L	R08	I0, IR	-	meccanico
+L09	L	R05,R08	I0, IR	-	meccanico
+L10	L	R05,R08	I0, IR	D06	meccanico
+L11	L	R05,R08	I0, IR	-	meccanico
+L12	L	R08	I0, IR	-	meccanico
+C01	C	R09	I0	-	meccanico
+C02	C	R09	I0	-	meccanico
+C03	C	R09	IO	D01	meccanico
+C04	C	R09	I0	-	meccanico
+C05	C	R09	I0	-	meccanico
+V01	V	R06,R08,R09	SR, SO	-	meccanico
+V02	V	R06,R08,R09	IR, IO	-	meccanico
+V03	V	R06,R08,R09	SR, SO	-	meccanico
+V04	V	R08,R09	SR	-	meccanico
+V05	V	R09	IR	-	meccanico
+V06	V	R09	IR, IO	-	meccanico
+V07	V	R09	SHACL, errori configurazione	-	meccanico
+V08	V	R07,R09	backend di test non terminante	-	meccanico
+V09	V	R05,R09	I0, IR	D04,D07	meccanico
+U01	U	R07,R10	IR	-	meccanico
+U02	U	R07,R10	IR	-	meccanico
+U03	U	R07,R10	IR	-	meccanico
+U04	U	R07,R10	IR	-	meccanico
+U05	U	R07,R10	SR	-	meccanico
+U06	U	R07,R10	IO	-	meccanico
+U07	U	R01,R10	IR	-	meccanico
+U08	U	R10	tutti	-	meccanico
+U09	U	R10	I0, IR	D04	meccanico
+P01	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P02	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P03	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P04	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P05	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P06	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P07	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P08	P	R04,R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P09	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico
+P10	P	R11	IR, IO, SR, SO; confronto differenziale con stesso profilo	-	meccanico

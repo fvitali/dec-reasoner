@@ -1,0 +1,4 @@
+@prefix dec: <http://w3id.org/conjectures/> .
+@prefix ex: <http://example.org/renaissance/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+rdf:subject dec:closedFor ex:commissionedBy .

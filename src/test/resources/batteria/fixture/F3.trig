@@ -1,0 +1,13 @@
+# F3 - external identity and local contents.
+# With CP=on the projection of :loisView contains exactly the two domain triples written here.
+@prefix : <urn:example:> .
+@prefix dec: <http://w3id.org/conjectures/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+[] dec:useCounterparts true .
+:Superman owl:sameAs :ClarkKent .
+:believes a dec:doxasticPredicate .
+:Lois :believes :loisView .
+:loisView {
+  :Superman :can :fly .
+  :ClarkKent :worksAt :DailyPlanet .
+}

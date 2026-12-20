@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** x a A, C in one part; B disjointWith C there; A owl:sameAs B stated in the other. Jena derives x a B (invalid); the cut ties no type statement to the identity of its class: valid. Mini and Full, raw and closed parts. Independent of dec.opt.slicing.module. */
+public class C20 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C20", "ex:x a ex:A, ex:C . ex:B owl:disjointWith ex:C .", "ex:A owl:sameAs ex:B .") > 0 ? 1 : 0);
+	}
+}

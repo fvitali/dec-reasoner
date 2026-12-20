@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** FP of rdfs:label reached through a sub-property: p subPropertyOf rdfs:label, label functional; x p 'a' (A) and x p 'b' (B). */
+public class C02 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C02", "ex:p rdfs:subPropertyOf rdfs:label . rdfs:label a owl:FunctionalProperty . ex:x ex:p \"a\" .", "ex:p rdfs:subPropertyOf rdfs:label . rdfs:label a owl:FunctionalProperty . ex:x ex:p \"b\" .") > 0 ? 1 : 0);
+	}
+}

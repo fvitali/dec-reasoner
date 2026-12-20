@@ -1,0 +1,17 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Epistemic analysis: disagreement between specific pairs of worlds (never over all the worlds).
+# The three pairs are on the Salvator Mundi: Leonardo/Luini, Leonardo/Boltraffio+Leonardo, Boltraffio/Boltraffio+Salai.
+SELECT ?a ?b ?disagree
+WHERE {
+  VALUES (?a ?b) {
+    (ex:SM_OnlyLeonardo ex:SM_OnlyLuini)
+    (ex:SM_OnlyLeonardo ex:SM_BoltraffioLeonardo)
+    (ex:SM_OnlyBoltraffio ex:SM_BoltraffioSalai)
+  }
+  BIND (EXISTS { ?a dec:disagreesWith ?b } AS ?disagree)
+}

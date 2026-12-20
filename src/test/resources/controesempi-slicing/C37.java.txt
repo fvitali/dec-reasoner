@@ -1,0 +1,64 @@
+package org.w3id.conjectures;
+
+import java.io.StringReader;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.apache.jena.graph.Graph;
+import org.apache.jena.reasoner.Reasoner;
+import org.apache.jena.reasoner.rulesys.OWLFBRuleReasonerFactory;
+import org.apache.jena.riot.Lang;
+import org.apache.jena.riot.RDFDataMgr;
+import org.apache.jena.sparql.graph.GraphFactory;
+
+/**
+ * tester of the invariants (2026-12-11), hole 2 of docs/paper/diagnosi-gruppo-full.md section 9.6, two invented nodes linked to each other. C is a sub-class of some(p, D); D is a sub-class of A1
+ * and of some(r, F); F is a sub-class of A2. The prototype of C has a witness w (typed D, A1) and w has a witness w2 (typed F, A2), linked by "w r w2": a group of two blank nodes. A1/B1 and A2/B2 are
+ * disjoint, one instance of each in the data (x1, y1, x2, y2: two groups). In the whole closure the group {w, w2} has w differentFrom y1 and w2 differentFrom y2 (and each node the copy
+ * of its type); in the cut a slice has the copy of the pair with only one of the two differences. No image for the group of blank nodes. Probe: reasoner/bench/risultati-E08/controesempi-T103a/ProbeWorlds.java.txt, world W2b-linked.
+ *
+ * Run (one JVM, OWL Full, one pass of Jena, the stable part of Jena as oracle as in OnePassSlicingDifferentialTest): compile this file in package org.w3id.conjectures on
+ * reasoner/target/classes + reasoner/target/test-classes + the Maven test classpath, then run it with an optional argument that is the link mode (rules, both; none: the default of Slicing.plan,
+ * which is the tight mode once E08-T102a is in). Prints "** DIFF" and exits 1 if the cut closure differs from the whole one.
+ */
+public class C37 {
+	static final String WORLD = "@prefix : <urn:example:slicing:> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
+		+ ":C a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :p ; owl:someValuesFrom :D ] .\n"
+		+ ":D a owl:Class ; rdfs:subClassOf :A1, [ a owl:Restriction ; owl:onProperty :r ; owl:someValuesFrom :F ] .\n"
+		+ ":F a owl:Class ; rdfs:subClassOf :A2 .\n"
+		+ ":p a owl:ObjectProperty . :r a owl:ObjectProperty . :q a owl:DatatypeProperty . :E a owl:Class .\n"
+		+ ":A1 a owl:Class ; owl:disjointWith :B1 .\n"
+		+ ":A2 a owl:Class ; owl:disjointWith :B2 .\n"
+		+ ":B1 a owl:Class . :B2 a owl:Class .\n"
+		+ ":x1 a :A1 ; :q \"x1\" . :y1 a :B1 ; :q \"y1\" . :x2 a :A2 ; :q \"x2\" . :y2 a :B2 ; :q \"y2\" .\n"
+		+ ":a0 a :E ; :q \"v0\" .\n"
+		+ ":a1 a :E ; :q \"v1\" .\n"
+		+ ":a2 a :E ; :q \"v2\" .\n"
+		+ ":a3 a :E ; :q \"v3\" .\n"
+		+ ":a4 a :E ; :q \"v4\" .\n"
+		+ ":a5 a :E ; :q \"v5\" .\n"
+		+ ":a6 a :E ; :q \"v6\" .\n"
+		+ ":a7 a :E ; :q \"v7\" .\n"
+		+ ":a8 a :E ; :q \"v8\" .\n"
+		+ ":a9 a :E ; :q \"v9\" .\n"
+		+ ":a10 a :E ; :q \"v10\" .\n"
+		+ ":a11 a :E ; :q \"v11\" .\n"
+		+ ":a12 a :E ; :q \"v12\" .\n"
+		+ ":a13 a :E ; :q \"v13\" .\n"
+		+ ":a14 a :E ; :q \"v14\" .\n"
+		+ ":a15 a :E ; :q \"v15\" .\n";
+
+	public static void main(String[] args) {
+		org.apache.jena.sys.JenaSystem.init();
+		System.setProperty(Slicing.MIN_PROPERTY, "12");
+		System.setProperty(Slicing.SLICES_PROPERTY, "4");
+		Reasoner backend = BaseReasoners.create(OWLFBRuleReasonerFactory.URI, null, false);
+		Slicing.linkMode = args.length > 0 ? args[0] : null;
+		Graph g = GraphFactory.createDefaultGraph();
+		RDFDataMgr.read(g, new StringReader(WORLD), null, Lang.TURTLE);
+		AtomicInteger compared = new AtomicInteger(), skipped = new AtomicInteger();
+		List<String> problems = OnePassSlicingDifferentialTest.compare(backend, g, true, compared, skipped);
+		boolean bad = problems != null && !problems.isEmpty();
+		System.out.println((bad ? "** DIFF " : "   ") + "C37 mode=" + (args.length > 0 ? args[0] : "default") + " compared=" + compared + " skipped=" + skipped + (bad ? " " + problems : " equivalent"));
+		System.exit(bad ? 1 : 0);
+	}
+}

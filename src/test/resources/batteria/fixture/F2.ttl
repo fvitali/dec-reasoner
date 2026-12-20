@@ -1,0 +1,6 @@
+# F2 - two-step controlled inference.
+# The runner puts these triples only in the schemas/contexts the case names.
+@prefix : <urn:example:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+:p rdfs:subPropertyOf :q .
+:q rdfs:subPropertyOf :t .

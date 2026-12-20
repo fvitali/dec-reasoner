@@ -1,0 +1,16 @@
+PREFIX : <http://example.org/bench/>
+PREFIX dec: <http://w3id.org/conjectures/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Cognitive chain of three citations: reality cites a world for someone, that world cites a second, the second a third; read the content of the third.
+# The filters keep named worlds only: GRAPH cannot be given a triple term, which the nameless worlds are (Jena stops on it).
+SELECT ?s ?p ?o WHERE {
+	?k a dec:cognitivePredicate .
+	?a1 ?k ?w1 . FILTER(isIRI(?w1))
+	GRAPH ?w1 { ?a2 ?k ?w2 . FILTER(isIRI(?w2)) }
+	GRAPH ?w2 { ?a3 ?k ?w3 . FILTER(isIRI(?w3)) }
+	GRAPH ?w3 { ?s ?p ?o . }
+}
+LIMIT 1000

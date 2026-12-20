@@ -1,0 +1,13 @@
+# F1 - epistemic chain and belief branch.
+# Expectation: p in the world attributed to Bruno inside :outer, and in the world :outer;
+# no p in R from this chain. The local declaration of :knows does not become global through the doxastic branch.
+@prefix : <urn:example:> .
+@prefix dec: <http://w3id.org/conjectures/> .
+:knows a dec:epistemicPredicate .
+:believes a dec:doxasticPredicate .
+:Alice :believes :outer .
+:outer {
+  :Bruno :knows :inner .
+  :knows a dec:epistemicPredicate .
+}
+:inner { :item :p :v . }

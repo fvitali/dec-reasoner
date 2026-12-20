@@ -1,0 +1,12 @@
+PREFIX : <http://example.org/bench/>
+PREFIX dec: <http://w3id.org/conjectures/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# The types of the worlds: how many worlds per DEC type.
+SELECT ?type (COUNT(DISTINCT ?w) AS ?n) WHERE {
+	VALUES ?type { dec:epistemicWorld dec:doxasticWorld dec:conjecturalWorld dec:sharedWorld dec:verbatimWorld }
+	?w a ?type .
+}
+GROUP BY ?type

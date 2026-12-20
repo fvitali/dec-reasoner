@@ -1,0 +1,14 @@
+PREFIX ex:   <http://example.org/renaissance/>
+PREFIX dec:  <http://w3id.org/conjectures/>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# Traditional analysis: paintings per holding institution (ex:holder; E05-T014b q01 adapted to the Wikidata dataset).
+SELECT ?holder ?holderLabel (COUNT(DISTINCT ?p) AS ?paintings)
+WHERE {
+  ?p a ex:Painting ; ex:holder ?holder .
+  ?holder rdfs:label ?holderLabel .
+}
+GROUP BY ?holder ?holderLabel
+ORDER BY DESC(?paintings) ?holderLabel

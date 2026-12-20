@@ -1,0 +1,8 @@
+package org.w3id.conjectures;
+/** as C30 with the type of x from ex:q2 owl:inverseOf ex:q and ex:q2 rdfs:domain ex:C. Micro. */
+public class C32 {
+	public static void main(String[] args) {
+		String schema = "ex:R a owl:Restriction ; owl:onProperty ex:p ; owl:maxCardinality \"1\"^^xsd:nonNegativeInteger . ex:C rdfs:subClassOf ex:R . ";
+		System.exit(Kit.run("C32", schema + "ex:q2 owl:inverseOf ex:q . ex:q2 rdfs:domain ex:C . ex:s ex:q ex:x .", "ex:x ex:p \"a\" , \"b\" .") > 0 ? 1 : 0);
+	}
+}

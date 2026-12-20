@@ -1,0 +1,88 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Virtual machine crash logs
+hs_err_pid*
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== DEC REASONER SPECIFIC EXCLUSIONS =====
+
+# Docker: the Dockerfile is versioned; local compose files are not
+docker-compose.yml
+.dockerignore
+
+# Fuseki runtime data and databases
+Data-*/
+fuseki/
+*.lock
+tdb.lock
+*.tdb
+*.bpt
+*.dat
+*.idn
+*.jrnl
+*.bdf
+*.obj
+
+# Build artifacts
+*.tar
+fuseki-server.jar
+
+# Test and runtime logs
+test_error.log
+*.out
+
+# Temporary files
+*.tmp
+*.temp
+
+# Rewritten at every build (maven-antrun): not tracked
+.build/build-info.properties

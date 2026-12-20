@@ -1,0 +1,7 @@
+package org.w3id.conjectures;
+/** p inverseOf rdfs:seeAlso stated only in B; seeAlso functional in A */
+public class C14 {
+	public static void main(String[] args) {
+		System.exit(Kit.run("C14", "rdfs:seeAlso a owl:FunctionalProperty . ex:y1 ex:p ex:x . ex:y2 ex:p ex:x . ex:y1 owl:differentFrom ex:y2 .", "ex:p owl:inverseOf rdfs:seeAlso .") > 0 ? 1 : 0);
+	}
+}
