@@ -599,7 +599,7 @@ To move a deployment from the 1.0:
    contains the inferences the 1.0 had materialised.
 
 The measurements in `evaluation/` do not apply to the 2.0, which evaluates differently (see
-[Limitations](#limitations)).
+[Limitations](#limitations)). The measurements of the 2.0 are in the [test report](docs/test-report.md).
 
 ## Limitations
 
@@ -635,6 +635,8 @@ Some tests need datasets that are not part of this repository (the evaluation da
 `prestazioni` (performance) are excluded from the ordinary build; `mvn test -Pprestazioni` runs them. A single class
 can be run with `mvn test -Dtest=ClassName`.
 
+The tests of the 2.0 and their measurements (correctness, comparison with the 1.0, nested worlds, scale) are described in the [test report](docs/test-report.md).
+
 ## Repository layout
 
 ```text
@@ -643,6 +645,7 @@ dec-reasoner/
 ├── README.md
 ├── LICENSE
 ├── Dockerfile                  Fuseki 5.1.0 image with the DEC jar (local experiments)
+├── docs/                       test report of the 2.0 (test-report.md)
 ├── evaluation/                 measurements of the 1.0 cited by the paper (1.0 only)
 └── src/
     ├── main/
