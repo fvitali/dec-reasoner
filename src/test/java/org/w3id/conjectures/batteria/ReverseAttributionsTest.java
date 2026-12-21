@@ -34,7 +34,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 class ReverseAttributionsTest {
 	/** How a counterpart name looks inside the text of a row. */
 	private static final Pattern NAME = Pattern.compile(Pattern.quote(Harness.COUNTERPART_NAMESPACE) + "[0-9a-f]+");
-	/** The categories a predicate can have, with the type of world each one gives (there is no shared predicate: PM-142-1). */
+	/** The categories a predicate can have, with the type of world each one gives (there is no shared predicate). */
 	private static final String[] CATEGORIES = { "verbatim", "doxastic", "epistemic", "conjectural" };
 
 	/**

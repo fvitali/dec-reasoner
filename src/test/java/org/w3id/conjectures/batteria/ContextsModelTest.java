@@ -131,7 +131,7 @@ class ContextsModelTest {
 
 	/**
 	 * An epistemic world that clashes with the default graph, which is epistemic too, is not in disagreement with the reality and not delusional: the
-	 * reality, which holds both, is the one that is inconsistent (B3, E06-T007a; before, the world was found delusional and for that the reality inconsistent).
+	 * reality, which holds both, is the one that is inconsistent (B3; before, the world was found delusional and for that the reality inconsistent).
 	 */
 	@Test
 	void incompatibility_twoEpistemicContentsThatClashMakeTheRealityInconsistent() {

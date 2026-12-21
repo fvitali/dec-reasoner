@@ -81,7 +81,7 @@ class SlicedValidationReplicateOffTest {
 		}
 	}
 
-	/** The two corrections together are the old code: the disjointness is tied at once and the nodes are not tied, as before E08-T082a, and the first case is lost again (each one alone is enough for it). */
+	/** The two corrections together are the old code: the disjointness is tied at once and the nodes are not tied, as before, and the first case is lost again (each one alone is enough for it). */
 	@Test
 	void readingTheDisjointnessAtOnceAsBeforeLosesTheFirstCase() {
 		SliceLinks.instancesAlways = false;

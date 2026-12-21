@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * WitnessMergeLabTest.java - the worlds of docs/paper/diagnosi-gruppo-full.md section 13 and the ones that try the merge of E08-T125a, cut with the witnesses of OWL Full.
+ * WitnessMergeLabTest.java - the worlds of docs/paper/diagnosi-gruppo-full.md section 13 and the ones that try the merge, cut with the witnesses of OWL Full.
  */
 package org.w3id.conjectures;
 

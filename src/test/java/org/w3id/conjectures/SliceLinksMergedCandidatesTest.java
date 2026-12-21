@@ -29,7 +29,7 @@ import org.junit.jupiter.api.Test;
  * {@code (?b ?p ?o)} with {@code ?p} and {@code ?o} known, where the list of the object (with the entry that does not know it) is shorter than the one of the 12 statements of {@code ex:has}. It
  * reaches the one branch that no other test reaches, the one counted by {@link SliceLinks#MERGED}. The whole union and the cut are invalid ({@code u} and {@code w} share the value {@code ex:o} of an
  * inverse functional property, so they are the same, and they are said to be different), the branch is taken (the counter is above 0) and the verdict is the same with the list of the first known place
- * ({@link SliceLinks#shortestCandidates} false, as before E08-T076a).
+ * ({@link SliceLinks#shortestCandidates} false, as before).
  */
 class SliceLinksMergedCandidatesTest {
 	private static final String RULES = "@prefix ex: <urn:ex:>.\n"

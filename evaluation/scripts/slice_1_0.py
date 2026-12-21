@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
-"""Slicing a mano per la 1.0 (E06-T005l): una fetta per componente connessa di opere.
+"""Manual slicing for 1.0: one slice per connected component of works.
 
-Uso: python3 -I slice_1_0.py <dataset.nq> <cartella di uscita> [--closed-subject p1,p2,..] [--closed-object q1,..]
-  <dataset.nq>: il .trig convertito con measure/Conv.java (una quad per riga).
-  Uscita (cartella generata, non versionata): f<NNNN>.trig (una fetta), controls/*.trig (dichiarazioni di controllo), manifest.json, report.txt.
+Usage: python3 -I slice_1_0.py <dataset.nq> <output folder> [--closed-subject p1,p2,..] [--closed-object q1,..]
+  <dataset.nq>: the .trig converted with measure/Conv.java (one quad per line).
+  Output (generated folder, not versioned): f<NNNN>.trig (one slice), controls/*.trig (control declarations), manifest.json, report.txt.
 
-Regole (analisi di E06-T005k):
-  opere      = soggetti di rdf:type ex:Painting nel grafo di default.
-  mondo      = ogni grafo nominato che non sia lo S_Shared.
-  mondi->opere: aboutWork del mondo o del suo Claim (Claim inWorld mondo), piu' le opere citate nelle triple del grafo.
-  componente = unione delle opere che (1) compaiono nello stesso mondo, (2) sono legate da una tripla sameAs/differentFrom
-               (in qualunque grafo, fuori dallo S_Shared), (3) hanno lo stesso soggetto di un predicato chiuso per oggetto
-               (rdf:object dec:closedFor ex:sitter: stesso oggetto di ex:sitter), (4) sono legate da una tripla opera-opera qualunque.
-  fetta      = l'intero S_Shared; le dichiarazioni dec (triple con predicato o oggetto in dec:, quelle dei predicati
-               doxastici/epistemici e del mondo condiviso); i fatti della realta' delle opere della componente (e i loro nodi
-               Claim, Gruppo, mondo); i grafi dei suoi mondi; le righe believes/establishes che citano i suoi mondi;
-               gli individui menzionati (chiusura: tutte le loro triple di default e, a catena, quelle degli individui
-               a cui puntano: citta' -> paese). Le triple su opere di altre componenti non si portano.
-  caricamenti per fetta (la 1.0 ricorda un solo `rdf:subject dec:closedFor` per passata, vedi README del bench):
-     A  nessuna dichiarazione di controllo
-     B  un caricamento per predicato chiuso per soggetto (ciascuno con la SOLA sua dichiarazione), piu' uno per ogni
-        predicato chiuso per oggetto che compaia nella fetta
-     C  i caricamenti di B piu' uno con `[] dec:checkInconsistencies true`
-  Il manifest elenca anche i caricamenti B "inutili per costruzione" (nessun termine collegato al predicato nella fetta
-  fuori dallo S_Shared): non sono tolti, la misura puo' decidere (--prune del lettore).
+Rules (from the analysis of the earlier work):
+  works      = subjects of rdf:type ex:Painting in the default graph.
+  world      = every named graph that is not S_Shared.
+  worlds->works: aboutWork of the world or of its Claim (Claim inWorld world), plus the works cited in the triples of the graph.
+  component  = union of the works that (1) appear in the same world, (2) are linked by a sameAs/differentFrom triple
+               (in any graph, outside S_Shared), (3) have the same subject of a predicate closed by object
+               (rdf:object dec:closedFor ex:sitter: same object as ex:sitter), (4) are linked by any work-to-work triple.
+  slice      = the whole S_Shared; the dec declarations (triples with a predicate or object in dec:, those of the
+               doxastic/epistemic predicates and of the shared world); the reality facts of the component's works (and
+               their Claim, Group, world nodes); the graphs of its worlds; the believes/establishes lines that cite its
+               worlds; the mentioned individuals (closure: all their default triples and, in a chain, those of the
+               individuals they point to: city -> country). Triples on works of other components are not carried over.
+  loads per slice (1.0 remembers only one `rdf:subject dec:closedFor` per pass, see the bench README):
+     A  no control declaration
+     B  one load per predicate closed by subject (each with ONLY its own declaration), plus one for each
+        predicate closed by object that appears in the slice
+     C  the loads of B plus one with `[] dec:checkInconsistencies true`
+  The manifest also lists the B loads that are "useless by construction" (no term linked to the predicate in the slice
+  outside S_Shared): they are not removed, the measurement may decide (--prune of the reader).
 """
 import collections, json, os, re, sys
 
@@ -40,7 +40,7 @@ def u(x):
 
 
 def parse_line(line):
-    """Una riga N-Quads -> (s, p, o, g) con i nodi nella forma testuale N-Quads (g None = grafo di default)."""
+    """One N-Quads line -> (s, p, o, g) with the nodes in N-Quads text form (g None = default graph)."""
     m = re.match(r"(\S+) (\S+) ", line)
     s, p, rest = m.group(1), m.group(2), line[m.end():]
     if rest.startswith('"'):
@@ -94,9 +94,9 @@ def make(nq, out, closed_subject, closed_object):
     worlds = [g for g in graphs if g != SS]
     works = sorted({s for s, p, o in D if p == TYPE and o == PAINTING})
     workset = set(works)
-    # predicati dichiarati (believes, establishes, ...): soggetto con rdf:type dec:...Predicate
+    # declared predicates (believes, establishes, ...): subject with rdf:type dec:...Predicate
     epi_preds = {s for s, p, o in D if p == TYPE and o.startswith("<" + DECNS) and o.endswith("Predicate>")}
-    # --- mondo -> opere
+    # --- world -> works
     claim_world, claim_work, world_work = {}, collections.defaultdict(set), collections.defaultdict(set)
     for s, p, o in D:
         if p == INWORLD:
@@ -114,7 +114,7 @@ def make(nq, out, closed_subject, closed_object):
             for x in (s, o):
                 if x in workset:
                     world_work[g].add(x)
-    # --- componenti
+    # --- components
     uf = UF()
     for w in works:
         uf.find(w)
@@ -151,7 +151,7 @@ def make(nq, out, closed_subject, closed_object):
         comps[c].append(w)
     comp_ids = sorted(comps, key=lambda c: (-len(comps[c]), c))
     cname = {c: "f%04d" % (i + 1) for i, c in enumerate(comp_ids)}
-    # mondo -> componenti (un mondo senza opere non esiste nei dati: se capita, va in tutte e lo si segnala)
+    # world -> components (a world without works does not exist in the data: if it happens, it goes into all of them and is reported)
     world_comp = {}
     orphan_worlds = []
     for g in worlds:
@@ -162,15 +162,15 @@ def make(nq, out, closed_subject, closed_object):
             orphan_worlds.append(g)
         else:
             raise SystemExit("mondo su piu' componenti (errore di unione): " + g)
-    # --- assegnazione delle triple di default
+    # --- assignment of the default triples
     dec_decl = [t for t in D if t[1].startswith("<" + DECNS) or t[2].startswith("<" + DECNS) or t[0] in epi_preds or t[0] == SS]
     dec_set = set(dec_decl)
     special = set(worlds) | set(claim_world) | set(claim_work) | {SS}
-    groups = collections.defaultdict(set)    # Gruppo -> componenti dei mondi che cita
+    groups = collections.defaultdict(set)    # Group -> components of the worlds it cites
     for s, p, o in D:
         if p in epi_preds and o in world_comp:
             groups[s].add(world_comp[o])
-    node_comps = collections.defaultdict(set)  # nodo (opera, mondo, claim, gruppo) -> componenti
+    node_comps = collections.defaultdict(set)  # node (work, world, claim, group) -> components
     for w in works:
         node_comps[w].add(comp_of_work[w])
     for g, c in world_comp.items():
@@ -194,12 +194,12 @@ def make(nq, out, closed_subject, closed_object):
             for c in node_comps[s]:
                 slices[c]["D"].add(t)
         else:
-            unassigned.append(t)   # individui: sotto
+            unassigned.append(t)   # individuals: below
     for g in worlds:
         cs = [world_comp[g]] if g in world_comp else list(comps)
         for c in cs:
             slices[c]["G"][g] |= set(graphs[g])
-    # --- individui menzionati (un livello, piu' i tipi dei loro oggetti)
+    # --- mentioned individuals (one level, plus the types of their objects)
     by_subj = collections.defaultdict(list)
     for t in unassigned:
         by_subj[t[0]].append(t)
@@ -217,7 +217,7 @@ def make(nq, out, closed_subject, closed_object):
             pass
         todo = sorted(x for x in mention if x in by_subj and x not in workset)
         seen = set(todo)
-        while todo:                       # chiusura sugli individui condivisi (citta' -> paese, ...)
+        while todo:                       # closure over shared individuals (city -> country, ...)
             x = todo.pop()
             for t in by_subj[x]:
                 if t[2] in workset and comp_of_work[t[2]] != c:
@@ -227,7 +227,7 @@ def make(nq, out, closed_subject, closed_object):
                 if is_iri(o) and o in by_subj and o not in workset and o not in seen:
                     seen.add(o)
                     todo.append(o)
-    # --- controllo di copertura
+    # --- coverage check
     covered = set(dec_decl)
     for c in comps:
         covered |= slices[c]["D"]
@@ -241,7 +241,7 @@ def make(nq, out, closed_subject, closed_object):
         for c in comps:
             got |= slices[c]["G"].get(g, set())
         miss_graph += [(t, g) for t in ts if t not in got]
-    # --- scrittura
+    # --- writing
     os.makedirs(out + "/controls", exist_ok=True)
     for q in closed_subject:
         open("%s/controls/closed-%s.trig" % (out, q), "w").write(HEAD + "rdf:subject dec:closedFor ex:%s .\n" % q)
@@ -301,8 +301,8 @@ def make(nq, out, closed_subject, closed_object):
 
 
 def related_terms(ss_triples, closed_subject):
-    """Per ogni predicato chiuso p: i termini che, se compaiono nei dati di una fetta, possono far nascere p per inferenza
-    (p stesso e le proprieta' legate a p dagli assiomi dello S_Shared: subPropertyOf, equivalentProperty, inverseOf, a catena)."""
+    """For each closed predicate p: the terms that, if they appear in a slice's data, can make p arise by inference
+    (p itself and the properties linked to p by the axioms of S_Shared: subPropertyOf, equivalentProperty, inverseOf, chains)."""
     links = collections.defaultdict(set)
     for s, p, o in ss_triples:
         if p in (u(RDFS + "subPropertyOf"), u(OWL + "equivalentProperty"), u(OWL + "inverseOf")):

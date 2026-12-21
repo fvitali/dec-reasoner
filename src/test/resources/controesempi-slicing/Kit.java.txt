@@ -1,8 +1,8 @@
-// Controesempi alla validazione a fette. Non compilato dal build (estensione.java.txt).
-// Uso: copiare i file .java.txt senza ".txt" in un'unica cartella con package org.w3id.conjectures, compilare su reasoner/target/classes + classpath di Maven
-// (mvn -o dependency:build-classpath), eseguire C09, C10, C14 (e C02): stampano per Micro, Mini, Full, parti grezze e chiuse, "** DIFF" dove il verdetto a fette
-// differisce da Jena. Riferimento: Jena sull'unione senza gli assiomi (come la validazione di produzione, OwlControl#validateThin); -Dkit.reference=full per
-// confrontare con l'unione intera con gli assiomi. Fuzz.java: ricerca casuale (args: profilo 0|1|2|all, primo seme, numero di semi).
+// Counter-examples to the cut validation. Not compiled by the build (extension .java.txt).
+// Use: copy the .java.txt files without ".txt" into a single folder with package org.w3id.conjectures, compile against reasoner/target/classes + the Maven classpath
+// (mvn -o dependency:build-classpath), run C09, C10, C14 (and C02): they print, for Micro, Mini, Full, raw and closed parts, "** DIFF" where the verdict of the cut
+// differs from Jena. Reference: Jena on the union without the axioms (like the production validation, OwlControl#validateThin); -Dkit.reference=full to
+// compare with the whole union with the axioms. Fuzz.java: random search (args: profile 0|1|2|all, first seed, number of seeds).
 package org.w3id.conjectures;
 
 import java.io.StringReader;

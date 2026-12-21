@@ -63,11 +63,11 @@ class ForwardEqualityDifferentialTest {
 	private static final List<Node> CLASSES = List.of(uri(EX + "C0"), uri(EX + "C1"), uri(EX + "C2"), uri(EX + "C3"));
 	private static final List<Node> PROPERTIES = List.of(uri(EX + "p0"), uri(EX + "p1"), uri(EX + "p2"), uri(EX + "p3"));
 	private static final List<Node> INDIVIDUALS = List.of(uri(EX + "i0"), uri(EX + "i1"), uri(EX + "i2"), uri(EX + "i3"));
-	/** The worlds on which a run of Jena does not return (memory is exhausted, with the standard reasoner too), by seed of the extension, for Full; found by the probe of E08-T042a. */
+	/** The worlds on which a run of Jena does not return (memory is exhausted, with the standard reasoner too), by seed of the extension, for Full; found by a probe. */
 	private static final Set<Long> NOT_SETTLING_FULL_BASIC = Set.of(8_000_012L, 8_000_031L, 8_000_040L);
 	private static final Set<Long> NOT_SETTLING_FULL_EXTENDED = Set.of(8_500_000L, 8_500_003L, 8_500_019L, 8_500_027L, 8_500_038L);
 	/**
-	 * The world where Jena is not repeatable (found in E08-T047a, explained in E08-T049a and E08-T080a: rule {@code oneOf2} and the built-in {@code listEqual}, which reads one
+	 * The world where Jena is not repeatable (rule {@code oneOf2} and the built-in {@code listEqual}, which reads one
 	 * {@code rdf:first} per list cell, the first one the graph lists, and after the equality {@code i0 = i1} a cell has two; with the standard reasoner too the outcome depends on the order of the
 	 * statements, with the twin also on the labels of the blank nodes, which are random). Not compared in the restricted test; in the plain test it is compared except for {@link #UNSTABLE_STATEMENTS}.
 	 */

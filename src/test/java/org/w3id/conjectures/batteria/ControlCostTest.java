@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * {@code [] dec:checkInconsistencies true} compares the pairs of every level, and worlds that cite each other have many levels: with n of them there are about n + n^2 + n^3
- * occurrences. Twelve root worlds, hypotheses and beliefs, cite each other; with OWL Full the control took more than the cap of a request (60 s) before E06-T008a, and it takes
+ * occurrences. Twelve root worlds, hypotheses and beliefs, cite each other; with OWL Full the control took more than the cap of a request (60 s) before the fix, and it takes
  * well under it now. The bounds are far above what the control takes, so that a slow machine does not fail them, and far below what it took.
  */
 class ControlCostTest {

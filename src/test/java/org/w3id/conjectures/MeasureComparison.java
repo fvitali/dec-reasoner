@@ -15,7 +15,7 @@ import java.util.Map;
  * Two sections of the report, in the terms of the fifth measure of the 1.0: for every size, reasoner and variant (A inference only,
  * B with {@code closedFor}, C with also {@code checkInconsistencies}) the time of the 2.0 on the whole dataset beside the load time of the 1.0 on the whole dataset (its Table 1)
  * and on the slices cut by hand (its Table 2); and the seeded cases found against those expected, by kind. The figures of the 1.0 are read from that file as they are written there
- * ("oltre 2 min", "ieri, dataset senza dichiarazione di establishes"), and are left out when the file is not found. The load of the 1.0 holds the permeation, the inference and the
+ * ("over 2 min", "yesterday, dataset without a declaration of establishes"), and are left out when the file is not found. The load of the 1.0 holds the permeation, the inference and the
  * controls, as the evaluation of the 2.0 does, so the two are the time before the first answer. State: none.
  */
 final class MeasureComparison {

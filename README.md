@@ -24,6 +24,7 @@ A live demonstrator is available at <https://w3id.org/conjectures/dec>. The web 
 
 - [Status and requirements](#status-and-requirements)
 - [Quick start](#quick-start)
+- [Windows (PowerShell)](#windows-powershell)
 - [What DEC adds to RDF](#what-dec-adds-to-rdf)
 - [Permeation model](#permeation-model)
 - [Disagreements and delusional worlds](#disagreements-and-delusional-worlds)
@@ -91,7 +92,7 @@ java -cp "../dec-reasoner/target/dec-2.0.0.jar:fuseki-server.jar" \
 The DEC jar must come **before** `fuseki-server.jar` on the classpath: it contains a copy of Jena's rule-engine
 class `org.apache.jena.reasoner.rulesys.impl.Generator` (the only change is a deterministic iteration order, see the
 header of `src/main/java/org/apache/jena/reasoner/rulesys/impl/Generator.java`), and that copy has to win over the
-one inside the Fuseki jar. On Windows replace `:` with `;` in the classpath.
+one inside the Fuseki jar. On Windows replace `:` with `;` in the classpath: see [Windows (PowerShell)](#windows-powershell).
 
 When the server is up, the log says `DecDataset version 2.0.<n>` and `Started ... on port 3030`. The provided
 configuration exposes one in-memory dataset as `/dec`:
@@ -195,6 +196,152 @@ Nothing of this is stored: the dataset holds only the eight statements that were
 computed when a query asks for them. Because the data call DEC (they hold statements with terms of the DEC
 namespace), every non-empty answer also carries the version of the build in the default graph, as
 `dec:buildVersion "2.0.<n>"` and `dec:buildTime "<date>"` on one blank node.
+
+## Windows (PowerShell)
+
+The Quick start above uses a Unix shell. On Windows 10 or 11 use PowerShell (the one that comes with Windows, 5.1, or
+PowerShell 7: the commands below work in both). Differences from the Unix commands: the classpath separator is `;`
+instead of `:`, paths use `\`, and `curl` must be written `curl.exe` (in Windows PowerShell 5.1 `curl` is an alias of
+`Invoke-WebRequest`, which does not take curl's options).
+### 1. Install JDK, git and Maven
+
+The JDK and git come from `winget`:
+
+```powershell
+winget install --id EclipseAdoptium.Temurin.21.JDK -e
+winget install --id Git.Git -e
+```
+
+Close PowerShell and open a new window, so that the new programs are found. Maven has no `winget` package: download
+the binary zip, unzip it in the current folder and add its `bin` folder to the `Path` of the current window (the path is
+computed from the current folder):
+
+```powershell
+curl.exe -LO https://archive.apache.org/dist/maven/maven-3/3.9.10/binaries/apache-maven-3.9.10-bin.zip
+Expand-Archive apache-maven-3.9.10-bin.zip -DestinationPath .
+$env:Path += ";" + (Resolve-Path ".\apache-maven-3.9.10\bin").Path
+```
+
+The change to `Path` holds only in this window: repeat the last line in every new PowerShell window in which you use
+`mvn` (from the same folder, or with the full path of the `bin` folder). Check:
+
+```powershell
+java -version
+mvn -version
+git --version
+```
+
+Each command prints a version (Java 17 or later). If `mvn -version` complains that `JAVA_HOME` is not set, set it for
+the current window and try again:
+
+```powershell
+$env:JAVA_HOME = (Get-ChildItem "C:\Program Files\Eclipse Adoptium" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName
+mvn -version
+```
+
+### 2. Build
+
+```powershell
+git clone https://github.com/fvitali/dec-reasoner.git
+cd dec-reasoner
+mvn clean package -DskipTests
+```
+
+The build creates `target\dec-2.0.0.jar`.
+
+### 3. Download Fuseki 5.1.0
+
+Next to the `dec-reasoner` folder:
+
+```powershell
+cd ..
+curl.exe -LO https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-5.1.0.zip
+Expand-Archive apache-jena-fuseki-5.1.0.zip -DestinationPath .
+```
+
+### 4. Start Fuseki with DEC
+
+Start it **from the Fuseki folder**. The classpath goes between double quotes, otherwise PowerShell reads `;` as the
+end of the command:
+
+```powershell
+cd apache-jena-fuseki-5.1.0
+java -cp "..\dec-reasoner\target\dec-2.0.0.jar;fuseki-server.jar" org.apache.jena.fuseki.cmd.FusekiCmd "--config=..\dec-reasoner\src\main\resources\config.ttl"
+```
+
+The DEC jar must come **before** `fuseki-server.jar` (see step 3 of the Quick start). When Windows asks whether Java may
+accept network connections, allow it on private networks. The server is ready when the log says `Started ... on port 3030`.
+To use another port add `--port=3031`. Press Ctrl-C to stop it.
+
+Leave this window open and open a second PowerShell window for the next step.
+
+### 5. A first example: a delusional belief about whales
+
+Go to any folder (for example your Documents) and create `whales.trig` with the same content as in the Quick start. In
+PowerShell the simplest way is a here-string (the line with `'@` must start at the first column):
+
+```powershell
+@'
+@prefix :    <http://example.org/> .
+@prefix zoo: <http://example.org/zoo/> .
+@prefix dec: <http://w3id.org/conjectures/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# The reality (the default graph)
+zoo:Whale rdfs:subClassOf zoo:Mammal .
+zoo:Fish  owl:disjointWith zoo:Mammal .
+
+:believes a dec:doxasticPredicate .
+:bruce :believes :fallacy .
+
+# A shared world: content written once, valid in every non-verbatim world
+:shared a dec:sharedWorld .
+:shared { :mobydick a zoo:Whale . }
+
+# Bruce's belief
+:fallacy { zoo:Whale rdfs:subClassOf zoo:Fish . }
+
+# Ask for the consistency controls
+[] dec:checkInconsistencies true .
+'@ | Set-Content -Encoding ascii whales.trig
+```
+
+Load it. The `@` of the file name must be inside quotes, otherwise PowerShell reads it as an operator:
+
+```powershell
+curl.exe -X POST -H "Content-Type: application/trig" --data-binary "@whales.trig" http://localhost:3030/dec/data
+```
+
+Fuseki answers with the number of loaded statements (`"count" : 8`). Which worlds are delusional?
+
+```powershell
+curl.exe -H "Accept: text/csv" --data-urlencode 'query=PREFIX dec: <http://w3id.org/conjectures/> SELECT ?world WHERE { ?world a dec:delusionalWorld }' http://localhost:3030/dec/sparql
+```
+
+```text
+world
+http://example.org/fallacy
+```
+
+What is Moby Dick, in Bruce's belief and in the reality?
+
+```powershell
+curl.exe -H "Accept: text/csv" --data-urlencode 'query=PREFIX : <http://example.org/> SELECT ?type WHERE { GRAPH :fallacy { :mobydick a ?type } }' http://localhost:3030/dec/sparql
+curl.exe -H "Accept: text/csv" --data-urlencode 'query=PREFIX : <http://example.org/> SELECT ?type WHERE { :mobydick a ?type }' http://localhost:3030/dec/sparql
+```
+
+The answers are the same as in the Quick start (a whale and a fish in the belief, a whale and a mammal in the reality; the
+rows may come in a different order).
+
+The same requests with `Invoke-RestMethod`, which is part of PowerShell and does not need curl:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:3030/dec/data -ContentType "application/trig" -InFile whales.trig
+
+$q = 'PREFIX dec: <http://w3id.org/conjectures/> SELECT ?world WHERE { ?world a dec:delusionalWorld }'
+Invoke-RestMethod -Method Post -Uri http://localhost:3030/dec/sparql -Headers @{ Accept = "text/csv" } -Body @{ query = $q }
+```
 
 ## What DEC adds to RDF
 
@@ -599,7 +746,7 @@ To move a deployment from the 1.0:
    contains the inferences the 1.0 had materialised.
 
 The measurements in `evaluation/` do not apply to the 2.0, which evaluates differently (see
-[Limitations](#limitations)).
+[Limitations](#limitations)). The measurements of the 2.0 are in the [test report](docs/test-report.md).
 
 ## Limitations
 
@@ -635,6 +782,8 @@ Some tests need datasets that are not part of this repository (the evaluation da
 `prestazioni` (performance) are excluded from the ordinary build; `mvn test -Pprestazioni` runs them. A single class
 can be run with `mvn test -Dtest=ClassName`.
 
+The tests of the 2.0 and their measurements (correctness, comparison with the 1.0, nested worlds, scale) are described in the [test report](docs/test-report.md).
+
 ## Repository layout
 
 ```text
@@ -643,6 +792,7 @@ dec-reasoner/
 ├── README.md
 ├── LICENSE
 ├── Dockerfile                  Fuseki 5.1.0 image with the DEC jar (local experiments)
+├── docs/                       test report of the 2.0 (test-report.md)
 ├── evaluation/                 measurements of the 1.0 cited by the paper (1.0 only)
 └── src/
     ├── main/

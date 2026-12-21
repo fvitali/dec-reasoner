@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
  * name that is not published, and it can have a counterpart. Cited inside another world, in a graph with a name or in a world
  * without a name, it is a citation like the ones between the graphs with a name: an independent counterpart for each context,
  * with an opaque stable name, {@code dec:counterpartOf} the form it is cited with, never in the lists of the graphs; the
- * attribution inside the world points to it, direct or reverse; and the circles are recognised across it (rule PM-60-1: one
+ * attribution inside the world points to it, direct or reverse; and the circles are recognised across it (circle rule: one
  * step inside the group is normal, the second is a circular counterpart). Plain tests through SPARQL on the public interface,
  * with the RDFS profile.
  */
@@ -97,7 +97,7 @@ class NamelessWorldsInWorldsTest {
 	}
 
 	/**
-	 * Decision PM-7-387-1 (a shared world is the curator's way to write once what every non verbatim world holds): when the declaration of the shared world is given to the
+	 * Decision (a shared world is the curator's way to write once what every non verbatim world holds): when the declaration of the shared world is given to the
 	 * reality (W is known by Alice), the shared world is the reality's and its statements are valid in every world below it, so also in the counterpart of V. Before the
 	 * decision of 2026-12-05 this case was the one of {@link #theSameFormInTwoContextsGivesTwoIndependentCounterparts} with a different expectation.
 	 */
@@ -260,7 +260,7 @@ class NamelessWorldsInWorldsTest {
 	 * received citation counts as a written one, and written in r1 it is a citation of itself). The only counterpart that re-enters
 	 * the group is r1 inside r2: two counterparts, one of them circular. The same data with two named graphs gives four, two of
 	 * them circular, because both graphs are worlds of the reality: here r2 is not, nothing in the reality cites it. Before
-	 * E07-T022d the received citation made a circular counterpart of r1 in r1, and a second one of r2.
+	 * the fix the received citation made a circular counterpart of r1 in r1, and a second one of r2.
 	 */
 	@Test
 	void aCircleOfReificationsEnds() {
@@ -279,7 +279,7 @@ class NamelessWorldsInWorldsTest {
 	/**
 	 * A reification that cites itself is the world itself citing itself: the citation is always blocked, it gives no inference and
 	 * leaves no counterpart and no circle (for the graphs with a name: {@code CircleBlockTest}). It is only not followed
-	 * again, and the diagnosis says so. Before E07-T022d it was a circular counterpart.
+	 * again, and the diagnosis says so. Earlier it was a circular counterpart.
 	 */
 	@Test
 	void aReificationThatCitesItselfEnds() {

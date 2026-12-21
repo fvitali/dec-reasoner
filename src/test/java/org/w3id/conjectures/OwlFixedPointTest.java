@@ -61,7 +61,7 @@ class OwlFixedPointTest {
 	private static final int MAX_STATEMENTS = 2500;
 	/**
 	 * The seed of a world on which one run of OWL Full does not return (an existential restriction on a class that is its own sub-class through the data: Jena invents a blank
-	 * node at every step, for ever). It is not caused by the closure: the closure of the code before E08-T005a does not return on it either (checked for 90 s), and no cap of runs
+	 * node at every step, for ever). It is not caused by the closure: the closure of the earlier code does not return on it either (checked for 90 s), and no cap of runs
 	 * can stop a single run. It is left out for Full, where Mini and Micro settle on it.
 	 */
 	private static final long NOT_SETTLING_IN_FULL = 12;

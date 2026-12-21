@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * AcceptanceData.java - data and readings shared by the acceptance tests of E06-T007 (delusion, disagreement, forms in the worlds).
+ * AcceptanceData.java - data and readings shared by the acceptance tests (delusion, disagreement, forms in the worlds).
  */
 package org.w3id.conjectures.batteria;
 

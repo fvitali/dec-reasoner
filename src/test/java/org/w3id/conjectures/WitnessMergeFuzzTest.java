@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * WitnessMergeFuzzTest.java - random worlds of OWL Full with the restrictions that make witnesses: the cut with the merge of E08-T125a against the whole world.
+ * WitnessMergeFuzzTest.java - random worlds of OWL Full with the restrictions that make witnesses: the cut with the merge against the whole world.
  */
 package org.w3id.conjectures;
 

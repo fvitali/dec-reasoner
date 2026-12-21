@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * DiagnosisSupportSelfTest.java - checks of the reading tools of the E06-T006b tests on a hand-written report of the shape the task describes.
+ * DiagnosisSupportSelfTest.java - checks of the reading tools of the tests on a hand-written report of the shape the task describes.
  */
 package org.w3id.conjectures.batteria;
 

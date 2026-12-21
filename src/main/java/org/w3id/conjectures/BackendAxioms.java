@@ -48,7 +48,7 @@ final class BackendAxioms {
 	 */
 	static final String INEXACT_PROPERTY = "dec.measure.inexactFixedPoint";
 	/**
-	 * The system property that, set to false, gives the runs after the first the graph without only the axioms that the backend adds by itself, as before E08-T018a, and not without all the closed
+	 * The system property that, set to false, gives the runs after the first the graph without only the axioms that the backend adds by itself, as before, and not without all the closed
 	 * axioms: the fifth of the optimizations of the cost of the exact fixed point, on by default, read at each closure. The answers are the same either way; with it on the closures of OWL Mini and
 	 * Full take one run less on average, and every run after the first is given less.
 	 */

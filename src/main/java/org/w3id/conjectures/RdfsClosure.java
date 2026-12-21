@@ -33,7 +33,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
  *
  * <p>That is a property of the rules and the proof it has is a test: the closure computed here is compared with the one of the Jena reasoner on random
  * schemas and data (the check made when this was written, more than 150,000 worlds and a copy of the differential test, with its limits, is described
- * in {@code INVALIDAZIONE.md}, "Terzo blocco"). It is used only for the RDFS reasoner as
+ * in {@code INVALIDAZIONE.md}, "Third block"). It is used only for the RDFS reasoner as
  * created by {@link BaseReasoners}, and a world that has anything unusual (a node of a form the placeholders cannot stand for, a blank node that the
  * reasoner would invent) is closed by the reasoner as before: {@link #deductions} then answers {@code null}. The OWL reasoners have rules with more
  * than one premise on the data (an inverse property, a transitive one, {@code owl:sameAs}), and the rules of the user may have any: they are not served.

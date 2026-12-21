@@ -244,7 +244,7 @@ class CircleStepsTest {
 	 * (e) A ring of three worlds, A cites B, B cites C, C cites A: one step inside the group (B inside A) is normal and its
 	 * content rises; the second (C inside that B) is circular and verbatim, and brings nothing up.
 	 *
-	 * <p>Updated on 2026-12-05 (which supersede PM-60-1 and PM-68-3 where they made a received citation not give): a counterpart that
+	 * <p>Updated on 2026-12-05 (which supersede earlier decisions where they made a received citation not give): a counterpart that
 	 * a world makes because it receives the citation gives as one made by a citation the world writes. A receives "Yb knows C" from B, so A has the counterpart of C,
 	 * epistemic, and the content of C rises into A as if A had written the citation; the ring brings everything everywhere, as in the same data with every citation
 	 * written in every world. Before, A held B's content and not C's ("a circle that was cut stays cut").

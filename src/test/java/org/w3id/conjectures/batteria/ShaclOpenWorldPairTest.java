@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * ShaclOpenWorldPairTest.java - a missing value of the open world, found only in the union of two worlds, is no disagreement (invariant "le forme seguono la permeazione").
+ * ShaclOpenWorldPairTest.java - a missing value of the open world, found only in the union of two worlds, is no disagreement (invariant "the shapes follow the permeation").
  */
 package org.w3id.conjectures.batteria;
 
@@ -24,7 +24,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * The user's invariant: "le forme seguono la permeazione; le incompletezze a mondo aperto non rendono incoerente". A world that is by itself only incomplete (a
+ * The user's invariant: "the shapes follow the permeation; open-world incompleteness does not make a world inconsistent". A world that is by itself only incomplete (a
  * {@code sh:minCount}, {@code sh:qualifiedMinCount} or {@code sh:hasValue} that its data do not satisfy yet) is not inconsistent; the same holds for two worlds: when the form
  * is in one of them (or in the reality) and the data that miss the value are in the other, the union has a result that neither has by itself, but it is a missing value, and a
  * missing value is no contradiction: it stays in the report as incompleteness, about the world compared with the other, and qualifies nobody. A contradiction found only in the

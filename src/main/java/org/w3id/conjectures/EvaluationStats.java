@@ -153,9 +153,9 @@ final class EvaluationStats {
 		INDEX_NESTED_POSSIBLE,
 		/** The pairs of the levels below the root that the world index listed. */
 		INDEX_NESTED_CANDIDATES,
-		/** The validations of a graph that holds the whole closure of the reality, made as the validation of the reality and of what the graph adds to it ({@link OwlControl}, C3 of E09-T141). */
+		/** The validations of a graph that holds the whole closure of the reality, made as the validation of the reality and of what the graph adds to it ({@link OwlControl}, C3). */
 		REALITY_BASE,
-		/** The levels whose kinds of worlds were made up to the names of the blank nodes ({@link WorldControls}, C2 of E09-T141). */
+		/** The levels whose kinds of worlds were made up to the names of the blank nodes ({@link WorldControls}, C2). */
 		ISO_LEVELS
 	}
 

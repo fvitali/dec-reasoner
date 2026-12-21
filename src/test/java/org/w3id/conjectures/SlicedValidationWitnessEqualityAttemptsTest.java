@@ -23,8 +23,8 @@ import org.w3id.conjectures.SharedBaseKit.Whole;
 /**
  * Each case is a schema plus two worlds; the cut (default options, and {@code localConfirm=true}) is compared with Jena on the whole union, for Mini and Full.
  *
- * <p>E08-T121a found the defect of OWL Full that these cases show (an existential, or {@code minCardinality 1}, restriction whose witness {@code oneOf3} gives the member {@code m} of an enumeration as value, and a universal restriction
- * that only the data of {@code x} apply: {@code m} gets a class that is disjoint from one of its own in another group); E08-T123a closes it with the refusal of {@code docs/paper/diagnosi-gruppo-full.md} section 13, and every case agrees with Jena.
+ * <p>An independent review found the defect of OWL Full that these cases show (an existential, or {@code minCardinality 1}, restriction whose witness {@code oneOf3} gives the member {@code m} of an enumeration as value, and a universal restriction
+ * that only the data of {@code x} apply: {@code m} gets a class that is disjoint from one of its own in another group); a later change closes it with the refusal of {@code docs/paper/diagnosi-gruppo-full.md} section 13, and every case agrees with Jena.
  */
 class SlicedValidationWitnessEqualityAttemptsTest {
 	private static final String ENUM = "ex:E a owl:Class ; owl:oneOf (ex:m) . ex:q a owl:ObjectProperty ; rdfs:range ex:E . ex:A a owl:Class . ex:B a owl:Class . ex:C a owl:Class . ";

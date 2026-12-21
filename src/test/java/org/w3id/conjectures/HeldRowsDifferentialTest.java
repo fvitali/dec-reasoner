@@ -161,7 +161,7 @@ class HeldRowsDifferentialTest {
 	}
 
 	/**
-	 * The pattern of the report E09-T070: the first thing asked of the graph of the belief of Perry is what cites the belief; the answer is what the view says (the disagreement of the
+	 * The pattern of the report: the first thing asked of the graph of the belief of Perry is what cites the belief; the answer is what the view says (the disagreement of the
 	 * world it cites with it), not nothing. Every pattern with the name of the world, of the counterpart or of the cited world, asked first of a view that is not made.
 	 */
 	@Test

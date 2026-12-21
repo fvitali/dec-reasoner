@@ -76,7 +76,7 @@ class Measure20 {
 	private final java.util.Map<String, Long> lastSeconds = new java.util.HashMap<>();
 	private final java.util.Map<String, Long> lastTriples = new java.util.HashMap<>();
 
-	/** The sizes of the paintings that have a dataset, in the order of size: 1250 was added by E08-T014a and may not be there. */
+	/** The sizes of the paintings that have a dataset, in the order of size: 1250 was added later and may not be there. */
 	private String existingSizes() {
 		String sizes = "2500,5000,10k";
 		return Files.exists(data.resolve("renaissance-wd-1250.trig")) ? "1250," + sizes : sizes;

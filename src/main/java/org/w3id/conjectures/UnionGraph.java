@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * UnionGraph.java - the content of a world as a stack of graphs that are shared, not as a copy ("nuclei per differenza").
+ * UnionGraph.java - the content of a world as a stack of graphs that are shared, not as a copy ("cores by difference").
  */
 package org.w3id.conjectures;
 

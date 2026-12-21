@@ -18,7 +18,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * The rule of the user (reasoner/ARCHITETTURA.md, "Circoli di citazione"): worlds that cite each other
+ * The rule of the user (reasoner/ARCHITETTURA.md, "Citation circles"): worlds that cite each other
  * (or one that cites itself) are a group, found before any copy is built. The absolute worlds (the named graphs in the
  * context of the reality) are never circular. Along a chain of contexts a citation of a world of the group is expanded
  * once, as a normal counterpart; the next citation of a world of the group is a circular counterpart,

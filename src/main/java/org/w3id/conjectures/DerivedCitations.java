@@ -16,7 +16,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
 /**
  * What {@link Discovery} found by inference in the occurrences of the named worlds, kept by occurrence (decision of
  * 2026-11-27): a citation derived in the closure of a world in one context holds in the counterpart of that context only, as
- * the invariant "Controparte indipendente per contesto" asks, so it is not written into the declared graph of the world, which
+ * the invariant "Independent counterpart per context" asks, so it is not written into the declared graph of the world, which
  * every context that cites the world shares. The occurrence is identified by {@link DecWorld#id()}, which is the same in every
  * pass of the evaluation, so what one pass derived is part of the declared content of the occurrence in the next pass
  * ({@link WorldRegistry} reads it when it creates the occurrence).

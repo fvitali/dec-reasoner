@@ -18,7 +18,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * Without a statement with a term of dec the backend runs once, as Jena does; with one, and the option {@code dec.opt.fixedPoint} on (which the class switches on, E08-T073a: the
+ * Without a statement with a term of dec the backend runs once, as Jena does; with one, and the option {@code dec.opt.fixedPoint} on (which the class switches on: the
  * default is one run whatever the data), it runs to its fixed point. The option put on and off between two evaluations changes the mode in the same way ({@link #theOptionPutOnAndOffBetweenEvaluationsGivesTheAnswerFromScratch}). A statement of dec put in the data or taken out between
  * two evaluations of the same dataset changes the mode, and the closures that the first evaluation kept (the memo of the occurrences, {@code ClosureMemo.Entry}) must not
  * be taken by the second: each answer must be the answer of the same data loaded from scratch. The schema is a chain of sub-classes whose classes are not typed

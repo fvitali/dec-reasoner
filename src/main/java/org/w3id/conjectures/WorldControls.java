@@ -4,8 +4,6 @@
  */
 package org.w3id.conjectures;
 
-import static org.w3id.conjectures.DecUtils.RDF_TYPE;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -20,11 +18,12 @@ import java.util.function.Function;
 
 import org.apache.jena.graph.Graph;
 import org.apache.jena.graph.Node;
-import org.apache.jena.graph.NodeFactory;
-import org.apache.jena.graph.Triple;
 import org.apache.jena.reasoner.Reasoner;
 import org.apache.jena.reasoner.ValidityReport;
 import org.apache.jena.shacl.validation.ReportEntry;
+
+import org.w3id.conjectures.WorldShapes.PairClass;
+import org.w3id.conjectures.WorldShapes.Shape;
 
 /**
  * Compares worlds and writes the qualifications {@code dec:disagreesWith}, {@code dec:delusionalWorld} and {@code dec:inconsistentWorld}
@@ -48,8 +47,8 @@ import org.apache.jena.shacl.validation.ReportEntry;
  * epistemic, and the worlds cited in the reality. Below it, every world that contains other worlds is the context of a level
  * of its own: its children are compared with each other and with it, and the qualification is in its graph, about the name each child has there.
  * Two worlds, one of which receives the content of the other, are not compared by {@code dec:closedFor}, but for the one pair of a context and a world that receives it (a conjectural one): a world that
- * receives the context is judged on what it says of its own, without what it receives (the user, 2026-12-15: "la congettura deve diventare delusional dopo che si scopre che le teste non sono di
- * modigliani"), so it is delusional and disagrees with the context when its own content contradicts it, and two siblings disagree only when their own contents do.
+ * receives the context is judged on what it says of its own, without what it receives (the user, 2026-12-15: "the conjecture must become delusional after it is found that the heads are not by
+ * Modigliani"), so it is delusional and disagrees with the context when its own content contradicts it, and two siblings disagree only when their own contents do.
  *
  * <p><b>A conjectural world is judged on what it says of its own</b>, by the three controls. {@code dec:closedFor}: its values for the closed predicates are those it holds of its own
  * ({@link OwlControl#selfControlled}), compared with the closure of the context and with those of the siblings. SHACL: it is inconsistent by itself only if its own content violates the forms it has
@@ -86,13 +85,8 @@ import org.apache.jena.shacl.validation.ReportEntry;
  * evaluation, called by {@link Evaluation}.
  */
 final class WorldControls {
-	private static final Node DISAGREES_WITH = NodeFactory.createURI(DecUtils.disagreesWith);
-	private static final Node DELUSIONAL = NodeFactory.createURI(DecUtils.delusionalWorld);
-	/** Qualification of a world whose own content is incoherent (decision of 2026-11-26, "forme SHACL e frammenti OWL dentro i mondi"). */
-	private static final Node INCONSISTENT = NodeFactory.createURI(DecUtils.inconsistentWorld);
-
 	/** The worlds that are compared with each other: the members of one level. The container is the world they are the children of, none at the root level. */
-	private record Level(DecWorld container, List<DecWorld> members) {
+	record Level(DecWorld container, List<DecWorld> members) {
 	}
 
 	private final Declarations declarations;
@@ -115,13 +109,13 @@ final class WorldControls {
 	private final PairMemo memo = new PairMemo();
 	/** The levels of the subtrees that are the same, compared once ({@link SharedLevels}). */
 	private final SharedLevels levelMemory = new SharedLevels();
-	/** The ids of the kinds of the worlds of a level ({@link #shapeOf}), given as they are found. */
-	private final Map<List<Object>, Integer> kindIds = new HashMap<>();
-	/** The ids of the worlds of a level with everything that gives to them, for the key of the whole level. */
-	private final Map<List<Object>, Integer> wholeIds = new HashMap<>();
-	/** The ids of the signatures of the cut of the levels ({@link PairMemo.Signature}). */
-	private final Map<PairMemo.Signature, Integer> signatureIds = new HashMap<>();
-	/** What the pairs of each kind wrote ({@link PairClass}), found when the first pair of the kind was compared. */
+	/** The kinds of the worlds of a level and of their pairs. */
+	private final WorldShapes shapes;
+	/** What is written when a control finds something: qualifications and diagnoses. */
+	private final WorldQualifications qualifications;
+	/** The levels of worlds to compare. */
+	private final WorldLevels worldLevels;
+	/** What the pairs of each kind wrote ({@link WorldShapes.PairClass}), found when the first pair of the kind was compared. */
 	private final Map<PairClass, Integer> pairKinds = new HashMap<>();
 	/** What the controls have written, counted by every diagnosis, settlement and inconsistency: the pairs that write nothing are the ones the shared levels do not write again. */
 	private int written;
@@ -130,8 +124,6 @@ final class WorldControls {
 	private final Map<DecWorld, Graph> ownContents = new IdentityHashMap<>();
 	/** Whether each context contradicts its own context by what it holds of its own ({@link #contradictsItsContext}). */
 	private final Map<DecWorld, Boolean> contradicting = new IdentityHashMap<>();
-	/** The containers of each occurrence that several containers share ({@link #containersOf}), read when first needed. */
-	private Map<DecWorld, Set<DecWorld>> containersOfShared;
 	/** The analysis of each level for the comparisons that need not be made, made when the level first needs it ({@link PairCut}). */
 	private final Map<Level, PairCut> cuts = new IdentityHashMap<>();
 	/** {@code [] dec:checkInconsistencies true}: the OWL control, with SHACL beyond the root level, of every world. */
@@ -211,6 +203,9 @@ final class WorldControls {
 		this.everyWorld = declarations.checkInconsistencies();
 		this.closedForOn = declarations.hasClosedFor();
 		this.askedWorlds = declarations.checkedWorlds();
+		this.shapes = new WorldShapes(this, shacl != null, askedWorlds, memo, owl, everyWorld, closedForOn);
+		this.qualifications = new WorldQualifications(reality, root, out, report, nested, this.namesOf, this::countWritten);
+		this.worldLevels = new WorldLevels(root, compared, nested, this::controlsOfBuiltLevel);
 		if (everyWorld || !askedWorlds.isEmpty()) {
 			// the unions that differ only in the statements the backend does not read are one question to it
 			List<Graph> declared = new ArrayList<>();
@@ -226,6 +221,15 @@ final class WorldControls {
 		comparedSet.addAll(compared);
 	}
 
+	private void countWritten() {
+		written++;
+	}
+
+	/** Writes that a world is inconsistent by itself, whatever it disagrees with ({@link WorldQualifications#inconsistent}). */
+	private void inconsistent(DecWorld world) {
+		qualifications.inconsistent(world);
+	}
+
 	private void timeCheck() {
 		if (!late) {
 			deadline.check();
@@ -236,8 +240,8 @@ final class WorldControls {
 	void run() {
 		boolean check = everyWorld || !askedWorlds.isEmpty();
 		if (check || closedForOn) {
-			levels().forEach(this::pairs);
-			if (!deferredLevels.isEmpty()) {
+			worldLevels.all().forEach(this::pairs);
+			if (worldLevels.hasDeferred()) {
 				// the controls of the levels that are not built are made when they are, and the report waits for them ({@link LazyView#settling})
 				nested.reportSettlesLevels();
 			}
@@ -265,65 +269,6 @@ final class WorldControls {
 		return validationReport;
 	}
 
-	/** The levels to compare: the root level, then the level of every world below it that contains other worlds. */
-	private List<Level> levels() {
-		List<Level> levels = new ArrayList<>();
-		levels.add(new Level(null, compared));
-		root.children().values().forEach(world -> levelsBelow(world, levels));
-		return levels;
-	}
-
-	/** The containers whose level is made: an occurrence that several containers cite ({@link SharedOccurrences}) has one level, whoever cites it. */
-	private final Set<DecWorld> levelled = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
-
-	/** The containers whose level is not built: their controls are made when it is ({@link NestedQualifications#whenBuilt}), and the worlds of the level are not listed. */
-	private final List<DecWorld> deferredLevels = new ArrayList<>();
-
-	private void levelsBelow(DecWorld container, List<Level> levels) {
-		if (container.lazyLevel() != null) {
-			if (levelled.add(container)) {
-				deferredLevels.add(container);
-				nested.whenBuilt(container, () -> controlsOfBuiltLevel(container));
-				List<DecWorld> donors = donorsMade(container);
-				if (!donors.isEmpty()) {
-					// the worlds that give to the container are made, and what the pairs of them write about the container itself ({@code dec:inconsistentWorld}, up to the reality) is in a graph that may
-					// be read before the level is: those pairs are made now, and only those; the rest of the level is made when it is (after E09-T068)
-					List<DecWorld> members = new ArrayList<>();
-					members.add(container);
-					members.addAll(donors);
-					levels.add(new Level(container, members));
-				}
-			}
-			return;
-		}
-		if (container.children().isEmpty() || !levelled.add(container)) {
-			return;
-		}
-		List<DecWorld> members = new ArrayList<>();
-		members.add(container);
-		members.addAll(container.children().values());
-		levels.add(new Level(container, members));
-		container.children().values().forEach(world -> levelsBelow(world, levels));
-	}
-
-	/**
-	 * The worlds of a container whose level is not built that give to it already made (an epistemic or a shared one, which the deferred part, made of doxastic, conjectural and verbatim worlds,
-	 * never is). The pair of two of them, or of one with the container, or one of them inconsistent, writes about the container itself ({@code dec:inconsistentWorld}) in the graph of its context,
-	 * which may have been read by the time the level is built.
-	 */
-	private static List<DecWorld> donorsMade(DecWorld container) {
-		List<DecWorld> donors = null;
-		for (DecWorld child : container.builtChildren().values()) {
-			if (child.hasType("epistemic") || child.hasType("shared")) {
-				if (donors == null) {
-					donors = new ArrayList<>();
-				}
-				donors.add(child);
-			}
-		}
-		return donors == null ? List.of() : donors;
-	}
-
 	/**
 	 * The controls of the level of a container whose level was not built when the controls went through and has just been: its pairs, those of the levels below it that are built, and the control by
 	 * itself of the worlds of them, as the controls of a tree made at once do ({@link NestedQualifications#whenBuilt}). They run on the thread that built the level, and with no time cap.
@@ -338,9 +283,9 @@ final class WorldControls {
 			});
 			return;
 		}
-		levelled.remove(container);
+		worldLevels.forget(container);
 		List<Level> below = new ArrayList<>();
-		levelsBelow(container, below);
+		worldLevels.below(container, below);
 		below.forEach(this::pairs);
 		boolean check = everyWorld || !askedWorlds.isEmpty();
 		for (DecWorld world : container.descendants()) {
@@ -349,7 +294,7 @@ final class WorldControls {
 			} else if (world.isInterned() && nested.isInconsistent(world)) {
 				// an occurrence that several containers cite was controlled once, with the first of them, and carried its inconsistency up to the containers that were made then: the occurrences
 				// of this level that hold it are made now, and are inconsistent as the tree made at once has them
-				carryInconsistency(world);
+				qualifications.carryInconsistency(world);
 			}
 		}
 	}
@@ -378,7 +323,7 @@ final class WorldControls {
 	}
 
 	/** A world that only has the type verbatim: it asserts nothing. */
-	private static boolean isVerbatim(DecWorld world) {
+	static boolean isVerbatim(DecWorld world) {
 		return world.types().size() == 1 && world.hasType("verbatim");
 	}
 
@@ -401,13 +346,13 @@ final class WorldControls {
 		if (nested) {
 			members.forEach(ensure);
 		}
-		Shape shape = nested && levelMemory.mode() != SharedLevels.Mode.OFF ? shapeOf(level, true) : null;
+		Shape shape = nested && levelMemory.mode() != SharedLevels.Mode.OFF ? shapes.shapeOf(level, true) : null;
 		PairMemo.Signature cutSignature = null;
 		if (shape != null && shape.upToBlanks() && everyWorld && owl.mayCut()) {
 			// C2: the kinds were made up to the names of the blank nodes of the worlds, which the cut reads by name when the signature of the level names one: then the kinds are exact
 			cutSignature = cutOf(level).signature();
 			if (!cutSignature.blanks().isEmpty()) {
-				shape = shapeOf(level, false);
+				shape = shapes.shapeOf(level, false);
 			}
 		}
 		if (shape != null && shape.upToBlanks()) {
@@ -443,7 +388,7 @@ final class WorldControls {
 		EvaluationStats stats = EvaluationStats.current();
 		stats.count(known == null ? EvaluationStats.Counter.SUBTREES_COMPUTED : EvaluationStats.Counter.SUBTREES_REUSED, depth);
 		// the cut and the validity of the container are only asked when the OWL control is (checkInconsistencies): with closedFor alone no validation is made, and none is made here
-		int signature = everyWorld && owl.mayCut() ? signatureId(cutSignature != null ? cutSignature : cutOf(level).signature()) : -1;
+		int signature = everyWorld && owl.mayCut() ? shapes.signatureId(cutSignature != null ? cutSignature : cutOf(level).signature()) : -1;
 		int n = members.size();
 		if (owl.parallelUnions() && (everyWorld || !askedWorlds.isEmpty())) {
 			// the unions that the pairs of kinds not seen yet will ask, one pair for each kind
@@ -451,7 +396,7 @@ final class WorldControls {
 			List<int[]> pending = new ArrayList<>();
 			for (int i = 0; i < n; i++) {
 				for (int j = i + 1; j < n; j++) {
-					PairClass kind = kindOf(shape, signature, i, j);
+					PairClass kind = shapes.kindOf(shape, signature, i, j);
 					if (!pairKinds.containsKey(kind) && seen.add(kind)) {
 						pending.add(new int[] { i, j });
 					}
@@ -463,7 +408,7 @@ final class WorldControls {
 		for (int i = 0; i < n; i++) {
 			for (int j = i + 1; j < n; j++) {
 				timeCheck();
-				PairClass kind = kindOf(shape, signature, i, j);
+				PairClass kind = shapes.kindOf(shape, signature, i, j);
 				Integer settled = pairKinds.get(kind);
 				int kinds;
 				if (settled == null) {
@@ -620,159 +565,6 @@ final class WorldControls {
 	}
 
 	/**
-	 * Everything a pair of a level is decided by besides the level as a whole: the kind of each of the two worlds ({@link #shapeOf}), whether each gives to the other, to the context, or
-	 * receives from it, and the signature of the cut of the level ({@link PairMemo.Signature}). What the comparison of a pair writes is a function of these, so two pairs of the same
-	 * kind, in any levels, write the same, each about its own worlds.
-	 */
-	private record PairClass(int first, int second, int context, int signature, int relations) {
-	}
-
-	/**
-	 * The levels with a key and the kinds of their worlds, for {@link SharedLevels} and the pairs of the same kind.
-	 *
-	 * @param key what the whole level is a function of
-	 * @param kinds the kind of each member for the pairs (the context by what the pair reads of it)
-	 * @param donors for each member, the positions of the members that give to it
-	 */
-	private record Shape(List<Object> key, int[] kinds, java.util.BitSet[] donors, boolean[] receivesContext, boolean[] mayClash, DecWorld context, boolean upToBlanks) {
-	}
-
-	/**
-	 * The kind of a pair. The container enters the decisions of a pair of two of its children only through whether its closure is valid, which is asked when one of them may clash and
-	 * receives it, and through who gives to whom: its content is not part of the kind, so that the pairs of the same worlds are one kind in the containers that hold them.
-	 */
-	private PairClass kindOf(Shape shape, int signature, int i, int j) {
-		java.util.BitSet[] donors = shape.donors();
-		int relations = (donors[j].get(i) ? 1 : 0) | (donors[i].get(j) ? 2 : 0) | (donors[i].get(0) ? 4 : 0) | (donors[j].get(0) ? 8 : 0) | (donors[0].get(i) ? 16 : 0) | (donors[0].get(j) ? 32 : 0);
-		int context = i == 0 ? -1 : (everyWorld && (shape.receivesContext()[i] || shape.receivesContext()[j]) && (shape.mayClash()[i] || shape.mayClash()[j])) ? (owl.validCore(shape.context()) ? 1 : 0) : -2;
-		return new PairClass(shape.kinds()[i], shape.kinds()[j], context, signature, relations);
-	}
-
-	private int signatureId(PairMemo.Signature signature) {
-		return signatureIds.computeIfAbsent(signature, s -> signatureIds.size());
-	}
-
-	/**
-	 * What the comparisons of a level are a function of, for {@link SharedLevels}: whether the level can be shared at all (its worlds are the children of the container and keep no
-	 * reification apart, and nothing is asked by name, and SHACL has nothing to say in a nested level), and then, for each member in order, its kind and who of the members gives to it. The kind
-	 * of a member is the content of its closure, its types, the content of what it declares, whether the backend could find it invalid, whether it clashes with the shared worlds that reach
-	 * it, and, for a world that is not the container, the content of what it declares and holds of the worlds that give to it and of the shared worlds that reach it. The comparisons read nothing
-	 * else of a world: the cut and the comparison of the closed values are functions of the closures, of what the worlds and the worlds that give to them declare, and of which of the
-	 * members are verbatim or shared; the validity of a world by itself is a function of what it declares and of the closures of the worlds that give to it; the union of two is a
-	 * function of the two closures; the qualifications are about the worlds themselves and are written by the pairs that are replayed. The names are not read by any decision.
-	 *
-	 * @param level a level below a container
-	 * @return the key and the kinds, or null when the level is compared as it is
-	 */
-	private Shape shapeOf(Level level, boolean allowUpToBlanks) {
-		DecWorld context = level.container();
-		List<DecWorld> members = level.members();
-		if (shacl != null || !askedWorlds.isEmpty()) {
-			return null;
-		}
-		Map<DecWorld, Integer> position = new IdentityHashMap<>();
-		for (int i = 0; i < members.size(); i++) {
-			DecWorld world = members.get(i);
-			if (i > 0 && world.context() != context && !world.isInterned() || world.hasOpaqueReifications()) {
-				return null;
-			}
-			position.put(world, i);
-		}
-		int n = members.size();
-		int[] whole = new int[n];
-		int[] kinds = new int[n];
-		boolean[] receivesCtx = new boolean[n];
-		boolean[] clashes = new boolean[n];
-		java.util.BitSet[] among = new java.util.BitSet[n];
-		// C2: the kinds are made from the ids of the contents of these graphs; up to the names of the blank nodes only if no blank node is in two of them (a node in two of them is a node that
-		// the worlds share, which the pairs read as one), else exact. The decisions of a pair are functions of the contents and read no name, so for graphs that share no node they are the same up to the names.
-		boolean upToBlanks = false;
-		if (allowUpToBlanks && ContentKey.isoOn()) {
-			List<Graph> used = new ArrayList<>();
-			for (DecWorld world : members) {
-				used.add(world.controlled());
-				used.add(world.declared());
-				for (DecWorld donor : world.donors()) {
-					used.add(donor.controlled());
-					used.add(donor.declared());
-				}
-				for (DecWorld donor : world.sharedDonors()) {
-					used.add(donor.controlled());
-					used.add(donor.declared());
-				}
-			}
-			upToBlanks = memo.beginShape(used) && memo.hasBlanks(used);
-		}
-		for (int i = 0; i < n; i++) {
-			DecWorld world = members.get(i);
-			List<Object> light = new ArrayList<>(6);
-			light.add(memo.coreId(world));
-			light.add(List.copyOf(world.types()));
-			light.add(memo.graphId(world.declared()));
-			light.add(owl.mayClash(world));
-			Set<DecWorld> sharedDonors = world.sharedDonors();
-			light.add(!closedForOn || world.hasType("shared") || sharedDonors.isEmpty() || sharedClashes(world).isEmpty());
-			if (i == 0 && closedForOn) {
-				// a container that contradicts its own context by what it holds of its own is compared by that, not by its closure
-				light.add(contradictsItsContext(world));
-			}
-			// the members that give to it, by position, and the content of what gives to it that the comparisons read through it
-			java.util.BitSet givers = new java.util.BitSet(n);
-			long[] content = new long[world.donors().size()];
-			long[] apart = new long[content.length];
-			int k = 0;
-			int apartCount = 0;
-			for (DecWorld donor : world.donors()) {
-				Integer at = position.get(donor);
-				if (at != null && (i == 0 || !isOwnChild(donor, world))) {
-					givers.set(at);
-				}
-				long id = ((long) memo.graphId(donor.declared()) << 33) | ((long) memo.coreId(donor) << 1) | (donor == context ? 1 : 0);
-				content[k++] = id;
-				// what the context gives to its own children is not what this world holds of its own, so it is not in its kind
-				if (donor != context && (i == 0 || owl.heldOfItsOwn(donor, ownContext(world)))) {
-					apart[apartCount++] = id;
-				}
-			}
-			long[] shared = new long[sharedDonors.size()];
-			k = 0;
-			for (DecWorld donor : sharedDonors) {
-				shared[k++] = ((long) memo.graphId(donor.declared()) << 32) | memo.coreId(donor);
-			}
-			among[i] = givers;
-			// what a world holds by itself, which is what the validity of the world by itself is about, is what it declares and what the worlds other than its container give to it: the
-			// container's own closure is not in it, so the worlds of one graph in different containers are the same kind
-			boolean receivesContext = i > 0 && givers.get(0);
-			receivesCtx[i] = receivesContext;
-			clashes[i] = (Boolean) light.get(3);
-			List<Object> kind = new ArrayList<>(light);
-			kind.add(receivesContext);
-			// what a world that receives its context holds of its own is part of its kind when the backend could find it invalid or the closed values are compared on it
-			if (receivesContext && ((Boolean) light.get(3) || closedForOn)) {
-				kind.add(java.util.Arrays.stream(apart, 0, apartCount).sorted().boxed().toList());
-				kind.add(java.util.Arrays.stream(shared).sorted().boxed().toList());
-			}
-			kinds[i] = kindIds.computeIfAbsent(kind, l -> kindIds.size());
-			whole[i] = wholeIds.computeIfAbsent(withDonors(light, content, shared), l -> wholeIds.size());
-		}
-		List<Object> key = new ArrayList<>(2 * n);
-		for (int i = 0; i < n; i++) {
-			key.add(whole[i]);
-			key.add(among[i]);
-		}
-		memo.endShape();
-		return new Shape(key, kinds, among, receivesCtx, clashes, context, upToBlanks);
-	}
-
-	/** The kind of a member with what gives to it: the same kind of content in any order of the donors. */
-	private static List<Object> withDonors(List<Object> light, long[] content, long[] shared) {
-		List<Object> kind = new ArrayList<>(light);
-		kind.add(java.util.Arrays.stream(content).sorted().boxed().toList());
-		kind.add(java.util.Arrays.stream(shared).sorted().boxed().toList());
-		return kind;
-	}
-
-	/**
 	 * Two shared worlds of a level whose values for a closed predicate do not correspond. They are not in disagreement (a shared world is compared with no
 	 * one), but both give to the context, so their union is in it and the context is inconsistent by itself: the reality, for a level of the root (B4).
 	 * What each holds of its own is compared, as what each receives from the other is the same content.
@@ -810,7 +602,7 @@ final class WorldControls {
 			disagree |= shaclPair(level, a, b);
 		}
 		if (disagree) {
-			settle(level, a, b);
+			qualifications.settle(level, a, b);
 		}
 	}
 
@@ -822,7 +614,7 @@ final class WorldControls {
 			String message = "The two worlds give values that do not correspond for the closed predicate " + clash.predicate() + (clash.bySubject() ? "" : " (as an object)");
 			for (Node key : clash.keys()) {
 				// a blank node is not a stable name: the label of one that a reasoner made changes from an evaluation to the other
-				diagnose(level, a, b, ValidationReport.CLOSED_FOR_VIOLATION, message, key.isBlank() ? null : key, clash.predicate(), !clash.bySubject());
+				qualifications.diagnose(level, a, b, ValidationReport.CLOSED_FOR_VIOLATION, message, key.isBlank() ? null : key, clash.predicate(), !clash.bySubject());
 			}
 		}
 		return found;
@@ -862,7 +654,7 @@ final class WorldControls {
 	 * with the context's closure for repeating what the context says. They are compared with what the context holds of its own, as the OWL control takes away what the receivers of an invalid context could add.
 	 * Made once for each context.
 	 */
-	private boolean contradictsItsContext(DecWorld context) {
+	boolean contradictsItsContext(DecWorld context) {
 		Boolean known = contradicting.get(context);
 		if (known == null) {
 			DecWorld up = context.context() == null || context.context().isReality() ? reality : context.context();
@@ -873,7 +665,7 @@ final class WorldControls {
 	}
 
 	/** The context of a world, as {@link OwlControl#selfContent} reads it. */
-	private DecWorld ownContext(DecWorld world) {
+	DecWorld ownContext(DecWorld world) {
 		return world.context() == null || world.context().isReality() ? reality : world.context();
 	}
 
@@ -901,8 +693,8 @@ final class WorldControls {
 	}
 
 	/** Whether a world is one of those that another cites inside itself: only an occurrence that several containers cite can be, for one that is the child of a single world is not a member of another level. */
-	private boolean isOwnChild(DecWorld child, DecWorld container) {
-		return child.isInterned() && containersOf(child).contains(container);
+	boolean isOwnChild(DecWorld child, DecWorld container) {
+		return child.isInterned() && qualifications.containersOf(child).contains(container);
 	}
 
 	/** The consistency control for one pair: they disagree if the union of their content is not valid for the backend and each is valid by itself. */
@@ -926,7 +718,7 @@ final class WorldControls {
 		String message = a == context || b == context
 			? "The world disagrees with " + (level.container() == null ? "the reality" : "its container") + ": the union of their content is not valid for the reasoner"
 			: "The two worlds disagree: the union of their content is not valid for the reasoner";
-		OwlControl.focuses(validity).forEach(focus -> diagnose(level, a, b, ValidationReport.OWL_INCONSISTENCY, message, focus, null, false));
+		OwlControl.focuses(validity).forEach(focus -> qualifications.diagnose(level, a, b, ValidationReport.OWL_INCONSISTENCY, message, focus, null, false));
 		return true;
 	}
 
@@ -1116,11 +908,11 @@ final class WorldControls {
 		}
 	}
 
-	private record SharedClash(ClosedForControl.Clash clash) {
+	record SharedClash(ClosedForControl.Clash clash) {
 	}
 
 	/** The clashes of a world with the shared worlds it receives, found once ({@link #closedForByItself}). */
-	private List<SharedClash> sharedClashes(DecWorld world) {
+	List<SharedClash> sharedClashes(DecWorld world) {
 		return sharedClashes.computeIfAbsent(world, w -> {
 			List<SharedClash> found = new ArrayList<>();
 			if (!w.hasType("shared") && closedForOn) {
@@ -1144,176 +936,6 @@ final class WorldControls {
 			String message = "The world is inconsistent by itself: its content is not valid for the reasoner";
 			OwlControl.focuses(validity).forEach(focus -> namesOf.apply(world).forEach(name ->
 				report.add(new ValidationReport.Diagnosis(name, null, ValidationReport.OWL_INCONSISTENCY, message, focus, null, false))));
-		}
-	}
-
-	/**
-	 * Writes that a world is inconsistent by itself, whatever it disagrees with: {@code :g a dec:inconsistentWorld}
-	 * (the reality is {@code dec:reality}, which appears here as a subject; a world inside another one is qualified in the graph of its container). It is independent of the disagreement and of the delusion, and lives with them. The inconsistency of a world that gives
-	 * to its context goes up to the context, and so on while the chain gives: an inconsistent epistemic world is a reason for the reality to be.
-	 *
-	 * @param world the world
-	 */
-	private void inconsistent(DecWorld world) {
-		written++;
-		carryInconsistency(world);
-	}
-
-	/**
-	 * Marks a world inconsistent and carries it up to every world it gives to, as the containers that are made now have it: what {@link #inconsistent} does, without counting a new diagnosis.
-	 *
-	 * @param world the world
-	 */
-	private void carryInconsistency(DecWorld world) {
-		Set<DecWorld> seen = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
-		java.util.ArrayDeque<DecWorld> work = new java.util.ArrayDeque<>();
-		work.add(world);
-		while (!work.isEmpty()) {
-			DecWorld now = work.poll();
-			if (!seen.add(now)) {
-				continue;
-			}
-			if (NestedQualifications.isNested(now)) {
-				nested.inconsistent(now);
-			} else {
-				now.origins().forEach(name -> out.add(Triple.create(name, RDF_TYPE, INCONSISTENT)));
-			}
-			work.addAll(givesTo(now));
-		}
-	}
-
-	/**
-	 * The worlds a world gives to: the context that receives it (the reality for a world of the root level), none if it gives to none. An occurrence that several containers cite ({@link SharedOccurrences})
-	 * gives to each of them that receives it, as the occurrence of each container does.
-	 */
-	private List<DecWorld> givesTo(DecWorld world) {
-		if (world.isReality()) {
-			return List.of();
-		}
-		if (world.isInterned()) {
-			List<DecWorld> up = new ArrayList<>();
-			for (DecWorld container : containersOf(world)) {
-				if (container.donors().contains(world)) {
-					up.add(container);
-				}
-			}
-			return up;
-		}
-		DecWorld context = world.context() == root ? reality : world.context();
-		return context.donors().contains(world) ? List.of(context) : List.of();
-	}
-
-	/** How many of the levels built after the controls began are in {@link #containersOfShared}. */
-	private int containersNoted;
-
-	/**
-	 * The containers that cite an occurrence that several containers share, in the order of the tree. The tree is read once, when the first is asked, without building the levels that are not (the
-	 * worlds that give to a container are made with it, so they are known); the levels that are built afterwards add theirs (the controls of a level that is not built do not wait for the
-	 * others to be, and what they ask of the containers is the same).
-	 */
-	private Set<DecWorld> containersOf(DecWorld shared) {
-		synchronized (containersOfLock) {
-			if (containersOfShared == null) {
-				containersOfShared = new IdentityHashMap<>();
-				containersNoted = nested.builtLevelsFrom(0).size();
-				for (DecWorld container : root.descendants()) {
-					noteContainers(container, null);
-				}
-			}
-			List<DecWorld> built = nested.builtLevelsFrom(containersNoted);
-			for (DecWorld container : built) {
-				noteContainers(container, java.util.Collections.newSetFromMap(new IdentityHashMap<>()));
-			}
-			containersNoted += built.size();
-			return containersOfShared.getOrDefault(shared, Set.of());
-		}
-	}
-
-	/** Records the shared occurrences that a container cites and, when {@code seen} is not null, those cited by the occurrences below it, made so far. */
-	private void noteContainers(DecWorld container, Set<DecWorld> seen) {
-		if (seen != null && !seen.add(container)) {
-			return;
-		}
-		for (DecWorld child : new ArrayList<>(container.builtChildren().values())) {
-			if (child.isInterned()) {
-				containersOfShared.computeIfAbsent(child, k -> new LinkedHashSet<>()).add(container);
-			}
-			if (seen != null && !child.builtChildren().isEmpty()) {
-				noteContainers(child, seen);
-			}
-		}
-	}
-
-	private final Object containersOfLock = new Object();
-
-	/** Writes the diagnosis of a pair into the report, in the direction the qualification has: about the world that disagrees with the context, or both ways. */
-	private void diagnose(Level level, DecWorld a, DecWorld b, Node component, String message, Node focus, Node path, boolean inverse) {
-		written++;
-		DecWorld context = contextOf(level);
-		for (Node na : namesOf.apply(a)) {
-			for (Node nb : namesOf.apply(b)) {
-				if (a == context) {
-					report.add(new ValidationReport.Diagnosis(nb, na, component, message, focus, path, inverse));
-				} else if (b == context) {
-					report.add(new ValidationReport.Diagnosis(na, nb, component, message, focus, path, inverse));
-				} else if (bothGive(context, a, b)) {
-					// the union of the two is in the context: the diagnosis is about the context
-					for (Node nc : namesOf.apply(context)) {
-						report.add(new ValidationReport.Diagnosis(nc, na, component, message, focus, path, inverse));
-						report.add(new ValidationReport.Diagnosis(nc, nb, component, message, focus, path, inverse));
-					}
-				} else {
-					report.add(new ValidationReport.Diagnosis(na, nb, component, message, focus, path, inverse));
-					report.add(new ValidationReport.Diagnosis(nb, na, component, message, focus, path, inverse));
-				}
-			}
-		}
-	}
-
-	/** Whether two worlds both give to the context, so that their union is in it. */
-	private static boolean bothGive(DecWorld context, DecWorld a, DecWorld b) {
-		return context.donors().contains(a) && context.donors().contains(b);
-	}
-
-	/**
-	 * Writes what a disagreement means. With the context, only the other world disagrees with it and is delusional (a verbatim one is not, and
-	 * an epistemic one that is makes the context inconsistent, as it cannot be); two worlds that both give to the context make it inconsistent;
-	 * else the two disagree with each other.
-	 */
-	private void settle(Level level, DecWorld a, DecWorld b) {
-		written++;
-		DecWorld context = contextOf(level);
-		boolean inside = level.container() != null;
-		if (a == context || b == context) {
-			DecWorld other = a == context ? b : a;
-			if (inside) {
-				nested.disagrees(context, other, context);
-				if (!isVerbatim(other)) {
-					nested.delusional(context, other);
-				}
-			} else {
-				for (Node name : other.origins()) {
-					context.origins().forEach(c -> out.add(Triple.create(name, DISAGREES_WITH, c)));
-					if (!isVerbatim(other)) {
-						out.add(Triple.create(name, RDF_TYPE, DELUSIONAL));
-					}
-				}
-			}
-			if (other.hasType("epistemic") || other.hasType("shared")) {
-				inconsistent(context);
-			}
-		} else if (bothGive(context, a, b)) {
-			inconsistent(context);
-		} else if (inside) {
-			nested.disagrees(context, a, b);
-			nested.disagrees(context, b, a);
-		} else {
-			for (Node na : a.origins()) {
-				for (Node nb : b.origins()) {
-					out.add(Triple.create(na, DISAGREES_WITH, nb));
-					out.add(Triple.create(nb, DISAGREES_WITH, na));
-				}
-			}
 		}
 	}
 }

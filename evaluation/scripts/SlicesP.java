@@ -8,15 +8,15 @@ import org.apache.jena.riot.*;
 import org.w3id.conjectures.DecDataset;
 
 /**
- * E06-T005p: carica una lista di (fetta, caricamento) in UN processo Java, ciascuno in un DecDataset nuovo
- * (stessa costruzione di DecDatasetAssembler e degli stessi parametri di config-check-*.ttl, come Slices.java),
- * misura il caricamento (begin write, lettura TriG, commit: permeazione, inferenza e controlli stanno qui)
- * e poi esegue le ASK dei casi della fetta.
- * Uso: java -cp CP SlicesP <reasonerUri> <jobs.tsv> <asks.tsv> <tetto s>
- *   jobs.tsv: fetta TAB chiave TAB file della fetta TAB file di controllo (separati da virgola) oppure "-"
- *   asks.tsv: fetta TAB casoId TAB chiave TAB ASK
- * Uscita su stdout, righe TSV:
- *   L fetta chiave secondi mondi coppie | R fetta chiave caso chiaveAsk true/false | E fetta chiave messaggio | OVER | DONE secondi
+ * Loads a list of (slice, load) pairs in ONE Java process, each into a new DecDataset
+ * (built as in DecDatasetAssembler and with the same parameters as config-check-*.ttl, as in Slices.java),
+ * measures the load (begin write, TriG read, commit: permeation, inference and checks all happen here)
+ * and then runs the ASKs of the cases of the slice.
+ * Usage: java -cp CP SlicesP <reasonerUri> <jobs.tsv> <asks.tsv> <cap s>
+ *   jobs.tsv: slice TAB key TAB slice file TAB check files (comma-separated) or "-"
+ *   asks.tsv: slice TAB caseId TAB key TAB ASK
+ * Output on stdout, TSV lines:
+ *   L slice key seconds worlds pairs | R slice key case askKey true/false | E slice key message | OVER | DONE seconds
  */
 public class SlicesP {
     static final String PAIRS = "SELECT (COUNT(*) AS ?n) WHERE { ?a <http://w3id.org/conjectures/disagreesWith> ?b }";

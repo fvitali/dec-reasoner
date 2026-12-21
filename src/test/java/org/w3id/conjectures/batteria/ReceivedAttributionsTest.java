@@ -25,13 +25,13 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * Decision of the user of 2026-11-26 (with the circle rule PM-60-1 applied to the received citations, PM of
- * 2026-11-27; realised in E03-T015b): an attribution that a world receives by permeation reads as one written in that
+ * Decision of the user of 2026-11-26 (with the circle rule applied to the received citations, as of
+ * 2026-11-27): an attribution that a world receives by permeation reads as one written in that
  * world. The cited world becomes a counterpart in the context of the world that receives it, and the attribution points
  * to it, inside that world (the chain of queries follows it). The circles are computed on the citations the worlds
  * receive too. Deleting a received triple deletes nothing; deleting the declared one takes the counterparts it caused with it.
  *
- * <p>Updated on 2026-12-05 for the decision of the user that supersedes PM-60-1 and PM-68-3 where they made a received citation not give and kept a circle
+ * <p>Updated on 2026-12-05 for the decision of the user that supersedes earlier decisions where they made a received citation not give and kept a circle
  * "cut": a counterpart born from a received attribution gives as the one born from a written attribution does, and a circle that the received
  * citations close is a circle as if they were written. The counts of the counterparts and of the circular ones are the ones of the same data with the citations written
  * in every world (the differential of {@link #theCountersOfTheConjecturesFollowTheKeyRule}); {@link ReceivedEqualsNativeTest} compares received and written.
@@ -314,7 +314,7 @@ class ReceivedAttributionsTest {
 	}
 
 	/**
-	 * The received citation closes a circle as a written one does (decision of the user of 2026-12-05, PM-7-388-1, which supersedes the one of 2026-11-29 that the circles are the
+	 * The received citation closes a circle as a written one does (decision of the user of 2026-12-05, which supersedes the one of 2026-11-29 that the circles are the
 	 * re-entries that the data write). With the shared world g2 receives "Yb knows g1", so it cites g1, which cites g2 again; the chain goes one step inside the group and the
 	 * second is a circular counterpart, with its message. The circle goes with its cause.
 	 */

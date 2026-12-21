@@ -23,7 +23,7 @@ import org.w3id.conjectures.batteria.Harness;
 import org.w3id.conjectures.batteria.Profile;
 
 /**
- * Rule: "La congettura deve diventare delusional dopo che si scopre che le teste non sono di Modigliani". A conjectural world is judged on what it says
+ * Rule: "The conjecture must become delusional after it is found that the heads are not by Modigliani". A conjectural world is judged on what it says
  * by itself, without what it receives from its context: if that content conflicts with the relative reality (the reality at the root, the container when it is nested) the world is
  * {@code dec:delusionalWorld} and {@code dec:disagreesWith} that context; two siblings disagree only when their own contents conflict. It holds for {@code dec:closedFor}, for the
  * OWL control ({@code dec:checkInconsistencies}) and for SHACL. {@code dec:inconsistentWorld} is left to the world that contradicts itself. Doxastic worlds do not change.
@@ -237,7 +237,7 @@ class ConjectureAgainstRealityTest {
 
 	/**
 	 * A conjecture that contradicts itself is inconsistent and nothing else. OWL and SHACL: two clashing values in the world. closedFor: the contract says that a world is compared by
-	 * itself only against the shared worlds it receives (contratto-api, Incoerenza), so the clash is with a shared world; the reality is coherent and nobody disagrees. The schema (axiom
+	 * itself only against the shared worlds it receives (contratto-api, Inconsistency), so the clash is with a shared world; the reality is coherent and nobody disagrees. The schema (axiom
 	 * or shape) is written in the world: a schema that the world receives from the reality is context, and a world is judged without it.
 	 */
 	@ParameterizedTest
@@ -321,7 +321,7 @@ class ConjectureAgainstRealityTest {
 	/**
 	 * The contrary: the belief is the one that clashes with the reality, and the conjecture inside it says the same as the belief. At the root only the belief is qualified, and nothing is
 	 * qualified at the root about the nested world (one level). What the graph of the container says about its conjecture is not asserted: the container holds what the belief says
-	 * and what it receives, and the contract does not say which of the two a conjecture inside it is judged against (see the report of E09-T026c).
+	 * and what it receives, and the contract does not say which of the two a conjecture inside it is judged against.
 	 */
 	@ParameterizedTest
 	@EnumSource(Control.class)
@@ -352,7 +352,7 @@ class ConjectureAgainstRealityTest {
 
 	/**
 	 * A conjecture that is declared epistemic keeps what it says in the reality: it cannot be delusional, and the fact that refutes it clashes with it, which makes the reality inconsistent
-	 * (two epistemic worlds that clash, contratto-api, Incoerenza) with no disagreement. Deleting the refutation, and then the declaration, brings back the earlier states, each equal to a load from scratch.
+	 * (two epistemic worlds that clash, contratto-api, Inconsistency) with no disagreement. Deleting the refutation, and then the declaration, brings back the earlier states, each equal to a load from scratch.
 	 */
 	@ParameterizedTest
 	@EnumSource(Control.class)

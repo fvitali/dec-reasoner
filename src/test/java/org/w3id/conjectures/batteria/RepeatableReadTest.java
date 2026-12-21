@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * Guarantee under test (reasoner/ARCHITETTURA.md, "La cache e la concorrenza"): a read transaction gets, for its whole
+ * Guarantee under test (reasoner/ARCHITETTURA.md, "The cache and concurrency"): a read transaction gets, for its whole
  * duration, one evaluation that is exactly the evaluation of its own snapshot, even when another thread has meanwhile
  * put into the shared cache the evaluation of a newer state. Plain tests on TDB2 storage, the way Fuseki uses it.
  */

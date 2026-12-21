@@ -61,7 +61,7 @@ final class OwlControl {
 	/** The system property that, set to false, turns off the third optimization of the cost of the exact fixed point: the closed axioms are validated as data. */
 	static final String THIN_UNION_PROPERTY = "dec.opt.thinUnion";
 
-	/** The system property that, set to false, makes the unions to the backend of a level one at a time instead of on several threads (on by default since E08-T098a); the answers are the same. Read when the control is made. */
+	/** The system property that, set to false, makes the unions to the backend of a level one at a time instead of on several threads (on by default); the answers are the same. Read when the control is made. */
 	static final String PARALLEL_UNIONS_PROPERTY = "dec.opt.parallelUnions";
 	/** The system property with the number of threads of {@value #PARALLEL_UNIONS_PROPERTY}: when absent or not a positive number, the processors but one for every two gigabytes of heap at most. */
 	static final String PARALLEL_UNIONS_THREADS_PROPERTY = "dec.opt.parallelUnions.threads";
@@ -501,12 +501,12 @@ final class OwlControl {
 	/**
 	 * The report of the backend on a graph read without the statements that the backend says from nothing. Those are in the closure of every graph (the
 	 * rules are monotonic where they are not about the individuals), so the closure of the graph without them is the closure of the graph, and the report
-	 * is the same, while the engine does not read the six hundred statements of the axioms of OWL one by one as data (shortcut 3, E06-T008a; the
+	 * is the same, while the engine does not read the six hundred statements of the axioms of OWL one by one as data (shortcut 3; the
 	 * differential test compares it with the report of the graph as it is).
 	 */
 	/**
 	 * Whether the validated graph is read without the closed axioms of the backend too: the system property {@value #THIN_UNION_PROPERTY}, on by default, read at each validation; set to
-	 * false the graph is read without the axioms of a run only, as before E08-T005a. The report is the same either way.
+	 * false the graph is read without the axioms of a run only, as before. The report is the same either way.
 	 */
 	private static boolean thinUnion() {
 		return !"false".equalsIgnoreCase(System.getProperty(THIN_UNION_PROPERTY));
@@ -549,7 +549,7 @@ final class OwlControl {
 	}
 
 	/**
-	 * The parts that a validation is made of (C3, E09-T141, {@code docs/paper/diagnosi-full-annidati-10k.md} §11.3): the graphs that the caller gave, except a single graph that holds the whole closure of the reality,
+	 * The parts that a validation is made of (C3, {@code docs/paper/diagnosi-full-annidati-10k.md} §11.3): the graphs that the caller gave, except a single graph that holds the whole closure of the reality,
 	 * which is the reality (validated once for every evaluation: {@link #validate}) and what the graph holds besides it. The validation is then the one of a union of two parts, which leaves out the groups that
 	 * lie in a part that is valid by itself, so a world that receives the reality is validated by what it adds to it and not whole. The statements are the same, and so is the answer.
 	 */

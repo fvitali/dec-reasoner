@@ -354,7 +354,7 @@ public final class BenchGenerator {
 		String[] forward = { ":believes", ":claims", ":knows", ":suspects", ":quotes", ":remembers" };
 		String[] reverse = { ":believedBy", ":knownBy", ":suspectedBy", ":quotedBy" };
 		// a conjectural reification in the default graph makes the reasoner 2.0 run out of memory once the reality is this large
-		// (finding of E05-T003a, see the README): the conjectural nameless worlds of the dataset are triple terms only
+		// (see the README): the conjectural nameless worlds of the dataset are triple terms only
 		String[] forwardReified = { ":believes", ":claims", ":knows", ":quotes", ":remembers" };
 		String[] reverseReified = { ":believedBy", ":knownBy", ":quotedBy" };
 		for (int i = 0; i < 40; i++) {

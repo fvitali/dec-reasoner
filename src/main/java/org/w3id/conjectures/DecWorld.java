@@ -24,7 +24,7 @@ import org.apache.jena.graph.Triple;
 import org.apache.jena.sparql.graph.GraphFactory;
 
 /**
- * A world in a context (the "mondo-nel-contesto" of docs/architettura.md). Its identity is its content plus the chain
+ * A world in a context (the "world-in-context" of docs/architettura.md). Its identity is its content plus the chain
  * of contexts it is cited in, so a named graph cited inside another world is a different, independent occurrence
  * (a counterpart) that starts again from the declared content. {@link #declared()} is the content as declared and is
  * never written once the registry has built it; everything inferred or permeated lives in {@link #core()}, rebuilt from the declared data at every
@@ -36,7 +36,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * <p>State: id, kind, context, declared graph (read-only), origins, children (by id, sorted so that evaluation is
  * deterministic), donors, DEC type, and the evaluation result (core, extras). Nothing is static. Built by
  * {@link WorldRegistry}, filled by {@link Permeation}, read by {@link Evaluation} and {@link WorldControls}.
- * Realises the decisions "identità dei mondi", "precedenza dei tipi" and "esistenza dei mondi" of
+ * Realises the decisions "identity of the worlds", "precedence of the types" and "existence of the worlds" of
  * docs/architettura.md.
  */
 final class DecWorld {
@@ -342,14 +342,14 @@ final class DecWorld {
 		return interned;
 	}
 
-	/** Marks this occurrence as shared by the contexts that cite its graph the same way; called only by {@code WorldRegistry#addInterned}, when it creates it. */
+	/** Marks this occurrence as shared by the contexts that cite its graph the same way; called only by {@link SharedOccurrences#intern}, when it creates it. */
 	void markInterned() {
 		interned = true;
 	}
 
 	/**
-	 * Marks this shared occurrence as standing for one occurrence of its own for every path that leads to it (data that declare shared worlds, E08-T007a; every shared occurrence of the sharing
-	 * of E08-T144a), whose ways in the label of a counterpart are told for each container on its own ({@link CounterpartLabels}); called by {@link SharedOccurrences#intern} after {@link #markInterned}.
+	 * Marks this shared occurrence as standing for one occurrence of its own for every path that leads to it (data that declare shared worlds; every shared occurrence of the
+	 * extended sharing), whose ways in the label of a counterpart are told for each container on its own ({@link CounterpartLabels}); called by {@link SharedOccurrences#intern} after {@link #markInterned}.
 	 */
 	void markPathsTold() {
 		pathsTold = true;

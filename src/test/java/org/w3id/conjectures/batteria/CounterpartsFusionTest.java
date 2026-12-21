@@ -17,7 +17,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * Decision of the user of 2026-11-29 (PM-7-294..296): a counterpart is defined by the graph, the type it has in the context and what it receives by permeation
+ * Decision of the user of 2026-11-29: a counterpart is defined by the graph, the type it has in the context and what it receives by permeation
  * (the content it starts from is always the declared one); two occurrences with the same key are one counterpart, evaluated once, with one name; and when the key
  * gives the same closed content as the graph by itself the counterpart does not exist and the statement that cites it keeps the name of the graph. When it exists
  * it has a readable label in the graph {@code dec:counterparts}, in English: {@code <graph> according to <agent>}. Plain tests through SPARQL on the public interface.
@@ -154,7 +154,7 @@ class CounterpartsFusionTest {
 
 	/**
 	 * A chain of ten diamonds of width four: more than a million paths lead to the last desk (a counterpart for each, a minute and more before the cap of a request, in
-	 * the measurement of E07-T002a). Every world cited in another one holds there what it holds by itself, so no counterpart exists, and the evaluation is the cost of
+	 * the measurement). Every world cited in another one holds there what it holds by itself, so no counterpart exists, and the evaluation is the cost of
 	 * the worlds, not of the paths.
 	 */
 	@Test

@@ -21,8 +21,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /**
- * "I mondi condivisi NON SONO MONDI COGNITIVI. Non hanno controparti, non hanno permeazioni in entrata, non interagiscono con gli altri mondi. Sono frammenti di mondo che
- * appartengono a tutti i mondi cognitivi veri e che sono stati raggruppati per convenienza". What follows from it, written from the rule
+ * "Shared worlds ARE NOT COGNITIVE WORLDS. They have no counterparts, no incoming permeations, and do not interact with the other worlds. They are fragments of world that
+ * belong to all the true cognitive worlds and were grouped for convenience". What follows from it, written from the rule
  * and not from the code: a shared world holds what the data write in it and nothing else (nothing from the reality, from another shared world, from itself; no inference of
  * its own); the citations it contains give no counterpart inside it; its content is in every cognitive world as if written there, so what the data write in the cognitive
  * worlds themselves gives the same. With the reasoners RDFS and OWL Mini. Plain tests through the public interface.

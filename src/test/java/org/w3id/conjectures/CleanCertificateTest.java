@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * CleanCertificateTest.java - the certificate of the witnesses that is not made when no witness can be in the piece (C1 of E09-T141): when it is skipped, and the same verdict and facets with the switch on and off.
+ * CleanCertificateTest.java - the certificate of the witnesses that is not made when no witness can be in the piece (C1): when it is skipped, and the same verdict and facets with the switch on and off.
  */
 package org.w3id.conjectures;
 

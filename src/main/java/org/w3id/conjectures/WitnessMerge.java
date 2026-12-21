@@ -550,7 +550,7 @@ final class WitnessMerge {
 					disjointOf.computeIfAbsent(c.getObject(), k -> new HashSet<>()).add(c.getSubject());
 				}
 			}
-			// a statement that the schema makes only with its witnesses (a value that the witness of a prototype has, an identity of the witness with a member, and, E08-T127a, a statement of a prototype itself, which the
+			// a statement that the schema makes only with its witnesses (a value that the witness of a prototype has, an identity of the witness with a member, and a statement of a prototype itself, which the
 			// visible closure hides) names individuals that every unit shares: the closure with the hidden statements, compared with the one without the restrictions, both with the blank nodes of the schema named by place
 			List<Triple> everything = fullOf(closed);
 			InfGraph plainClosed = backend.bind(plainAlone);
@@ -1113,7 +1113,7 @@ final class WitnessMerge {
 		return dense(roots);
 	}
 
-	/** The system property that, set to false, makes the certificate always read the closures without the restrictions that make witnesses (C1, E09-T141: the reference of the measures); read at each analysis. */
+	/** The system property that, set to false, makes the certificate always read the closures without the restrictions that make witnesses (C1: the reference of the measures); read at each analysis. */
 	static final String CLEAN_PROPERTY = "dec.opt.cleanCertificate";
 
 	private static boolean cleanOn() {

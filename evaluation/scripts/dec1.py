@@ -16,13 +16,13 @@ JAVA = JAVA_HOME + "/bin/java" if JAVA_HOME else "java"
 JAVAC = JAVA_HOME + "/bin/javac" if JAVA_HOME else "javac"
 DEC_JAR = os.environ.get("DEC_JAR", PKG + "/lib/dec-1.0.0.jar")
 CAP_S = 45 * 60
-MAX_JVM_S = 4 * 3600  # rete di sicurezza: la JVM si spegne da sola
+MAX_JVM_S = 4 * 3600  # safety net: the JVM shuts itself down
 QDIR = os.environ.get("DEC_QDIR", PKG + "/queries/bench")
 EX = "http://example.org/renaissance/"
 DEC = "http://w3id.org/conjectures/"
 DG = "urn:x-arq:DefaultGraph"
 
-ENGINES = {"full": "OWLFBRuleReasoner", "mini": "OWLMiniFBRuleReasoner", "micro": "OWLMicroFBRuleReasoner"}  # E05-T014b
+ENGINES = {"full": "OWLFBRuleReasoner", "mini": "OWLMiniFBRuleReasoner", "micro": "OWLMicroFBRuleReasoner"}
 ENGINE = "full"
 _children = []
 RSS_DIV = 1048576.0 if sys.platform == "darwin" else 1024.0  # ru_maxrss: bytes on macOS, KiB on Linux
@@ -51,7 +51,7 @@ def classpath():
 
 
 class Server:
-    """Un Fuseki di prova con la 1.0, JVM propria, log GC e log del server in workdir."""
+    """A test Fuseki with the 1.0, its own JVM, GC log and server log in workdir."""
 
     def __init__(self, config, port, workdir, xmx="6g"):
         os.makedirs(workdir, exist_ok=True)
@@ -87,7 +87,7 @@ class Server:
             _children.remove(self.proc)
         self.out.close()
 
-    # --- accesso SPARQL / GSP diretto ---
+    # --- direct SPARQL / GSP access ---
     def query(self, text, timeout=CAP_S):
         t = time.time()
         req = urllib.request.Request(self.url + "/sparql?" + urllib.parse.urlencode({"query": text}),
@@ -111,9 +111,9 @@ class Server:
         return time.time() - t
 
 
-# --- normalizzazione dei risultati ---
+# --- result normalisation ---
 def rows_of(res):
-    """Righe di un risultato JSON, normalizzate (nodi blank unificati, ordinate)."""
+    """Rows of a JSON result, normalised (blank nodes unified, sorted)."""
     if "boolean" in res:
         return [[str(res["boolean"])]]
     vars_ = res["head"]["vars"]
@@ -131,7 +131,7 @@ def digest(rows):
     return hashlib.sha1(json.dumps(rows).encode()).hexdigest()[:12]
 
 
-# --- statistiche ---
+# --- statistics ---
 def stats(xs):
     xs = sorted(xs)
     if not xs:
@@ -141,7 +141,7 @@ def stats(xs):
             "sd": statistics.pstdev(xs) if len(xs) > 1 else 0.0}
 
 
-# --- log GC ---
+# --- GC log ---
 GC_RE = re.compile(r"^\[([^\]]+)\]\s+GC\(\d+\)\s+(Pause .*?)\s+(\d+)M->(\d+)M\((\d+)M\)\s+([\d.]+)ms")
 
 
@@ -166,7 +166,7 @@ def gc_between(ev, t0, t1):
             "last_after_mb": sel[-1]["after"] if sel else None}
 
 
-# --- istantanee dello stato ---
+# --- state snapshots ---
 Q_DEFAULT = "SELECT (COUNT(*) AS ?n) WHERE { GRAPH <%s> { ?s ?p ?o } }" % DG
 Q_VISIBLE = "SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }"
 Q_GRAPHS = "SELECT (COUNT(DISTINCT ?g) AS ?n) WHERE { GRAPH ?g { ?s ?p ?o } }"
@@ -189,7 +189,7 @@ def snapshot(srv):
 
 
 def epistemic(srv):
-    """Disaccordi, mondi delusional e altro nel namespace dec: come li vede l'utente via SPARQL."""
+    """Disagreements, delusional worlds and other items in the dec namespace, as the user sees them via SPARQL."""
     d = [[r[0], r[1]] for r in rows_of(srv.query(Q_DISAGREE)[1])]
     dall = len(rows_of(srv.query(Q_DISAGREE_ALL)[1]))
     dl = [r[0] for r in rows_of(srv.query(Q_DELUSIONAL)[1])]
@@ -203,7 +203,7 @@ def short(i):
 
 
 def derive_config(cfg, work):
-    """E05-T014b: stessa configurazione con il motore OWL scelto (dec:baseReasoner e' l'unico modo di sceglierlo)."""
+    """Same configuration with the chosen OWL engine (dec:baseReasoner is the only way to choose it)."""
     os.makedirs(work, exist_ok=True)
     t = open(B + "/" + cfg).read().replace("2003/OWLFBRuleReasoner", "2003/" + ENGINES[ENGINE])
     path = os.path.join(work, "cfg-%s-%s" % (ENGINE, cfg))

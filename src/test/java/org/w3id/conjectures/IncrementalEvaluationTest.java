@@ -135,7 +135,7 @@ class IncrementalEvaluationTest {
 		EvaluationStats stats = stats();
 		// W2 and the reality, which receives what W2 hands on, are computed again: two visits that are not taken from the memo. The counter of closures counts the runs of the
 		// backend, and the RDFS reasoner is served by statement (RdfsClosure), which is not a run: of the two closures one is by statement and one is a run, so the counter says 1
-		// (it says 2 with -Ddec.rdfsClosure=false, checked by E07-T036b). The count of 2 was written before the closures by statement were left out of it
+		// (it says 2 with -Ddec.rdfsClosure=false). The count of 2 was written before the closures by statement were left out of it
 		assertEquals(2, stats.visits() - stats.reused(), "W2 and the reality, which receives what W2 hands on, are computed again: " + stats);
 		assertEquals(1, stats.closures(), "one of the two is a run of the backend, the other is by statement: " + stats);
 	}
@@ -223,7 +223,7 @@ class IncrementalEvaluationTest {
 				believes, org.apache.jena.graph.Node.ANY).next().getObject().getURI();
 			assertTrue(w3.startsWith("http://w3id.org/conjectures/counterpart/"), "in the counterpart of :W2 the world :W3 is a counterpart too: " + w3);
 			assertTrue(stats.visits() > before, "now the counterpart of :W3 is computed, when the view of the counterpart of :W2 asks for it: " + stats);
-			// 12 occurrences, 11 visits. The occurrence left over is, with certainty (probe of E07-T040a, which lists the occurrences that Permeation has computed and those it
+			// 12 occurrences, 11 visits. The occurrence left over is, with certainty (a probe, which lists the occurrences that Permeation has computed and those it
 			// has not), R/:W2/:W3: the world :W3 cited inside the graph :W2 itself, not inside :W1 (path reality, :W2, :W3). It is a doxastic occurrence, not a shared one: the three
 			// occurrences of kind shared (:S1 inside :W1, :S2 inside :W2 and inside :W1/:W2) are all computed. Its counterpart is named (the view of :W2 gives a
 			// counterpart for :W3, and naming does not compute, as in the test before) but nobody reads the view of that counterpart, so it waits; reading the view of :W2 does not

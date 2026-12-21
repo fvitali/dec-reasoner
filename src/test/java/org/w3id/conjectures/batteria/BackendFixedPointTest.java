@@ -35,7 +35,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  * property used in the data, and the classes not typed, as a client writes them; they are in the reality and in a world, for every profile. The answer holds the
  * final consequences, and the answer loaded again as data is the same answer.
  *
- * <p>The repetition is only for the data that call dec (decision of the user, 2026-12-05, PM-7-401-1: the transparency of the reasoner when it is not involved
+ * <p>The repetition is only for the data that call dec (decision of the user, 2026-12-05: the transparency of the reasoner when it is not involved
  * is more important than the formal correctness). The data in the reality have an inert dec statement, the declaration of a shared world; the data in a world
  * have the governing predicates. The same data in the reality without a dec statement ({@link Place#PLAIN}) are answered as Jena does with one run, as Fuseki does
  * ({@link PlainJenaDifferentialTest}).

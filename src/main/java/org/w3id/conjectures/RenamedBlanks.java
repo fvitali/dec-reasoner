@@ -20,7 +20,7 @@ import org.apache.jena.graph.Triple;
 /**
  * The test that stops the runs of {@link BackendClosure}: a run adds nothing when what it adds is a copy of what the graph has with other blank nodes, or is redundant under a
  * mapping of the blank nodes that the backend invented (OWL Full applies {@code owl:sameAs} to the nodes it invents, and invents one more at every run for an existential
- * restriction on a class given by {@code owl:oneOf}: E07-T032d). The mappings are searched statement by statement, with the nodes each blank node can be mapped to narrowed first
+ * restriction on a class given by {@code owl:oneOf}). The mappings are searched statement by statement, with the nodes each blank node can be mapped to narrowed first
  * and the search bounded, so a closure that does not settle says no and runs again, and never gives a wrong yes.
  *
  * <p>State: none, the methods are static.

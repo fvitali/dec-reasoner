@@ -12,7 +12,7 @@ import org.apache.jena.graph.NodeFactory;
 import org.apache.jena.graph.Triple;
 
 /**
- * The answer's side of the circles that the worlds write (decision of the user of 2026-12-15 on the liar of two worlds, PM-9-554-1, the same outcome as the liar of one world,
+ * The answer's side of the circles that the worlds write (decision of the user of 2026-12-15 on the liar of two worlds, the same outcome as the liar of one world,
  * {@link DeclaredDelusions}): a graph whose citations close a group with the citations of other graphs, and that holds a negation (a delusional citation between two worlds of the
  * group), is {@code :w a dec:circularWorld} in the default graph, whatever the number of worlds of the circle and wherever the circle is entered. The registry does not evaluate the citations of the circle ({@link WorldRegistry#cite}), so the worlds keep their own
  * statements and nothing rises through them; here the worlds are only qualified. A graph cited inside another world (a counterpart, because a citation outside the circle led there) is

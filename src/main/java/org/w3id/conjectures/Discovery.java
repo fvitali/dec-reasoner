@@ -23,8 +23,8 @@ import org.apache.jena.reasoner.Reasoner;
 import org.apache.jena.reasoner.rulesys.GenericRuleReasoner;
 
 /**
- * The extra round of an evaluation (decisions of 2026-11-26 and 2026-11-27, PM-48, PM-50, PM-71-2; docs/architettura.md,
- * "Mondi scoperti per inferenza e dichiarazioni globali"). A declaration of a predicate
+ * The extra round of an evaluation (decisions of 2026-11-26 and 2026-11-27; docs/architettura.md,
+ * "Worlds found by inference and global declarations"). A declaration of a predicate
  * ({@code :p a dec:doxasticPredicate}) holds when it is true epistemically: written, in the reality or in a
  * world that is shared or epistemic there, directly or through the worlds that those receive; a citation (actor, cognitive predicate,
  * world) that the inference derives makes the world as a written one does. After a pass, {@link #widen} reads the declarations that the reality receives and the citations that the inference derived, and writes them as declared into the snapshot of the data that the evaluation owns; the
@@ -165,7 +165,7 @@ final class Discovery {
 	}
 
 	/**
-	 * The citations that the reality and the worlds hold and that nobody wrote (decisions of 2026-11-26 and 2026-11-27, PM-48, PM-50,
+	 * The citations that the reality and the worlds hold and that nobody wrote (decisions of 2026-11-26 and 2026-11-27,
 	 * and the principle of the user of 2026-11-27: the answer is a fixed point with no order in time, and what the reality
 	 * holds at the fixed point, written, derived or received, counts as written). Statements with a governing predicate, or a direct type
 	 * declaration of a world, that the closure of a context holds, that it does not declare and that make something new in the context:

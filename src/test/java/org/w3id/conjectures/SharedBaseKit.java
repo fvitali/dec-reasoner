@@ -24,7 +24,7 @@ import org.apache.jena.reasoner.rulesys.RDFSRuleReasonerFactory;
 import org.apache.jena.sparql.graph.GraphFactory;
 
 /**
- * What the independent tests of E08-T104a share: how a union of two graphs is validated by the cut validation ({@link SlicedValidation}) with the switches of {@code dec.opt.slicing.sharedBase}
+ * What the independent tests of the shared base share: how a union of two graphs is validated by the cut validation ({@link SlicedValidation}) with the switches of {@code dec.opt.slicing.sharedBase}
  * set explicitly, how it is validated whole by Jena (the reference), and what the validation counted. Written from the contract ({@code docs/paper/studio-base-comune.md} §9; the switches and the
  * counters of {@link EvaluationStats}), not from the tests of the worker of the code. Every property that the cut reads is set here, always all of them, so that what another test or another
  * worker leaves in the system properties does not decide anything.
@@ -103,7 +103,7 @@ final class SharedBaseKit {
 		values.put("dec.opt.slicing.validation", "true");
 		values.put("dec.opt.slicing.validation.full", "true");
 		values.put("dec.opt.slicing.sharedBase", String.valueOf(sharedBase));
-		// the local confirmation is on by default since E08-T125a (sixth part); the tests of this kit that say what the confirmation does without it ask for it off, the ones of the option give their own value
+		// the local confirmation is on by default; the tests of this kit that say what the confirmation does without it ask for it off, the ones of the option give their own value
 		values.put("dec.opt.slicing.sharedBase.localConfirm", "false");
 		for (int i = 0; i < more.length; i += 2) {
 			values.put(more[i], more[i + 1]);

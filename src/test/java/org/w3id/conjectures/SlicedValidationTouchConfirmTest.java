@@ -22,7 +22,7 @@ import org.w3id.conjectures.SharedBaseKit.Whole;
 
 /**
  * With the default ({@code witnesses=certify}, {@code localConfirm=true}) a piece that is not valid and whose module is not plain is decided after the certificate: if the pieces are not tied and the piece touches
- * no individual of the statements that the witnesses of the schema make, its errors are the union's and no union is validated whole. The worlds: one with such a piece, the counter-example of E08-T115a (the
+ * no individual of the statements that the witnesses of the schema make, its errors are the union's and no union is validated whole. The worlds: one with such a piece, the counter-example (the
  * piece touches {@code m}, so the whole union is validated), and the mutants that break the conditions.
  */
 class SlicedValidationTouchConfirmTest {
@@ -153,7 +153,7 @@ class SlicedValidationTouchConfirmTest {
 	}
 
 	/**
-	 * The world of the second review of E08-T127a: {@code E oneOf (m)}, {@code q range E}, {@code K some(q, A)}, {@code A max(r, 0)}, {@code D disjointWith F}; three groups: {@code m r y}, {@code x a K}, and {@code a a D, a a F}
+	 * The world of the second review: {@code E oneOf (m)}, {@code q range E}, {@code K some(q, A)}, {@code A max(r, 0)}, {@code D disjointWith F}; three groups: {@code m r y}, {@code x a K}, and {@code a a D, a a F}
 	 * (the last is not valid and its module is plain). Jena: the witness of {@code x} is {@code m} ({@code oneOf3}, {@code oneOfFP}, {@code fp1}), so {@code m} is {@code A} and has {@code r}: {@code m} and {@code a} are blamed.
 	 * The pieces of {@code x} and {@code m} are valid apart and tied by the witness; the plain piece of {@code a} is taken, and the certificate must still run to find the tie.
 	 */

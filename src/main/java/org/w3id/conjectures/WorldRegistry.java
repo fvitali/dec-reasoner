@@ -52,7 +52,7 @@ import org.w3id.conjectures.Citations.Citation;
  * inference and no permeation either way, and nothing below it is built. The named graphs of the reality's context
  * are never circular: they are evaluated as usual, wherever they are in a group;</li>
  * <li>a world receives attributions by permeation as well as declaring them, and a received attribution is read exactly as a declared one
- * (decision of the user of 2026-12-05, PM-7-388-1, which supersedes PM-60-1 and PM-68-3 where they made a received citation not give): it gives a counterpart in
+ * (decision of the user of 2026-12-05, which supersedes earlier decisions where they made a received citation not give): it gives a counterpart in
  * the context of the world that receives it, with the same types, which make the world give as those of a written one, and a circle that the received citations close
  * is a circle as if they were written. A conjectural world that receives {@code :Alice :supposes :c1} from the reality has a counterpart of c1 (its own
  * c1FromC1, an ordinary counterpart: a world speaks of a counterpart of itself, never of itself), and inside it the same
@@ -66,8 +66,8 @@ import org.w3id.conjectures.Citations.Citation;
  *
  * <p>State: the declarations, the named graphs, the reader of the citations, the circles found and their messages, and the
  * union of the epistemic worlds when the default graph is not epistemic; one
- * instance per evaluation pass, created by {@link Evaluation}. Nothing static. Realises the decisions "identità dei mondi",
- * "precedenza dei tipi", "annidamento senza limite" and "esistenza dei mondi" of docs/architettura.md.
+ * instance per evaluation pass, created by {@link Evaluation}. Nothing static. Realises the decisions "identity of the worlds",
+ * "precedence of the types", "nesting without limit" and "existence of the worlds" of docs/architettura.md.
  */
 final class WorldRegistry {
 	private static final DecLog log = DecLog.of(DecLog.DATASET);
@@ -537,7 +537,7 @@ final class WorldRegistry {
 
 	/**
 	 * The citations of a context without the ones that close a circle with a negation written in the worlds (decision of the user of 2026-12-15 on the liar of two
-	 * worlds, PM-9-554-1; a delusional citation inside a group of citations that the worlds write, the barber):
+	 * worlds; a delusional citation inside a group of citations that the worlds write, the barber):
 	 * such a citation is not evaluated, so the world it cites gets no type, no counterpart and no controls from it, and what that world contains does not rise through it. The
 	 * statement stays in the graph of the context as it is written, and the worlds of the circle are told circular by {@link WrittenCircles}. The messages of the circles say it.
 	 * What a world receives from a donor of the circle is not read either, whoever receives it (the reality included). Costs nothing when no circle is suspended

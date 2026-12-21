@@ -404,7 +404,7 @@ class RdfsClosureTest {
 	}
 
 	/**
-	 * The known case of the notes of E05-T013e (INVALIDAZIONE.md, "Terzo blocco", limits (b)): a node whose text begins with "rdf" and a schema that grows
+	 * The known case of the notes (INVALIDAZIONE.md, "Third block", limits (b)): a node whose text begins with "rdf" and a schema that grows
 	 * between the donor and the receiver. The donor hands on what it derived from the statement of that node ({@code <rdfNodo> p0 _:b0}, with a range: {@code _:b0 a C0}) as a
 	 * derived graph, the statement itself it does not hand on (its subject is "trivial"), and the receiver, whose schema has {@code C0 rdfs:subClassOf C1}, does not
 	 * derive again from the derived graph: it lacks {@code _:b0 a C1}, which the Jena reasoner gives.

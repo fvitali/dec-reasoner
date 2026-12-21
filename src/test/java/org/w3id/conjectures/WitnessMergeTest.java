@@ -168,7 +168,7 @@ class WitnessMergeTest {
 		assertTrue(!Slicing.mergesWitnesses(List.of(), mini), "not merging");
 	}
 
-	/** The default is the refusal of E08-T123a, unchanged. */
+	/** The default is the refusal, unchanged. */
 	@Test
 	void theDefaultStillRefuses() {
 		Slicing.witnesses = "refuse";
@@ -236,7 +236,7 @@ class WitnessMergeTest {
 		assertTrue(WitnessMerge.certify(backend, apart.schema(), java.util.List.of(one)), "one piece is alone");
 	}
 
-	/** Item 5: with the ties of E08-T102a ({@code tight}) or the old ones ({@code both}) the refusal of the witnesses is still made by default. */
+	/** Item 5: with the tight ties ({@code tight}) or the old ones ({@code both}) the refusal of the witnesses is still made by default. */
 	@Test
 	void theRefusalIsMadeWhateverTheTies() {
 		for (String ties : new String[] { "tight", "both", "fine" }) {

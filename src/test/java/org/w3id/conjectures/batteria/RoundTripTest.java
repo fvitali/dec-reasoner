@@ -174,7 +174,7 @@ class RoundTripTest {
 	}
 
 	/**
-	 * Rule of the comparison (from PM-7-294 "the counterparts do not exist outside the reasoner" and PM-7-389-1 "received as native"): the answer
+	 * Rule of the comparison (from "the counterparts do not exist outside the reasoner" and "received as native"): the answer
 	 * is compared up to the counterparts. {@code counterpart(:x)} is compared as {@code :x}, so the type and qualification rows of a counterpart are the
 	 * rows of the world it stands for, merged with them (a set: no doubles); the graphs of the counterparts and {@code dec:counterparts} stay out. The reason:
 	 * loaded again, the name of a counterpart is any graph with a name, and in seed 15 that

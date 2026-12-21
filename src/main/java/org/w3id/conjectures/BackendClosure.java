@@ -40,13 +40,13 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * capped at {@value #DEFAULT_MAX_RUNS}, or at the system property {@value #RUNS_PROPERTY}; at the cap the closure fails with an error that says so, and no partial
  * answer is given. A run that adds statements only about blank nodes that the backend invented, which a mapping of those nodes onto other nodes makes equal to
  * statements the graph has, adds nothing either, even when the blank nodes were invented by an earlier run (OWL Full applies {@code owl:sameAs} to the nodes it
- * invents, and invents one more at every run for an existential restriction on a class given by {@code owl:oneOf}: E07-T032d).
+ * invents, and invents one more at every run for an existential restriction on a class given by {@code owl:oneOf}).
  *
  * <p>What the fixed point holds. The answer is exactly Jena repeated on its own result, whole, until it adds nothing, for every profile: RDFS, OWL
  * Micro, Mini and Full ({@code BackendClosureAxiomsTest}, {@code RdfsClosureTest}, {@code OwlFixedPointTest}). What the runs give is added to what was known, never taken
  * instead of it, and the closure holds the closed axioms of the backend ({@link BackendAxioms#closed}: what the axioms derive among themselves, some thousand statements for
  * the OWL reasoners), which are the same for every graph and are added once, not run. A run on a graph with all of them costs ten times a run on the data alone, and the
- * checks of twelve worlds took more than sixty seconds instead of eight; so the runs after the first are given the graph without the closed axioms ({@link BackendAxioms#notGivenAgain}, E08-T018a:
+ * checks of twelve worlds took more than sixty seconds instead of eight; so the runs after the first are given the graph without the closed axioms ({@link BackendAxioms#notGivenAgain}:
  * without only the axioms that the backend adds by itself if {@value BackendAxioms#FEWER_RUNS_PROPERTY} is false), and every run is given the pretyping of the top class ({@link BackendAxioms#typing}: the few closed axioms the data need to be typed {@code owl:Thing}),
  * which makes the runs on the data alone give what the full repetition gives.
  *
@@ -294,7 +294,7 @@ final class BackendClosure {
 	private interface Run {
 		/**
 		 * @param given the graph to run the backend on: the input, then what is known without the axioms of the backend, which the backend adds again whatever the graph is
-		 *        (the runs after the first are as long as the first on the graph alone, and not as long as on the graph with the hundred statements of the axioms: E07-T022l)
+		 *        (the runs after the first are as long as the first on the graph alone, and not as long as on the graph with the hundred statements of the axioms)
 		 * @param known what is known before the run
 		 * @return the run, or null if it lacks a statement of the graph it was given (a rule hides it)
 		 */

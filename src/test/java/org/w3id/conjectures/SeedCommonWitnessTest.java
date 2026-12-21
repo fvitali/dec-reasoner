@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Jena OWL Full gives a witness to an existential restriction {@code Z subClassOf some(p, D)} (the rules {@code some1b} and {@code some1b2}, and {@code min1b} for {@code min(p, 1)}): a new blank node
  * {@code _:b} with {@code x p _:b} and {@code _:b type D}. The link {@code x p _:b} is guarded by {@code noValue(x, p)}: it is not made if the closure already says {@code x p y}. The typing
- * {@code _:b type D} is not guarded. The statement of E08-T051a is that the closure of a world with the seed of the common part ({@link CommonSeed}, {@code dec.opt.seedCommon}) and the one without it are
+ * {@code _:b type D} is not guarded. The statement is that the closure of a world with the seed of the common part ({@link CommonSeed}, {@code dec.opt.seedCommon}) and the one without it are
  * <em>equivalent</em> ({@link BlankHomomorphism}: same ground part, each one implied by the other), and its premise is doubtful: if the seed already gives {@code x p y}, the witness may not be born, and
  * unless {@code p} has a range that types {@code y} the information "x has a p of type D" could be lost. The case: three worlds with a common part of seven statements (the restriction, {@code q subPropertyOf p},
  * {@code x q y}, {@code x type Z}) and a statement each of their own, closed in sequence by one {@link BackendClosure} with the seed off and on ({@code dec.opt.seedCommon.min} lowered to three statements,
@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Test;
  *
  * <p>Result of the run (2026-12-09): with a range that types {@code y} and with {@code min(p, 1)} alone the closures are equivalent; with {@code some(p, D)} and no range they are not, in the seeded
  * worlds: without the seed {@code x p _:b} and {@code _:b type D} are in the closure, with the seed there is {@code x p y} (from the common part) and a {@code _:b type D} that no {@code p} links to {@code x}, and
- * nothing in the closure says that {@code x} has a {@code p} of type {@code D}. That was a failure of the seed, corrected by E08-T053a: the seed checks the existential restrictions of the world
+ * nothing in the closure says that {@code x} has a {@code p} of type {@code D}. That was a failure of the seed, corrected afterwards: the seed checks the existential restrictions of the world
  * ({@link CommonSeed#certified}) and, in the case with no range, is not used, so the answers are equal; the test is a normal one now.
  */
 class SeedCommonWitnessTest {
@@ -174,8 +174,8 @@ class SeedCommonWitnessTest {
 	}
 
 	/**
-	 * The premise of E08-T051a put to the test: {@code Z subClassOf some(p, D)}, no range of {@code p}, and the common part gives {@code x p y} (from {@code x q y} and {@code q subPropertyOf p}).
-	 * Found by E08-T052a (the closure with the seed had no {@code x p _:b}, and the one without it had it with {@code _:b type D}; {@code y} is not a {@code D}) and corrected by E08-T053a: the
+	 * The premise put to the test: {@code Z subClassOf some(p, D)}, no range of {@code p}, and the common part gives {@code x p y} (from {@code x q y} and {@code q subPropertyOf p}).
+	 * Found by a probe (the closure with the seed had no {@code x p _:b}, and the one without it had it with {@code _:b type D}; {@code y} is not a {@code D}) and corrected afterwards: the
 	 * certificate of the restrictions ({@link CommonSeed#certified}) does not hold (the value {@code y} of {@code x} is derived and is not a {@code D}), so no world is seeded and the answers are equal.
 	 */
 	@Test

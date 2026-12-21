@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Test;
 /**
  * The hole 1 of {@code docs/paper/diagnosi-gruppo-full.md} §9.6: {@code :C subClassOf some(:p, :D1)}, {@code :D1 disjointWith :E}, 16 instances of {@code :E} and none of {@code :D1}. OWL Full gives the prototype of
  * {@code :C} a witness typed {@code :D1}, and the rule of disjoint classes gives the witness a {@code differentFrom} to every instance of {@code :E}: the statements of the witness come from every group of
- * the data, and a cut that does not tie the instances of {@code :E} loses some. With {@code both} (the mode before E08-T102a) the cut loses them; with {@code tight} it does not. E08-T105a: the default is
+ * the data, and a cut that does not tie the instances of {@code :E} loses some. With {@code both} (the earlier mode) the cut loses them; with {@code tight} it does not. The default is
  * {@code fine}, which does not cut a world with a witness of the schema that the ties do not cover (C36, C37, C38, the hole 1) and cuts the one with a witness of an enumeration (the paintings).
  */
 class SliceSchemaLinksTest {
@@ -148,7 +148,7 @@ class SliceSchemaLinksTest {
 	/** Problems of the cut world against Jena; with {@code untilFailure} up to four tries (one run of Jena is not a function of the content), else two. */
 	private static List<String> problems(String schemaLinks, Graph world, boolean untilFailure) {
 		Slicing.schemaLinks = schemaLinks;
-		// the ties are what is tried here, not the refusal of the witnesses of E08-T123a (which E08-T125a made with every ties too)
+		// the ties are what is tried here, not the refusal of the witnesses (which the merge made with every ties too)
 		Slicing.witnesses = "fine";
 		Reasoner backend = BaseReasoners.create(OWLFBRuleReasonerFactory.URI, null, false);
 		List<String> last = List.of();
@@ -259,7 +259,7 @@ class SliceSchemaLinksTest {
 	@Test
 	void withFineTheHoleAndTheCounterexamplesAreNotCutAndTheAnswerIsTheWholeOne() {
 		assertTrue("fine".equals(MODE), "fine is the default: " + MODE);
-		// the criterion of E08-T105a alone: E08-T123a refuses before it every schema with a restriction that makes witnesses
+		// the criterion alone: the refusal comes before it and refuses every schema with a restriction that makes witnesses
 		Slicing.witnesses = "fine";
 		for (String[] named : new String[][] { { "hole 1", null }, { "C36", WORLD36 }, { "C37", WORLD37 }, { "C38", WORLD38 } }) {
 			Graph world = named[1] == null ? world(false) : parse(named[1]);

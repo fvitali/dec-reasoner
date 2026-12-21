@@ -54,7 +54,7 @@ class SlicingDifferentialTest {
 	private static final List<String> PROPERTY_KINDS = List.of("FunctionalProperty", "InverseFunctionalProperty", "TransitiveProperty", "SymmetricProperty", "ObjectProperty");
 	/**
 	 * The seeds of the worlds that OWL Full of Jena alone, before any cut, cannot give a comparison for: one run does not end in a time or a memory that a test can have (11000045, 11000070, 11000082, 12000004, 12000007, 12000014: an
-	 * existential restriction on an enumeration, with the members of the enumeration in a sub-class of the restriction; 13000011, 13000012, 13000018, 13000053: worlds with a restriction on a value, E08-T032a, where
+	 * existential restriction on an enumeration, with the members of the enumeration in a sub-class of the restriction; 13000011, 13000012, 13000018, 13000053: worlds with a restriction on a value, where
 	 * one run of Jena alone runs the memory of a test out), or the same closure run twice gives two answers (11000071, 11000079, 12000008, 12000025, 13000031: the
 	 * rules fire in the order of the hash of the labels of the blank nodes, and the number of blank nodes that Jena invents depends on it: 1558 or 1594 statements for 13000031).
 	 */

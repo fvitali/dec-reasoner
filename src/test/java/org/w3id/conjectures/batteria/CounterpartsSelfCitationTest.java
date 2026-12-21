@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 /**
  * The cases of the viewer examples N24 and N25 (examples.html), where a conjecture cites itself because it receives the attribution that cites it: the citation
  * inside the graph names the graph, the citation inside a counterpart names that counterpart (the same one, not a new one), and no graph cites a counterpart of
- * itself in place of itself (decisions of 2026-11-29 and 2026-11-30, "Controparti solo se diverse" and "Circoli" in docs/invarianti.md). Plain tests through SPARQL on the public interface.
+ * itself in place of itself (decisions of 2026-11-29 and 2026-11-30, "Counterparts only if different" and "Circles" in docs/invarianti.md). Plain tests through SPARQL on the public interface.
  */
 class CounterpartsSelfCitationTest {
 	private static final String COUNTERPARTS = "SELECT ?c WHERE { GRAPH dec:counterparts { ?c dec:counterpartOf ?x } }";

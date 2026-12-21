@@ -249,7 +249,7 @@ class CounterpartsBatteryTest {
 	 * and without the parameter dec treats nested worlds in the same way, and the counterparts of the worlds stay visible with every value.
 	 *
 	 * <p>Fixture: F3 without useCounterparts and the legacy Superman scenarios as data (case 28 included, which ends in a fraction of a second
-	 * since E04-T003b), each without the parameter ({@code auto}), with {@code true} and with {@code false}.
+	 * now), each without the parameter ({@code auto}), with {@code true} and with {@code false}.
 	 * Oracle: the counterparts of the worlds ({@code dec:counterpartOf}) and what they hold are the same with the three values; none is a counterpart of an
 	 * individual ({@code :superman}, {@code :ClarkKent}); the other results are only logged.
 	 * Requirement: R03,R10. Where it fails, the reason is listed in {@code attesi.tsv}.

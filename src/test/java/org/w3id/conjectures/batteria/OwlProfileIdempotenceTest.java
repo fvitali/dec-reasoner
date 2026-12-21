@@ -38,11 +38,11 @@ import org.junit.jupiter.params.provider.MethodSource;
  * sub-classes, equivalences, inverse, transitive and symmetric properties, {@code owl:sameAs}, restrictions, intersections and unions, and a sub-class of a class defined
  * by a restriction), each in three places: in the reality, in a world, and in a world that receives the reality and a shared world.
  *
- * <p>The cases of OWL Mini and Full that are red until the data are typed before the reasoning (decision PM-7-390-1: {@code a owl:Class} on every term of a
+ * <p>The cases of OWL Mini and Full that are red until the data are typed before the reasoning (decision of the user: {@code a owl:Class} on every term of a
  * {@code rdfs:subClassOf}) are not hidden: they run as a test of their own, {@link #theAnswerOfOwlMiniAndFullLoadedAgainIsTheSame}, and a failure says in its
  * message what the cause is ({@link #KNOWN_RED}) or that it has no known cause.
  *
- * <p>The repetition of the backend is only for the data that call dec (decision of the user, 2026-12-05, PM-7-401-1: the transparency of the reasoner when it is not
+ * <p>The repetition of the backend is only for the data that call dec (decision of the user, 2026-12-05: the transparency of the reasoner when it is not
  * involved is more important than the formal correctness). The cases in the reality have an inert dec statement; the cases in a world have the governing predicates.
  * The same data without a dec statement ({@link Place#PLAIN}) are answered as Jena does with one run, as Fuseki does ({@link PlainJenaDifferentialTest}), even where a
  * second run would find more: they are in {@link #theAnswerWithoutDecIsOneRunOfJena}, not in the tests of the fixed point and of the reload.

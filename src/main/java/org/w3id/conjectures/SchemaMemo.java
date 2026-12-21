@@ -21,7 +21,7 @@ import org.apache.jena.reasoner.Reasoner;
  * A memory of the results that are a function of the statements of a schema and of the backend, nothing else (the schema alone is closed by the backend, and what is read from the closure does not depend on
  * the data): one computation for each kind of result, backend and schema, shared as a future by the threads that ask for it at the same time, as {@link SliceLinks} does for the closure of a schema with identities.
  * The key is the set of statements as it is, with its nodes: two schemas have the same key only if they are the same statements, so the same function gives the same result, and nothing is to be
- * renamed. (Blank nodes that have another name in another parse of the same schema make another key: a miss, never a wrong hit. The measure of E08-T128a on the paintings says that the keys do not collapse
+ * renamed. (Blank nodes that have another name in another parse of the same schema make another key: a miss, never a wrong hit. The measure on the paintings says that the keys do not collapse
  * with a renaming, see {@code docs/paper/progetto-legami-incrementali.md}.)
  *
  * <p>The lock is held for the lookup of a key and never for a computation. A computation that throws is not kept. A caller says, with the result, whether it is to be kept (a result that stands for a failure of the

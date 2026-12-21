@@ -19,7 +19,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 /**
  * Decision of the user of 2026-12-05: there is no difference in the inference between the statements that a world holds natively and the ones it gets from a shared world or
- * by permeation ("prima la permeazione, poi il ragionamento"). Every case is a pair of datasets with the same statement: received (in a shared world, in an epistemic world,
+ * by permeation ("permeation first, then reasoning"). Every case is a pair of datasets with the same statement: received (in a shared world, in an epistemic world,
  * in the container) and written in the world that receives it. What the world answers must be the same, with the reasoners RDFS, OWL Micro, Mini and Full. The comparison of
  * OWL Mini and Full is made only where Jena gives the same on the statements written together: its non-idempotence on written data is not what is tested here.
  * One test for each point of the decision: what a world keeps apart, the statements about the vocabulary, the types that a received citation gives, the circles, the closure

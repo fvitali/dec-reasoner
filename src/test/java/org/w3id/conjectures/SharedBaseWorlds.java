@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * SharedBaseWorlds.java - generated unions of two graphs with a plain schema or a schema with restrictions and enumerations, for the independent tests of E08-T104a.
+ * SharedBaseWorlds.java - generated unions of two graphs with a plain schema or a schema with restrictions and enumerations, for the independent tests of the shared base.
  */
 package org.w3id.conjectures;
 

@@ -30,13 +30,13 @@ import org.apache.jena.util.iterator.ExtendedIterator;
 
 /**
  * The counterparts of one evaluation: the occurrences of a graph in a context other than the reality, such as Bruno's world as Alice
- * sees it (decision of 2026-11-26, "Mondi e predicati cognitivi" in docs/architettura.md), and what the answers say about them. Inside the graph of a
+ * sees it (decision of 2026-11-26, "Worlds and cognitive predicates" in docs/architettura.md), and what the answers say about them. Inside the graph of a
  * world, an attribution with a cognitive predicate whose object is a world cited in that world, by a statement it declares or by one it receives
  * by permeation, points to the name of its counterpart instead of to the graph name, and {@code GRAPH <counterpart>} gives
  * the content the evaluation computed for that occurrence, whose own attributions are rewritten the same way, at any depth. The reality keeps
  * the graph names: its attributions are as declared.
  *
- * <p><b>A counterpart exists only if it is different</b> (decision of the user of 2026-11-29, PM-7-294..296). An occurrence is defined by the
+ * <p><b>A counterpart exists only if it is different</b> (decision of the user of 2026-11-29). An occurrence is defined by the
  * graph, its type in the context and what it receives by permeation, and the content of the graph it starts from is always the declared one.
  * Occurrences with the same key, in whichever context, are one counterpart, with one name and one label; and an occurrence whose closed content is
  * the one of the graph by itself (its occurrence in the reality) is no counterpart at all: the statement that cites it keeps the name of the graph,
@@ -54,7 +54,7 @@ import org.apache.jena.util.iterator.ExtendedIterator;
  * <p>State: the declarations, the tree, the names found so far (each occurrence is told apart the first time it is asked for), the index of the
  * counterparts by name (built when first needed), and the views built so far, each from its occurrence the first time it is asked for. Created by
  * {@link Evaluation} once the worlds are evaluated; reads of the views are safe from many threads. Realises the decisions on the
- * counterparts of docs/architettura.md and the invariant "Copia indipendente per contesto".
+ * counterparts of docs/architettura.md and the invariant "Independent copy per context".
  */
 final class Counterparts {
 	private static final Node COUNTERPART_OF = NodeFactory.createURI(DecUtils.counterpartOf);
@@ -248,8 +248,7 @@ final class Counterparts {
 	}
 
 	/**
-	 * Builds the levels that are not built below an occurrence and that the circles cannot tell ({@link WorldRegistry#lazyCircles}), before the circles are looked for in it (E09-T065,
-	 * E09-T066). Making a level runs the controls of that level, which tell the names of the worlds in it, this occurrence among them; if that happened while
+	 * Builds the levels that are not built below an occurrence and that the circles cannot tell ({@link WorldRegistry#lazyCircles}), before the circles are looked for in it. Making a level runs the controls of that level, which tell the names of the worlds in it, this occurrence among them; if that happened while
 	 * {@link #leadsToCircle(DecWorld, Map)} had already written its guard for the occurrence, the controls would read the guard as the answer, tell the occurrence apart as one that
 	 * leads to no circle, and the name they cache would not be the one of the tree made at once. The levels that the circles tell are not built: that is what makes the name of an
 	 * occurrence cost its own level, and not the ones of every world below it.
@@ -461,7 +460,7 @@ final class Counterparts {
 	 * every predicate. The view adds to what the world holds only the types and the qualifications of the worlds it cites, which have the name of a world as subject, and rewrites the
 	 * attributions: a subject that has no statement with a cognitive predicate, a type of DEC or a DEC predicate, is not cited by a statement of the world, and is not the name of a counterpart,
 	 * has the statements the world holds and nothing else; the same for an object that is not a term of DEC, is cited by no statement of the world and is not a name that the view gives ({@link #isViewName}: the
-	 * name of a counterpart, which the view points the attributions to, and the name of the world, which the qualification of a world that disagrees with it has as its object: E09-T070). A pattern with the name of a counterpart as the
+	 * name of a counterpart, which the view points the attributions to, and the name of the world, which the qualification of a world that disagrees with it has as its object). A pattern with the name of a counterpart as the
 	 * subject is never served. {@code -Ddec.opt.heldRows=verify} compares what is served with the view ({@link LazyView}).
 	 *
 	 * @param world a named world of the reality, evaluated

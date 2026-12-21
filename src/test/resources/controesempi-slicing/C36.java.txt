@@ -16,12 +16,12 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * A1 and B1 are disjoint, A2 and B2 are disjoint, and the data have an instance of each of A1, B1, A2, B2 (x1, y1, x2, y2) and 16 filler statements. Rule distinct1 (owl-fb.rules) gives w
  * "differentFrom" y1 (through A1/B1) AND y2 (through A2/B2): in the whole closure one blank node has both. The tie written by hand for the disjointness is per pair: it joins {x1, y1} and {x2, y2},
  * two groups that nothing joins (no rule instance has atoms of both), and the slices are one per group; every slice has its own copy of w, with only one of the two statements. The group of blank
- * nodes of the whole has no image in the cut: "w differentFrom y1" and "w differentFrom y2" are in two slices. Differs with rules, with both and with the tight mode of E08-T102a (snapshot of 12:38): the tie of distinct1 is a rule instance with two data atoms
+ * nodes of the whole has no image in the cut: "w differentFrom y1" and "w differentFrom y2" are in two slices. Differs with rules, with both and with the tight mode (snapshot of 12:38): the tie of distinct1 is a rule instance with two data atoms
  * only inside one pair of classes, and here the pairs are two. Probe: reasoner/bench/risultati-E08/controesempi-T103a/ProbeWorlds.java.txt, world W2a-twotypes.
  *
  * Run (one JVM, OWL Full, one pass of Jena, the stable part of Jena as oracle as in OnePassSlicingDifferentialTest): compile this file in package org.w3id.conjectures on
  * reasoner/target/classes + reasoner/target/test-classes + the Maven test classpath, then run it with an optional argument that is the link mode (rules, both; none: the default of Slicing.plan,
- * which is the tight mode once E08-T102a is in). Prints "** DIFF" and exits 1 if the cut closure differs from the whole one.
+ * which is the tight mode once it is in). Prints "** DIFF" and exits 1 if the cut closure differs from the whole one.
  */
 public class C36 {
 	static final String WORLD = "@prefix : <urn:example:slicing:> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"

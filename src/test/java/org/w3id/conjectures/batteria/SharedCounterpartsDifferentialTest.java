@@ -38,7 +38,7 @@ import org.w3id.conjectures.batteria.RandomDatasets.Mix;
  * the same worlds in as many containers, with clashes among the worlds and between them and the reality, epistemic chains, a circle entered from outside, a shared world, and levels of different
  * schema that hold the same pair. The property is read when the controls of an evaluation are made; the datasets run one after the other, as the property is global.
  *
- * <p>E08-T144a adds two switches, and the reference is now the evaluation with all three off ({@code dec.opt.sharedCounterparts=false}, {@code dec.opt.sharedTree=none}: one occurrence for every path,
+ * <p>The extended sharing adds two switches, and the reference is now the evaluation with all three off ({@code dec.opt.sharedCounterparts=false}, {@code dec.opt.sharedTree=none}: one occurrence for every path,
  * {@code dec.opt.projectUnions=false}: the unions to the backend as they are). The modes compared with it: all on (the default), all on with the checks ({@code verify} for the levels and for the
  * projection), the sharing of the tree as it was before ({@code false}), the levels and the projection without the sharing of the tree, and the sharing of the tree alone. The datasets of the tree are
  * graphs cited by many conjectural worlds that receive the reality (so that the received citations make occurrences that are shared), epistemic ones that give to every container and are inconsistent,

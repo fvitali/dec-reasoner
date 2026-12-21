@@ -25,7 +25,7 @@ import org.w3id.conjectures.batteria.RandomDatasets.Mix;
 /**
  * The guarantee of the occurrences that several contexts share when the data declare shared worlds: the dataset that makes one occurrence of a world for all the
  * contexts that give it the same shared worlds answers exactly as the one that makes an occurrence for every path (the system property
- * {@code dec.noSharedSlicing}, which is how it was before E08-T007a): the default graph, every named graph, every counterpart (name, label and content), the circles.
+ * {@code dec.noSharedSlicing}, which is how it was before): the default graph, every named graph, every counterpart (name, label and content), the circles.
  * Five base reasoners and the three values of {@code dec:useCounterparts}. The data are chains of diamonds of citations with the shared worlds put in different places
  * (in every world, only in the desks, only in the reality, a different one in each branch, a different one at each level, one that cites a world, one that declares another
  * shared world, which makes the tree grow after the worlds that receive it were made), layered graphs of citations drawn from a seed, and the random datasets of the

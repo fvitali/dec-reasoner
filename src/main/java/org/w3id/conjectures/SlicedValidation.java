@@ -63,7 +63,7 @@ final class SlicedValidation {
 	/** The system property that, set to false, turns the cost gates off, the share of the pieces and {@link ValidationCostGate}: the pieces are made even where they would be most of the graph or cost more than the whole (true by default). */
 	static final String AUTO_PROPERTY = "dec.opt.slicing.auto";
 	/**
-	 * The system property that, set to false, turns off the things of E08-T101a (the first slice of {@code docs/paper/studio-base-comune.md} §9): the memory of the validated pieces by content and the errors of the pieces taken as the errors of the graph for the backends that have no guard that reads the graph
+	 * The system property that, set to false, turns off the shared-base mechanism (the first slice of {@code docs/paper/studio-base-comune.md} §9): the memory of the validated pieces by content and the errors of the pieces taken as the errors of the graph for the backends that have no guard that reads the graph
 	 * (RDFS, OWL Micro). Off, this class does what it did before (true by default).
 	 */
 	static final String SHARED_PROPERTY = "dec.opt.slicing.sharedBase";
@@ -412,7 +412,7 @@ final class SlicedValidation {
 		return new Composite(reports);
 	}
 
-	/** Whether the things of E08-T101a are on ({@value #SHARED_PROPERTY}, read at each validation, true when unset). */
+	/** Whether the shared-base mechanism is on ({@value #SHARED_PROPERTY}, read at each validation, true when unset). */
 	static boolean shared() {
 		return !"false".equalsIgnoreCase(System.getProperty(SHARED_PROPERTY));
 	}
