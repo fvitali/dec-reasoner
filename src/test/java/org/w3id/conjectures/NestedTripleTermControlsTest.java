@@ -300,7 +300,7 @@ class NestedTripleTermControlsTest {
 	// ---- 5. three levels
 
 	/**
-	 * Alice believes that Bob believes that Carl believes a content with a triple term. Rule: "Realtà relativa" and the principle of one level:
+	 * Alice believes that Bob believes that Carl believes a content with a triple term. Rule: "Relative reality" and the principle of one level:
 	 * a nested world without a name is compared only with the world that contains it, while a named graph is also a world of the root, and for that it receives more qualifications.
 	 * So the named graphs and the graphs that hold the triple term give the same answers (the innermost world is delusional and disagrees with the reality), the nested quoted worlds give no
 	 * qualification to the innermost world with respect to the reality; the report follows: the results come from that comparison, so the innermost quoted world has none.

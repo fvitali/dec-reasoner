@@ -1,48 +1,48 @@
-## Come lanciarla
+## How to run it
 
-Dalla radice del progetto, con `JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$TMPDIR"` se la cartella temporanea di default non e' scrivibile:
+From the project root, with `JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$TMPDIR"` if the default temporary folder is not writable:
 
 ```
-mvn -B -o -f reasoner/pom.xml clean test                          # tutto tranne i casi P
-mvn -B -o -f reasoner/pom.xml test -Dbatteria.groups=gruppo-A     # un gruppo: gruppo-A, -N, -K, -L, -C, -V, -U
-mvn -B -o -f reasoner/pom.xml test -Dtest=ClosedForBatteryTest    # una classe
-mvn -B -o -f reasoner/pom.xml test -Pprestazioni                  # i casi P01-P10, a parte
+mvn -B -o -f reasoner/pom.xml clean test                          # everything except the P cases
+mvn -B -o -f reasoner/pom.xml test -Dbatteria.groups=gruppo-A     # one group: gruppo-A, -N, -K, -L, -C, -V, -U
+mvn -B -o -f reasoner/pom.xml test -Dtest=ClosedForBatteryTest    # one class
+mvn -B -o -f reasoner/pom.xml test -Pprestazioni                  # the cases P01-P10, separately
 ```
 
-La build fallisce se un caso elencato in `attesi.tsv` passa (`INATTESO_SUPERATO`), se un caso non elencato fallisce (`INATTESO_FALLITO`), o se `CaseIndexTest` trova una discrepanza tra i 76 casi del manifest, i metodi di test e la Matrice. Il cancello e' stato provato alla consegna: un caso che passa ma e' elencato fa fallire la build, uno che fallisce ma non e' elencato anche.
+The build fails if a case listed in `attesi.tsv` passes (`INATTESO_SUPERATO`), if a case not listed fails (`INATTESO_FALLITO`), or if `CaseIndexTest` finds a mismatch among the 76 cases of the manifest, the test methods and the Matrix. The gate was tested at delivery: a case that passes but is listed makes the build fail, and so does one that fails but is not listed.
 
-Quando un'epoca realizza un caso, la riga di quel caso esce da `attesi.tsv` (se resta, la build fallisce: e' il segnale che il caso e' passato). Per rigenerare l'elenco dopo una revisione deliberata: `-Dbatteria.record=true` (nessun fallimento; esiti grezzi in `reasoner/target/batteria/esiti.tsv`).
+When an epoch makes a case pass, that case's line leaves `attesi.tsv` (if it stays, the build fails: that is the signal that the case has passed). To regenerate the list after a deliberate revision: `-Dbatteria.record=true` (no failure; raw results in `reasoner/target/batteria/esiti.tsv`).
 
-## Com'e' fatta
+## How it is built
 
-Sotto `reasoner/src/test/` (nessun file di produzione toccato; `reasoner/pom.xml` ha solo la configurazione surefire e il profilo `prestazioni`).
+Under `reasoner/src/test/` (no production file touched; `reasoner/pom.xml` has only the surefire configuration and the `prestazioni` profile).
 
-| File | Ruolo |
-|---|---|
-| `java/.../batteria/Harness.java` | Un dataset nuovo per caso; dati con SPARQL INSERT DATA, letture con SPARQL sul dataset (interfaccia pubblica); registro di ogni update, query e risultato ordinato; metodi di osservazione senza forma pubblica che sollevano `NotObservable` |
-| `Profile.java`, `Profiles.java` | Profili I0, IR, IO, SR, SO; una esecuzione per profilo dichiarato |
-| `Data.java` | Notazione del piano (p, q, t, predicati governanti, CP) |
-| `ExpectedOutcome.java` | Estensione che confronta ogni esecuzione con `attesi.tsv`: cancello della build, esiti in `target/batteria/esiti.tsv`, log per caso in `target/batteria/log/<caso>-<profilo>.txt` (input, query, risultati, tempi, heap) |
-| `RunReport.java` | A fine run scrive `target/batteria/resoconto.json` e `.md` (testa, stato per caso, per profilo, per requisito) e vi inserisce questa nota (`resources/batteria/resoconto-note.md`) |
-| `Manifest.java`, `CaseIndexTest.java` | Lettura delle tabelle e controllo di integrita' (76 casi, un test ciascuno, profili della Matrice esercitati, requisiti R01-R11 coperti) |
-| `AcquisitionBatteryTest` (A), `NestingBatteryTest` (N), `CounterpartsBatteryTest` (K), `DelusionBatteryTest` (L), `ClosedForBatteryTest` (C), `BackendBatteryTest` (V), `UpdatesBatteryTest` (U), `PerformanceBatteryTest` (P) | I casi; il metodo si chiama `<codice>_<descrizione>` |
-| `resources/batteria/fixture/` | F1-F6 e lo scenario Guernica, come file |
-| `resources/batteria/casi.tsv` | Manifest: codice, gruppo, requisiti (dalla tabella del piano, sezione 11), profili, decisioni |
-| `resources/batteria/attesi.tsv` | I fallimenti attesi: codice, profilo, motivo (`non-realizzato`, `difetto-noto`, `bloccato-da-decisione:D0x`), requisiti, nota |
+| File | Role |
+| --- | --- |
+| `java/.../batteria/Harness.java` | A new dataset for each case; data with SPARQL INSERT DATA, reads with SPARQL on the dataset (public interface); log of every update, query and sorted result; observation methods with no public form that throw `NotObservable` |
+| `Profile.java`, `Profiles.java` | Profiles I0, IR, IO, SR, SO; one run per declared profile |
+| `Data.java` | Notation of the plan (p, q, t, governing predicates, CP) |
+| `ExpectedOutcome.java` | Extension that compares each run with `attesi.tsv`: build gate, outcomes in `target/batteria/esiti.tsv`, log per case in `target/batteria/log/<case>-<profile>.txt` (input, queries, results, times, heap) |
+| `RunReport.java` | At the end of a run writes `target/batteria/resoconto.json` and `.md` (header, status per case, per profile, per requirement) and inserts this note (`resources/batteria/resoconto-note.md`) into them |
+| `Manifest.java`, `CaseIndexTest.java` | Reading of the tables and integrity check (76 cases, one test each, Matrix profiles exercised, requirements R01-R11 covered) |
+| `AcquisitionBatteryTest` (A), `NestingBatteryTest` (N), `CounterpartsBatteryTest` (K), `DelusionBatteryTest` (L), `ClosedForBatteryTest` (C), `BackendBatteryTest` (V), `UpdatesBatteryTest` (U), `PerformanceBatteryTest` (P) | The cases; the method is named `<code>_<description>` |
+| `resources/batteria/fixture/` | F1-F6 and the Guernica scenario, as files |
+| `resources/batteria/casi.tsv` | Manifest: code, group, requirements (from the plan's table, section 11), profiles, decisions |
+| `resources/batteria/attesi.tsv` | The expected failures: code, profile, reason (`non-realizzato`, `difetto-noto`, `bloccato-da-decisione:D0x`), requirements, note |
 
-## Scelte e limiti
+## Choices and limits
 
-1. **Osservazioni senza forma pubblica.** Molti oracoli del piano (COUNT_W, W(C,a,pred,G), ID(W), ORIGIN, NEG, BAD, SUSPENDED, vincoli su insiemi, incoerenza, CALLS, VISITED, stato di completezza, rapporto di validazione, export DEC, stato di una reificazione, delusion di un'occorrenza, profilo della risposta, interruttore di slicing, limiti di valutazione) non hanno oggi una forma pubblica. Sono metodi di `Harness` che sollevano `NotObservable`: il caso fallisce, e il fallimento e' elencato come "non realizzato". Dove possibile i controlli osservabili girano prima (mondi per nome di grafo, vista radice, assenze): un caso che fallisce per un controllo osservabile e' un confronto vero con il reasoner. **I passi dopo il primo punto non osservabile non sono ancora stati eseguiti**, e i formati dei valori che quei metodi restituiscono (per esempio "incomplete", "CP=off", le righe del rapporto) sono ipotesi lato test: vanno confermati quando un'epoca da' al punto la sua forma pubblica.
-2. **Ripetizione IR in IO.** Applicata come dice il piano (sezione 1) a ogni caso IR, tranne N08 (il backend e' una regola di test, solo IR). SR e SO girano con il backend RDFS/OWL: SHACL non e' integrato nel reasoner, quindi i casi che richiedono validazione sono "non realizzato" o bloccati.
-3. **Decisioni aperte.** I casi con decisione nella Matrice (C03, K05, K08, L10, N10, N11, V09, U09) girano fino al passo che dipende dalla decisione e poi sollevano `BlockedByDecision`; nessun oracolo e' scelto. Incoerenza del piano: V01 e V03 ("come V01") dicono di configurare la shape F5 come incompatibilita' "decisione D05", e U05 esegue V01, ma la Matrice non associa D05 a nessun caso. Li ho trattati come bloccati da D05 (V01, V03, U05). V04 e P07 dipendono anch'essi dal vocabolario di configurazione di D05 (la politica di completezza della shape) ma il piano non lo dice: li ho lasciati "non realizzato". Il PM decide se riclassificarli. C03 ha una parte legacy determinata (identita' in R, nessun disaccordo) e una parte CP=on che dipende da D01: un solo test, che resta bloccato da D01.
-4. **closedFor.** C01-C05 sono scritti con l'atteso del piano; un caso che fallisce per il controllo closedFor e' elencato in `attesi.tsv` come `difetto-noto`, e ne esce quando passa.
-5. **Oracoli interpretati dal testo del piano** (da rivedere se non condivisi): N04 "ricostruendo lo snapshot" come modifica nello stesso dataset (UPDATE che sostituisce il legame, senza residui); V05 secondo passo letto come "q e t assenti nella credenza"; K04 con una proprieta' funzionale (`:identity`, due valori) e una inversamente funzionale (`:ssn`), con verifica preliminare che l'identita' derivata in R esista; L09 e L11 verificano anche che la dichiarazione locale di delusion non compaia in R come tripla; l'etichetta `dec:delusionalWorld` e' usata solo per verificare l'assenza di una delusion, mai come prova che ci sia (salvo L12, dove e' la forma pubblica oggi disponibile della delusion derivata); U06 spegne CP togliendo la tripla `dec:useCounterparts` con SPARQL (oggi CP e' un dato, non una configurazione).
-6. **Passi non eseguiti.** K09: il caso legacy 28 e' `@Disabled` nella suite legacy ("not working and VERY SLOW"); non lo eseguo per non bloccare la build, e K09 fallisce per questo (causa registrata). V08: il limite di iterazioni e il timeout non sono configurabili, quindi il backend che non termina non viene mai caricato di dati. A08: Jena 4.8.0 non legge `<<( ... )>>` (`Bad subject in RDF-star triple`); vale anche per Jena 5.1.0 (stessi esiti della suite su 5.1.0).
-7. **Casi che passano con cautela.** N03 passa perche' il reasoner oggi non propaga nulla attraverso i legami annidati: l'atteso del piano (p non risale) e' soddisfatto, ma il test non distingue un reasoner corretto da uno che non propaga. K01, K04, K06 e V05 hanno controlli positivi (identita' in R, q/t nello schema condiviso) e sono piu' discriminanti. K09 ha un oracolo debole per costruzione (assenza di un predicato di controparte: il piano chiede di registrare, non di giudicare).
-8. **Casi P.** Eseguono il riferimento completo (e ne controllano la risposta) e poi chiedono l'interruttore di slicing o gli strumenti VISITED/CALLS, che non esistono: fallimento atteso. Il protocollo di benchmark del piano (warm-up, 20 misure, p95, memoria) non e' implementato: appartiene al compito dei benchmark. Le dimensioni (1, 10, 100, 1000 mondi; profondita' fino a 25) sono quelle del piano.
-9. **Suite in parallelo.** `DecDataset` ha uno stato statico (istanza, livelli di log): la batteria non va eseguita in parallelo (surefire e' sequenziale di default). `junit-platform.properties` abilita l'autorilevamento delle estensioni per `RunReport`, che osserva passivamente anche la suite legacy senza modificarla.
-10. **Piano e suite legacy.** Il piano parla di 33 `@Test` legacy; sono 32 (test009 non esiste), come nella linea di base.
+1. **Observations with no public form.** Many oracles of the plan (COUNT_W, W(C,a,pred,G), ID(W), ORIGIN, NEG, BAD, SUSPENDED, constraints on sets, incoherence, CALLS, VISITED, completeness status, validation report, DEC export, state of a reification, delusion of an occurrence, shape of the answer, slicing switch, evaluation limits) have no public form today. They are `Harness` methods that throw `NotObservable`: the case fails, and the failure is listed as "not realised". Where possible the observable checks run first (worlds by graph name, root view, absences): a case that fails on an observable check is a real comparison with the reasoner. **The steps after the first unobservable point have not yet been run**, and the formats that these methods return (for example "incomplete", "CP=off", the lines of the report) are test-side hypotheses: they must be confirmed when an epoch gives the point its public form.
+2. **IR repetition in IO.** Applied as the plan says (section 1) to every IR case, except N08 (the backend is a test rule, IR only). SR and SO run with the RDFS/OWL backend: SHACL is not integrated in the reasoner, so the cases that require validation are "not realised" or blocked.
+3. **Open decisions.** The cases with a decision in the Matrix (C03, K05, K08, L10, N10, N11, V09, U09) run up to the step that depends on the decision and then throw `BlockedByDecision`; no oracle is chosen. Inconsistency in the plan: V01 and V03 ("as V01") say to configure the shape F5 as an incompatibility, "decision D05", and U05 runs V01, but the Matrix does not link D05 to any case. I treated them as blocked by D05 (V01, V03, U05). V04 and P07 also depend on the configuration vocabulary of D05 (the completeness policy of the shape), but the plan does not say so: I left them "not realised". The PM decides whether to reclassify them. C03 has a determined legacy part (identity in R, no disagreement) and a CP=on part that depends on D01: a single test, which stays blocked by D01.
+4. **closedFor.** C01-C05 are written with the plan's expected outcome; a case that fails on the closedFor check is listed in `attesi.tsv` as `difetto-noto` (known defect), and leaves the list when it passes.
+5. **Oracles interpreted from the plan's text** (to review if not shared): N04 "reconstructing the snapshot" as a change in the same dataset (an UPDATE that replaces the link, with no residues); V05 second step read as "q and t absent in the belief"; K04 with a functional property (`:identity`, two values) and an inverse-functional one (`:ssn`), with a preliminary check that the identity derived in R exists; L09 and L11 also check that the local delusion declaration does not appear in R as a triple; the label `dec:delusionalWorld` is used only to check the absence of a delusion, never as proof that there is one (except L12, where it is the public form available today of the derived delusion); U06 turns CP off by removing the triple `dec:useCounterparts` with SPARQL (today CP is data, not configuration).
+6. **Steps not run.** K09: legacy case 28 is `@Disabled` in the legacy suite ("not working and VERY SLOW"); I do not run it, so as not to block the build, and K09 fails for this reason (cause recorded). V08: the iteration limit and the timeout are not configurable, so the backend that does not terminate is never loaded with data. A08: Jena 4.8.0 does not read `<<( ... )>>` (`Bad subject in RDF-star triple`); this also holds for Jena 5.1.0 (same outcomes of the suite on 5.1.0).
+7. **Cases that pass with caution.** N03 passes because the reasoner today propagates nothing through nested links: the plan's expectation (p does not rise) is met, but the test does not distinguish a correct reasoner from one that does not propagate. K01, K04, K06 and V05 have positive checks (identity in R, q/t in the shared schema) and are more discriminating. K09 has a weak oracle by construction (absence of a counterpart predicate: the plan asks to record, not to judge).
+8. **P cases.** They run the full reference (and check its answer) and then ask for the slicing switch or the VISITED/CALLS tools, which do not exist: expected failure. The benchmark protocol of the plan (warm-up, 20 measurements, p95, memory) is not implemented: it belongs to the benchmarks task. The sizes (1, 10, 100, 1000 worlds; depth up to 25) are those of the plan.
+9. **Suite in parallel.** `DecDataset` has static state (instance, log levels): the battery must not run in parallel (surefire is sequential by default). `junit-platform.properties` enables the auto-detection of the extensions for `RunReport`, which passively observes the legacy suite too, without modifying it.
+10. **Plan and legacy suite.** The plan mentions 33 legacy `@Test`; there are 32 (test009 does not exist), as in the baseline.
 
-## Nota storica
+## Historical note
 
-Il resoconto descrive solo l'ultima run: la storia dei difetti poi corretti (closedFor, rivalutazione dopo le cancellazioni, altri comportamenti) non e' ripetuta qui.
+The report describes only the last run: the history of the defects later fixed (closedFor, re-evaluation after deletions, other behaviours) is not repeated here.

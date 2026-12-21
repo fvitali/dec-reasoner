@@ -31,7 +31,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Only the partition, no closure: the default graph of {@code renaissance-wd-10k.trig} (the reality, without the statements with a term of dec), cut by {@link Slicing#plan} for a closure with one run. The
  * criterion of {@code docs/paper/confronto-slice.md}: the biggest group of OWL Mini with the ties of the rules is at most 1,023 statements (90% of the 1,137 of the hand-made slices); OWL Micro, which has
- * them already, is at most as much; OWL Full has the ties of the rules and by hand only the ones of the nodes that the schema makes ({@link Slicing#schemaLinks}, {@code fine}, E08-T102a and E08-T105a: the same ties as {@code tight} and no cut for a
+ * them already, is at most as much; OWL Full has the ties of the rules and by hand only the ones of the nodes that the schema makes ({@link Slicing#schemaLinks}, {@code fine}: the same ties as {@code tight} and no cut for a
  * witness of the schema that they do not cover, which the paintings do not have): the biggest group is 947 (measured at 10,000 with {@code fine}, 7,172 with {@code both}, the mode before) and is asserted at most, so that the test says if it grows. It costs some ten seconds for each profile: only with {@code -Ddec.test.quality=true} (for the night, with the measures). The input is rebuilt from the file as the document of the comparison
  * says (the reality without the declarations of dec); the input includes the shared world and the epistemic worlds (before, only the default graph, and the measure was empty of schema).
  */
@@ -73,7 +73,7 @@ class SliceQualityTest {
 		return plan(profile, "refuse");
 	}
 
-	/** The plan with the switch of the refusal for the witnesses as given: {@code refuse} is the default, {@code fine} measures the partition that the criterion of E08-T105a had. */
+	/** The plan with the switch of the refusal for the witnesses as given: {@code refuse} is the default, {@code fine} measures the partition that the earlier criterion had. */
 	private static Slicing.Plan plan(String profile, String witnesses) throws Exception {
 		String was = Slicing.witnesses;
 		Slicing.witnesses = witnesses;
@@ -111,7 +111,7 @@ class SliceQualityTest {
 		Slicing.Plan rdfs = plan(RDFSRuleReasonerFactory.URI);
 		Slicing.Plan micro = plan(OWLMicroReasonerFactory.URI);
 		Slicing.Plan mini = plan(OWLMiniReasonerFactory.URI);
-		// the default does not cut Full here (the schema has min(donatedBy, 1): a restriction that makes witnesses); the partition of the criterion of E08-T105a is measured with witnesses=fine
+		// the default does not cut Full here (the schema has min(donatedBy, 1): a restriction that makes witnesses); the partition of the earlier criterion is measured with witnesses=fine
 		java.util.List<String> why = new java.util.ArrayList<>();
 		Slicing.declined = why::add;
 		try {

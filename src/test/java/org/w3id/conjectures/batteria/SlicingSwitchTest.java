@@ -20,7 +20,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /**
- * The switch is {@code dec.opt.slicing} (on by default since E08-T146a; the "off" runs set it to false), with {@code dec.opt.slicing.min} (the fewest data statements of a world that are cut, here very few) and
+ * The switch is {@code dec.opt.slicing} (on by default; the "off" runs set it to false), with {@code dec.opt.slicing.min} (the fewest data statements of a world that are cut, here very few) and
  * {@code dec.opt.slicing.slices}. A dataset of worlds that cite each other, each with many independent works and with what the cut depends on (a functional property with two values in
  * two worlds, a disjointness with an instance on each side, an enumeration of one member with a restriction on it, a restriction on a value, a chain, an inverse), is evaluated with the switch off and on by
  * the base reasoners: the whole answer (every graph, every counterpart) and the disagreements must be the same. The closures themselves are compared with the closures of the whole

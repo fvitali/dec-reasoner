@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * ProjectUnionsVocabularyTest.java - the counterexamples of the independent review of E08-T144a (the projection of the unions and the vocabulary of RDF, RDFS and OWL): the answers are those of every switch off.
+ * ProjectUnionsVocabularyTest.java - the counterexamples of the independent review of the extended sharing (the projection of the unions and the vocabulary of RDF, RDFS and OWL): the answers are those of every switch off.
  */
 package org.w3id.conjectures.batteria;
 

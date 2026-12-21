@@ -17,9 +17,9 @@ import org.apache.jena.reasoner.rulesys.Rule;
 import org.junit.jupiter.api.Test;
 
 /**
- * Decision PM-79-1 (2026-11-27): a citation that the inference derives in a context holds in the counterpart of that context only,
- * not in the graph of the world, which every context that cites the world shares (invariant "Controparte indipendente per
- * contesto"). The world {@code :G} is cited twice: by the reality, as a conjectural world, which receives the reality
+ * Decision (2026-11-27): a citation that the inference derives in a context holds in the counterpart of that context only,
+ * not in the graph of the world, which every context that cites the world shares (invariant "Independent counterpart per
+ * context"). The world {@code :G} is cited twice: by the reality, as a conjectural world, which receives the reality
  * and so the premise of the rule, and by the world {@code :W}, a doxastic one, which does not have the premise. The rule
  * derives {@code :Zed :knows :Gnew} where the premise is, so only there.
  */

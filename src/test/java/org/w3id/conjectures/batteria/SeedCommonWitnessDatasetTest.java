@@ -20,7 +20,7 @@ import org.w3id.conjectures.BlankHomomorphism;
  * The shared world holds {@code Z subClassOf some(p, D)}, {@code q subPropertyOf p}, {@code x q y} and {@code x type Z}, and three worlds have a statement each: every world has the common part, and the
  * ones after the first are seeded ({@code dec.opt.seedCommon}, with {@code dec.opt.seedCommon.min} lowered to three statements). The dataset is read through SPARQL ({@code Harness#snapshot}) with the
  * switch off and on, and for every graph (the default graph, the shared world, the worlds) the rows have the same ground part and imply each other in both directions ({@link BlankHomomorphism}),
- * as the statement of E08-T051a says. The same case as a closure alone, with the reasons, is {@code SeedCommonWitnessTest}; the random sequences of {@link SwitchDifferentialTest} do not have
+ * as the statement says. The same case as a closure alone, with the reasons, is {@code SeedCommonWitnessTest}; the random sequences of {@link SwitchDifferentialTest} do not have
  * existential restrictions, so this is the case that the dataset level has.
  */
 class SeedCommonWitnessDatasetTest {
@@ -100,8 +100,8 @@ class SeedCommonWitnessDatasetTest {
 	}
 
 	/**
-	 * Found by E08-T052a (without a range of {@code p} the seeded worlds had {@code x p y} and no {@code x p _:b} with {@code _:b} of type {@code D}, which the answer without the seed has) and
-	 * corrected by E08-T053a (the seed is not used where the restrictions are not certified); see {@code SeedCommonWitnessTest}.
+	 * Found by a probe (without a range of {@code p} the seeded worlds had {@code x p y} and no {@code x p _:b} with {@code _:b} of type {@code D}, which the answer without the seed has) and
+	 * corrected afterwards (the seed is not used where the restrictions are not certified); see {@code SeedCommonWitnessTest}.
 	 */
 	@Test
 	void anExistentialRestrictionWithoutARangeGivesEquivalentAnswersWithTheSeed() {

@@ -171,7 +171,7 @@ class SingleWorldCheckTest {
 
 	/**
 	 * The global control checks the worlds inside others by themselves too (E2). The counterpart of a graph starts from its declared content, so
-	 * the counterpart of an incoherent graph is incoherent: the cause of the counterparts that the control of E06-T006a found inconsistent when
+	 * the counterpart of an incoherent graph is incoherent: the cause of the counterparts that the control found inconsistent when
 	 * it was tried, which is correct. The graph itself, cited only inside another world, is a doxastic world of the root level: the control
 	 * looks at it as at the others, and it is inconsistent as the counterpart is.
 	 */

@@ -49,7 +49,7 @@ import org.apache.jena.sparql.core.Quad;
  * with a {@code dumpFolder} also {@code <dumpFolder>/<label>.nq}, the answer (the default graph and every world) in N-Quads, not timed.</li>
  * <li>{@code compare <reference.nq> <cell.nq> <out>}: the completeness of a cell against a reference answer (the same dataset evaluated without the slicing, one run of Jena per world): for every graph,
  * the statements without blank nodes of the reference that the cell does not have, among them the ones that are not reflexive ({@code s p s}: an accident of the order in which Jena sees the nodes, which
- * the design of E08-T082a does not count as missing), the groups of blank nodes of the reference with no image in the cell ({@link BlankHomomorphism#lost}), and how many ground statements the cell has
+ * the design does not count as missing), the groups of blank nodes of the reference with no image in the cell ({@link BlankHomomorphism#lost}), and how many ground statements the cell has
  * more. The blank nodes are all taken as variables, since two JVMs read the data with different labels. Writes {@code <out>} as lines {@code key=value}.</li>
  * </ul>
  * Properties: {@code measure.data} (the folder {@code data} of {@code docs/paper/evaluation-dec-1.0}), {@code grid.cap} (seconds of the cap of the evaluation, 120). State: none.

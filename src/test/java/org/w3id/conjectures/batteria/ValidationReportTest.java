@@ -52,7 +52,7 @@ class ValidationReportTest {
 		assertEquals(Set.of("ClarkView disagreesWith LoisView", "LoisView disagreesWith ClarkView"), qualifications(closed, NO_LABELS));
 	}
 
-	/** A closedFor declaration is a control of its own kind, global (D1, E06-T007a; corrected by the user on 2026-12-11): the report has its violations, not those of OWL, which dec:checkInconsistencies adds. */
+	/** A closedFor declaration is a control of its own kind, global (D1; corrected by the user on 2026-12-11): the report has its violations, not those of OWL, which dec:checkInconsistencies adds. */
 	@Test
 	void closedFor_isAControl_theReportHasItsViolations() {
 		Harness h = Harness.fresh(Profile.IO).load(LOIS_AND_CLARK + CLOSED_WINGS);

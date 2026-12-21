@@ -23,9 +23,9 @@ import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
 
 /**
- * The decision "forme SHACL e frammenti OWL dentro i mondi" of docs/architettura.md (with the clarifications PM-34) as
- * the answers of the dataset show it (docs/contratto-api.md, "Cosa il reasoner aggiunge nelle risposte": Incoerenza and
- * Forme SHACL nei mondi). Plain tests through SPARQL on the public interface; the OWL profile unless a test says otherwise.
+ * The decision "SHACL shapes and OWL fragments inside the worlds" of docs/architettura.md (with its clarifications) as
+ * the answers of the dataset show it (docs/contratto-api.md, "What the reasoner adds to the answers": Inconsistency and
+ * SHACL shapes in the worlds). Plain tests through SPARQL on the public interface; the OWL profile unless a test says otherwise.
  * Nested worlds inside other worlds and {@code sh:rule} are outside what these tests cover.
  */
 class WorldFragmentsTest {
@@ -127,7 +127,7 @@ class WorldFragmentsTest {
 
 	/**
 	 * The shapes written in the default graph hold for the reality, as those of the shapes file do, and for the worlds that receive the reality
-	 * (F8, PM-6-212: the default graph is not left out as a source of shapes any more): the same shape written there as in an epistemic world
+	 * (F8: the default graph is not left out as a source of shapes any more): the same shape written there as in an epistemic world
 	 * makes Bruno's belief delusional with RDFS and with OWL, with and without the declaration.
 	 */
 	@Test

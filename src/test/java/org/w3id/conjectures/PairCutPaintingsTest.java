@@ -28,7 +28,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  * about the union of far fewer pairs of worlds than without it ({@code -Ddec.noPairCut=true}), and every answer, the diagnoses and the report included, is the same. In B ({@code dec:closedFor} alone) the backend is asked for no union at all, with or
  * without the cut, and the disagreements are the ones of the closed values, all found also in C. The data
  * are looked for in {@code -Dpaintings.data}, the environment variable {@code BENCH_DATA}, or {@code docs/paper/evaluation-dec-1.0/data} next to the reasoner; the test fails,
- * and does not skip, if they are not there. It prints the counts of the two runs (the "before" and "after" of the report of E08-T012a).
+ * and does not skip, if they are not there. It prints the counts of the two runs (the "before" and "after" of the report).
  */
 @Tag("incrementale")
 class PairCutPaintingsTest {
@@ -145,7 +145,7 @@ class PairCutPaintingsTest {
 			assertTrue(cut.cut() > 0 && cut.unions() < reference.unions(), "the cut does not happen: " + cut.cut() + " pairs cut, " + cut.unions() + " runs against " + reference.unions());
 			return;
 		}
-		// B declares only dec:closedFor: since E08-T095a it compares the closed values and asks the backend for no union, so there is nothing to cut
+		// B declares only dec:closedFor: it now compares the closed values and asks the backend for no union, so there is nothing to cut
 		assertEquals(0, cut.toUnite(), "closedFor alone asks the backend for no pair");
 		assertEquals(0, cut.cut(), "no pair to cut");
 		assertEquals(0, cut.unions(), "closedFor alone runs no union of the backend");

@@ -31,11 +31,11 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * The tree of the worlds built with the sharing of E08-T144a ({@link SharedOccurrences.Sharing}): a graph that a conjectural world receives from the reality ({@code :Q :believes :B1} in the
+ * The tree of the worlds built with the extended sharing ({@link SharedOccurrences.Sharing}): a graph that a conjectural world receives from the reality ({@code :Q :believes :B1} in the
  * reality is a citation of {@code :B1} inside every conjecture) is one occurrence for all the conjectures that cite it, doxastic or epistemic, which gives to every container that cites it; the
  * occurrences with a circular counterpart below them, which has the name of its chain of contexts, are not shared (the registry says which, and the next tree is made without them); with the
  * controls on, no occurrence is shared where a context other than the reality holds a shared world. The same evaluations are compared with the system property
- * {@value SharedOccurrences#TREE_PROPERTY} {@code true}, {@code false} (as it was before E08-T144a) and {@code none} (one occurrence for every path): the counters say what is shared, the answers
+ * {@value SharedOccurrences#TREE_PROPERTY} {@code true}, {@code false} (as it was before the extension) and {@code none} (one occurrence for every path): the counters say what is shared, the answers
  * are the same (and are compared on many more datasets, for the five reasoners, by {@code SharedCounterpartsDifferentialTest}).
  */
 class SharedTreeTest {

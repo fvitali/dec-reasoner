@@ -15,7 +15,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * min1b and some1b are not read as virtual statements with a missing node, checked on 6 worlds); a rule set of the user does: the rule mk makes a fresh value with makeTemp for every instance of the domain
  * of a property, so the pool has (x has ?), and the rule inv reads (?b ?p ?o) with ?p and ?o known, where the list of the object (with the entry that does not know it) is shorter than the one of the 12 statements
  * of ex:has. Expected: whole and cut INVALID (u and w share the value ex:o of an inverse functional property, and they are said different), MERGED greater than 0, the same verdict with
- * SliceLinks.shortestCandidates false (the list of the first known place, as before E08-T076a). Prints "** DIFF" and exits 1 if it is not so.
+ * SliceLinks.shortestCandidates false (the list of the first known place, as before). Prints "** DIFF" and exits 1 if it is not so.
  */
 public class C35 {
 	static String rules = "@prefix ex: <urn:ex:>.\n"

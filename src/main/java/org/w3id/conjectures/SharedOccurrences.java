@@ -28,7 +28,7 @@ import org.w3id.conjectures.WorldRegistry.Found;
  * levels of a diamond of citations that each declare the same shared world, lead to one occurrence, which costs what the graph of the worlds costs and not what the paths cost.
  * A context that gets a world in another way (another type) has an occurrence of its own ({@link #fork}).
  *
- * <p><b>The extension of E08-T144a</b> (the system property {@value #TREE_PROPERTY}, {@code true} by default; {@code false} is what is said above, {@code none} makes one occurrence for every path): the permeation
+ * <p><b>The extension of the sharing</b> (the system property {@value #TREE_PROPERTY}, {@code true} by default; {@code false} is what is said above, {@code none} makes one occurrence for every path): the permeation
  * matrix gives a world that is not conjectural nothing from its context (a doxastic, verbatim or epistemic world receives only the shared worlds, and the worlds it contains give to it as they do
  * everywhere), so what it holds, what it cites and what it gives are a function of its graph, its type and the shared worlds that reach it, whoever cites it, written or received (a received citation
  * is read as a written one). The occurrences are therefore shared for the worlds that a context receives from the reality too, for the epistemic ones (which give to every context that cites them,
@@ -45,7 +45,7 @@ import org.w3id.conjectures.WorldRegistry.Found;
  */
 final class SharedOccurrences {
 	/**
-	 * System property that switches the sharing of occurrences back to what it was before E08-T007a (no occurrence is shared when the data declare a shared world), the
+	 * System property that switches the sharing of occurrences back to what it was before (no occurrence is shared when the data declare a shared world), the
 	 * reference of the differential tests; read when a pass of the registry begins.
 	 */
 	static final String SEPARATE_PROPERTY = "dec.noSharedSlicing";
@@ -60,7 +60,7 @@ final class SharedOccurrences {
 	private final boolean enabled;
 	/** The graphs whose occurrences are one for every path, because a circular counterpart lies below them (the previous build found it): see {@link #holds}. */
 	private final Set<String> notShared;
-	/** Whether the sharing is the one of E08-T144a ({@value #TREE_PROPERTY} true): received citations, the controls, and the occurrences with a circular counterpart below not shared. */
+	/** Whether the sharing is the extended one ({@value #TREE_PROPERTY} true): received citations, the controls, and the occurrences with a circular counterpart below not shared. */
 	private final boolean extended;
 	/** Whether the controls are on, and then the shared worlds that reach an occurrence must be the same worlds from every context that cites it ({@link #batch}). */
 	private final boolean controls;
@@ -128,7 +128,7 @@ final class SharedOccurrences {
 		 *
 		 * @param declarations the global declarations
 		 * @param snapshot the declared data
-		 * @param identityLive whether the data can derive an identity ({@link Identity#mayDerive}), which forbids the sharing as it was before E08-T144a
+		 * @param identityLive whether the data can derive an identity ({@link Identity#mayDerive}), which forbids the sharing as it was before the extension
 		 * @param identityReadsContext whether a world takes the identity of its context ({@code dec:useCounterparts false} with data that can derive an identity): a named world does not with
 		 *        {@code auto}, where only a classic reification reads its context
 		 * @return the sharing the property {@value #TREE_PROPERTY} says, off when the data do not allow it
@@ -218,7 +218,7 @@ final class SharedOccurrences {
 	 * @param context the world whose content holds the statements
 	 * @param found the citations and their statements
 	 * @param received whether the statements are ones the context receives, not ones it declares
-	 * @return the types by world and the shared worlds that reach them; empty for the reality, when occurrences are not shared, for the received statements before E08-T144a, and with the
+	 * @return the types by world and the shared worlds that reach them; empty for the reality, when occurrences are not shared, for the received statements before the extension, and with the
 	 *         controls on where a shared world of a context other than the reality reaches the worlds
 	 */
 	Batch batch(DecWorld context, List<Found> found, boolean received) {

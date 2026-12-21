@@ -229,8 +229,8 @@ class NestedCounterpartsTest {
 
 	/**
 	 * The occurrences of one world in different contexts that give it the same are one counterpart, with one name: g3 as the real
-	 * g2 cites it holds the rule of sh2, g3 as g2 cites it inside g1 holds the rule of sh too (a shared world is valid in every world below the context that declares it,
-	 * PM-7-387-1), so they are two counterparts; g2, which only g1 cites, has its own.
+	 * g2 cites it holds the rule of sh2, g3 as g2 cites it inside g1 holds the rule of sh too (a shared world is valid in every world below the context that declares it),
+	 * so they are two counterparts; g2, which only g1 cites, has its own.
 	 */
 	@ParameterizedTest
 	@EnumSource(value = Profile.class, names = { "I0", "IO" })
@@ -417,7 +417,7 @@ class NestedCounterpartsTest {
 
 	/**
 	 * A DELETE WHERE that matches an attribution inside a world binds the name of the counterpart, so it asks to delete
-	 * a statement that is not the declared one: the declared attribution stays. Found by E03-T008b, reported to the PM;
+	 * a statement that is not the declared one: the declared attribution stays. Found by a test, reported to the PM;
 	 * enable it when the update resolves the counterpart name back to the graph name.
 	 */
 	@Test

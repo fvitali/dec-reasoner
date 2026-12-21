@@ -287,7 +287,7 @@ final class SliceRules {
 		return uri.startsWith(RDF_NS) || uri.startsWith(RDFS_NS) || uri.startsWith(OWL_NS);
 	}
 
-	/** What a test may set to false to see what {@link #ruleConstants} did before E08-T082a (a mutant that must be noticed): the backward rules in the heads of the forward ones are not read. Read when the constants of a backend are first asked. */
+	/** What a test may set to false to see what {@link #ruleConstants} did earlier (a mutant that must be noticed): the backward rules in the heads of the forward ones are not read. Read when the constants of a backend are first asked. */
 	static volatile boolean readNested = true;
 
 	/**
@@ -305,7 +305,7 @@ final class SliceRules {
 	/**
 	 * The same without the rules that a forward rule has in its head: what {@link #ruleConstants} was before the backward rules nested in the heads were read. {@link SlicedValidation} keeps
 	 * to it for the nodes that tie nothing, since a node that is a constant of a nested rule only ties statements of the schema that the nested rule reads: tying them is the safe side, and the module
-	 * of the schema (the partitions of the measures of E08-T078a) does not change.
+	 * of the schema (the partitions of the measures) does not change.
 	 *
 	 * @param backend the backend
 	 * @return the constants of the rules that are not nested (empty for a backend that does not run rules)

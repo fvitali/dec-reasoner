@@ -13,7 +13,7 @@ import org.apache.jena.graph.Triple;
 /**
  * What a world gives to the worlds that receive it, in the two cases where it is the closure of the world and not what the world starts from: a world closed
  * under an identity or a classic reification, whose names the closure has replaced. It is its non-trivial statements without the blank nodes the backend invented,
- * and the statements that were written, trivial or not (decision of the user of 2026-12-05, PM-7-389-1: a statement with a subject in the RDF, RDFS, OWL or XSD
+ * and the statements that were written, trivial or not (decision of the user of 2026-12-05: a statement with a subject in the RDF, RDFS, OWL or XSD
  * namespace that a world is given passes on as any other). Statements that the backend produces about its own vocabulary come and go with the size of the
  * input and are not content, and statements with blank nodes it invented are renamed at every computation. A statement is handed on unless it mentions a
  * blank node the backend invented, that is one that no declared graph holds.

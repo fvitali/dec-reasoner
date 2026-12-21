@@ -18,7 +18,7 @@ final class Circles {
 	/**
 	 * The qualification of a circular counterpart: it is written in the graph of the world that cites it (the container), which is a named graph, a
 	 * counterpart or, when the container is a world of the reality without a name, the default graph (decision of 2026-11-29, "circular in the graph of
-	 * the container"; reasoner/ARCHITETTURA.md, "Circoli di citazione"). Binds {@code ?c}.
+	 * the container"; reasoner/ARCHITETTURA.md, "Citation circles"). Binds {@code ?c}.
 	 */
 	static final String CIRCULAR = "{ ?c a dec:circularWorld } UNION { GRAPH ?cw { ?c a dec:circularWorld } } "
 		+ "UNION { GRAPH dec:counterparts { ?ck dec:counterpartOf ?cx } GRAPH ?ck { ?c a dec:circularWorld } }";

@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Two conjectures that clash by OWL (a reporter cannot be a superhero) disagree with each other, and the reality that agrees with one of them
- * only adds that the other is delusional (decision of 2026-11-28, "il disaccordo è sempre fra due mondi: il mondo unione viola ciò che i due da soli
+ * only adds that the other is delusional (decision of 2026-11-28, "a disagreement is always between two worlds: the union world violates what the two alone
  * non violano"). A conjecture receives the reality, but by itself it does not answer for it.
  */
 class SiblingDisagreementTest {

@@ -161,7 +161,7 @@ class SlicedValidationGateTest {
 	@Test
 	void theCutCountsTheIdentificationAndThePiecesAndTheConfirmation() {
 		// nothing is said to be valid by itself, so that no group is left out, and the share of the pieces that would decline the cut is off: every group is validated
-		// (sharedBase off: the confirmation on the whole graph that this test counts is the mechanism of before E08-T101a, §9.3 of docs/paper/studio-base-comune.md)
+		// (sharedBase off: the confirmation on the whole graph that this test counts is the earlier mechanism, §9.3 of docs/paper/studio-base-comune.md)
 		System.setProperty(SlicedValidation.SHARED_PROPERTY, "false");
 		Reasoner backend = BaseReasoners.create(OWLMiniReasonerFactory.URI, null, false);
 		System.setProperty(SlicedValidation.AUTO_PROPERTY, "false");

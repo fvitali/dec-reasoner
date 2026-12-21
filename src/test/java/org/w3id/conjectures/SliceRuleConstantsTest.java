@@ -68,7 +68,7 @@ class SliceRuleConstantsTest {
 
 	@Test
 	void withoutReadingTheNestedRulesTheRefusalDoesNotComeAndTheSchemaIsCut() {
-		// the consequence of what the constants did before E08-T082a: the forward form is refused, the nested form of the same rule is not, and the union with the typing is cut
+		// the consequence of what the constants did earlier: the forward form is refused, the nested form of the same rule is not, and the union with the typing is cut
 		SlicingKit.init();
 		SliceRules.readNested = false;
 		try {

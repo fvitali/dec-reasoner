@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// E06-T005p: RAM totale (byte) e core disponibili, letti con OperatingSystemMXBean (la sandbox nega sysctl).
+// Total RAM (bytes) and available cores, read with OperatingSystemMXBean (the sandbox denies sysctl).
 // Uso: java SysInfo.java   ->   una riga: <byte di RAM> <core>
 public class SysInfo {
     public static void main(String[] a) {

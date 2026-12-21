@@ -24,7 +24,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
 
 /**
  * The comparison that a closure with blank nodes invented by the backend allows: the number and the labels of those nodes are not an invariant (the number of the runs that the fixed point
- * accepts depends on its input, and with it the layers of witnesses of the existential restrictions: E08-T051a), what is is that the two answers say the same thing. Two answers
+ * accepts depends on its input, and with it the layers of witnesses of the existential restrictions), what is is that the two answers say the same thing. Two answers
  * {@code A} and {@code B} are <em>equivalent</em> when they have the same ground part (the statements with no blank node) and each one is implied by the other in the sense of simple RDF
  * entailment: there is a map of the blank nodes of {@code A} to the nodes of {@code B}, the identity on all the other nodes, that takes every statement of {@code A} to a statement of {@code B},
  * and the same the other way. The blank nodes that the world declares (they are in the input of both closures) are constants, not variables.

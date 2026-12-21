@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * IdentityDiagnosis.java - measurement tool of E08-T129a: what the schema is closed with in the unions of Full C, and what it would cost with fewer identities.
+ * IdentityDiagnosis.java - measurement tool: what the schema is closed with in the unions of Full C, and what it would cost with fewer identities.
  */
 package org.w3id.conjectures;
 
@@ -36,7 +36,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * A measurement tool, not a test (no {@code Test} in the name, only a {@code main}); it changes no production code. Two modes:
  * <ul>
  * <li>{@code capture <folder> <size> <config>}: runs the first evaluation of the Renaissance dataset with the Full reasoner and writes, in N-Triples, the graph of every closure that
- * {@code SliceLinks.close} asks the backend for (the schema with the identities that the production filter of E08-T076a keeps), one file for each distinct content, with a line in {@code index.tsv}.
+ * {@code SliceLinks.close} asks the backend for (the schema with the identities that the production filter keeps), one file for each distinct content, with a line in {@code index.tsv}.
  * Set {@code -Ddec.opt.slicing=true -XX:ActiveProcessorCount=8} as the bench does.</li>
  * <li>{@code analyse <folder> ...}: the analysis of the files (see {@link #analyse}).</li>
  * </ul>

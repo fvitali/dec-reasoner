@@ -30,7 +30,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 /**
  * In OWL Full the closed core of a world has, for an enumeration that has one member ({@code OnlyCharlesV owl:oneOf (CharlesV)}) and a property that has it for range, a node that Full makes
  * for the member and that it says is the same as the member; the pipeline refused every union of Full for it, because the rules, over the statements of the union, derive that identity and a
- * member of an enumeration is a term of the schema ({@code SliceLinks#refuseDerivedIdentities}, E08-T076a, §10.6). The identity is not new: it is in the core, so the schema closed with the
+ * member of an enumeration is a term of the schema ({@code SliceLinks#refuseDerivedIdentities}, §10.6). The identity is not new: it is in the core, so the schema closed with the
  * identities of the data, which is what the guards read, has it ({@code SliceLinks#link}: the facts), and a guard that reads it reads it in the cut as in the whole. What this class asks, for
  * fixed worlds in the shape of the dataset and for random worlds with enumerations and identities of their members, parts raw and closed, in the three OWL profiles, with the correction
  * ({@link SliceLinks#statedIdentities}) and without it:

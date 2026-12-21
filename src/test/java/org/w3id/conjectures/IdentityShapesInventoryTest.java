@@ -89,7 +89,7 @@ class IdentityShapesInventoryTest {
 			boolean inverse = closed.contains(NodeFactory.createURI("urn:ex:b"), NodeFactory.createURI("http://www.w3.org/2002/07/owl#sameAs"), NodeFactory.createURI("urn:ex:a"));
 			boolean transitive = closed.contains(NodeFactory.createURI("urn:ex:a"), NodeFactory.createURI("http://www.w3.org/2002/07/owl#sameAs"), NodeFactory.createURI("urn:ex:c"));
 			assertTrue(statement, IdentityReduceWorlds.NAMES[profile] + ": the statement");
-			SliceLinks.IdentityShapes shapes = SliceLinks.identityShapes(backend);
+			SliceIdentities.IdentityShapes shapes = SliceLinks.identityShapes(backend);
 			assertEquals(shapes.closesPairs() || profile == 1, inverse, IdentityReduceWorlds.NAMES[profile] + ": the inverse (Micro by an axiom)");
 			assertEquals(shapes.closesPairs(), transitive, IdentityReduceWorlds.NAMES[profile] + ": the transitive pair");
 		}

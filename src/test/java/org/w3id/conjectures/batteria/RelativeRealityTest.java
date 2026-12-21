@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * RelativeRealityTest.java - the reality of a nested world is the content of its container (decisions PM-131-1 to PM-131-8).
+ * RelativeRealityTest.java - the reality of a nested world is the content of its container (decisions of the user).
  */
 package org.w3id.conjectures.batteria;
 

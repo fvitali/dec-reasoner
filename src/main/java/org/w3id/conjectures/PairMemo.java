@@ -170,8 +170,7 @@ final class PairMemo {
 	}
 
 	/**
-	 * {@link ClosedForControl#clashes(Graph, Graph)} for the content that the controls compare of two worlds, which is the closure of a world or what it holds of its own ({@link WorldControls},
-	 * E09-T026b): the key is the content of the two graphs, so two worlds with the same closure and different content of their own are not mixed.
+	 * {@link ClosedForControl#clashes(Graph, Graph)} for the content that the controls compare of two worlds, which is the closure of a world or what it holds of its own ({@link WorldControls}): the key is the content of the two graphs, so two worlds with the same closure and different content of their own are not mixed.
 	 *
 	 * @param control the control of the evaluation
 	 * @param a the content of one world

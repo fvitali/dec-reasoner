@@ -20,7 +20,7 @@ import org.apache.jena.query.ReadWrite;
 /**
  * The seeded cases of {@code docs/paper/evaluation-dec-1.0} ({@code data/expected-e06-t005f.tsv} and the ASK queries of {@code queries/observation}), as the fifth measure of the 1.0
  * used them. A case of kind T1 is observed with two queries (in its world, and in the reality), the others with one. The expected outcome of a case depends on the base
- * reasoner: "trovato" means the observed fact or disagreement is there; for T1 the reality has it too when the text says "e anche nella realta". The verdict is the one of the 1.0
+ * reasoner: "found" ("trovato" in the source tables) means the observed fact or disagreement is there; for T1 the reality has it too when the text says "and also in the reality". The verdict is the one of the 1.0
  * ({@code observe.py}): found as expected, and for T1 in the reality as expected. A case that should not be found and is found counts as found without reason ("s"), one that should
  * be found and is not as missed ("m"). State: the cases, read once.
  */

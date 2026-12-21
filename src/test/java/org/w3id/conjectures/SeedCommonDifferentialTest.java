@@ -71,7 +71,7 @@ class SeedCommonDifferentialTest {
 	private static final String RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
 	private static final int FAMILIES = Integer.getInteger("seedcommon.families", 12);
 	private static final int WORLDS_IN_A_FAMILY = 6;
-	/** The random worlds on which Jena does not return with OWL Full, as the standard reasoner (found by E08-T042a and E08-T048a): the common parts that are not used for Full. */
+	/** The random worlds on which Jena does not return with OWL Full, as the standard reasoner (found by probes): the common parts that are not used for Full. */
 	private static final Set<Long> NOT_SETTLING_FULL = Set.of(8_000_012L, 8_000_031L, 8_000_040L);
 
 	@BeforeEach

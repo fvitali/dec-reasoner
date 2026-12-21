@@ -17,7 +17,7 @@ import org.apache.jena.sparql.core.Quad;
 import org.w3id.conjectures.DecDataset;
 
 /**
- * The questions the tests of E06-T006b ask the dataset, all through SPARQL on the public interface, and the names they use.
+ * The questions the tests ask the dataset, all through SPARQL on the public interface, and the names they use.
  * A diagnosis is a {@code sh:ValidationResult} of {@code dec:validationReport} whose {@code sh:sourceConstraintComponent} is
  * {@code dec:OwlInconsistency} or {@code dec:ClosedForViolation}; the results of SHACL are not diagnoses here.
  */

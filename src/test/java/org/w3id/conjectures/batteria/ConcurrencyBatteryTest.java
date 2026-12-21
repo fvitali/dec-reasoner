@@ -37,7 +37,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 /**
- * Guarantee under test (reasoner/ARCHITETTURA.md, "La cache e la concorrenza"): a reader never gets from the cache an
+ * Guarantee under test (reasoner/ARCHITETTURA.md, "The cache and concurrency"): a reader never gets from the cache an
  * evaluation older than the last completed commit. The order of the events is forced with latches, never with
  * sleeps, so the verdict does not depend on timing. Only the Jena {@code DatasetGraph}/{@code Transactional} API and
  * SPARQL are used, the way Fuseki uses them, on TDB2 storage (the in-memory default serialises readers and writers

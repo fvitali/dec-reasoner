@@ -202,9 +202,7 @@ namespace), every non-empty answer also carries the version of the build in the 
 The Quick start above uses a Unix shell. On Windows 10 or 11 use PowerShell (the one that comes with Windows, 5.1, or
 PowerShell 7: the commands below work in both). Differences from the Unix commands: the classpath separator is `;`
 instead of `:`, paths use `\`, and `curl` must be written `curl.exe` (in Windows PowerShell 5.1 `curl` is an alias of
-`Invoke-WebRequest`, which does not take curl's options). These Windows commands have not been tried yet on a Windows
-machine.
-
+`Invoke-WebRequest`, which does not take curl's options).
 ### 1. Install JDK, git and Maven
 
 The JDK and git come from `winget`:

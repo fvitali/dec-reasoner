@@ -144,7 +144,7 @@ class ValidationCostGateIndependentTest {
 
 	@Test
 	void aClassStartsOffAndTheTrialTurnsItOnOnlyAtNineTenthsOfTheWhole() {
-		// docs/paper/diagnosi-controllo-coppie.md 9.2, rule 2: "una classe parte spenta e la prova la decide", on at C <= 0.9 W
+		// docs/paper/diagnosi-controllo-coppie.md 9.2, rule 2: "a class starts off and the test decides it", on at C <= 0.9 W
 		ValidationCostGate between = new ValidationCostGate();
 		trial(between, 100, 1_000, 950);
 		assertEquals(ValidationCostGate.Path.WHOLE, between.choose(100).path(), "C = 0.95 W after the trial: not at 0.9 W, so it stays off");

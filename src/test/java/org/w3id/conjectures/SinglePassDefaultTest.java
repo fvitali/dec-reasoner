@@ -48,7 +48,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  * <li>by default every closure is one run of the backend ({@link EvaluationStats#backendRuns()} is {@link EvaluationStats#closures()}), and what the answer says about the names of the user is
  * what Jena says in one run on the same statements;
  * <li>the optimizations that are built on the fixed point, all switched on, change nothing: with one run they are not applied (the twin of {@code owl:sameAs}, {@code oneOfSameAs},
- * {@code seedCommon}, with worlds that share most of what they hold so that the seed would be used; the slicing acts with one run since E08-T082a, and these worlds are too small to be cut), so the answer is still the one run of Jena;
+ * {@code seedCommon}, with worlds that share most of what they hold so that the seed would be used; the slicing acts with one run by default, and these worlds are too small to be cut), so the answer is still the one run of Jena;
  * <li>with the option on the answer is the fixed point, as before the decision, and the backend is run more than once for a chain that one run does not close.
  * </ul>
  * What is compared is the statements with a URI of the examples in the subject and in the object, different from each other: the vocabulary of the backend and the blank nodes it invents do not

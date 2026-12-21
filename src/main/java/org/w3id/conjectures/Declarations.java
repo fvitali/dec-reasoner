@@ -35,7 +35,7 @@ import org.apache.jena.graph.Triple;
  * {@link WorldRegistry} (governing predicates), {@link WorldControls} (closedFor, checkInconsistencies) and
  * {@link Evaluation} (the options). A predicate governs in one direction or in both: a reverse predicate
  * ({@code :p a dec:xReversePredicate}) is cognitive exactly as a direct one, with subject and object exchanged.
- * Realises the decision "dichiarazioni globali e locali" of docs/architettura.md.
+ * Realises the decision "global and local declarations" of docs/architettura.md.
  */
 final class Declarations {
 	private static final Node CLOSED_FOR = NodeFactory.createURI(DecUtils.CLOSED_FOR);

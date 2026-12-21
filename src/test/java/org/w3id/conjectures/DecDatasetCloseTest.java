@@ -41,7 +41,7 @@ class DecDatasetCloseTest {
 
 	/** The static maps keyed by a reasoner that {@code DecDataset.close()} must empty for the reasoners of the dataset: class and name of the field. */
 	private static final Object[][] MEMORIES = {
-		{ SliceLinks.class, "FACTS" }, { SliceLinks.class, "SHAPES" }, { SchemaMemo.class, "KEPT" },
+		{ SliceLinks.class, "FACTS" }, { SliceIdentities.class, "SHAPES" }, { SchemaMemo.class, "KEPT" },
 		{ SliceRules.class, "KNOWN" }, { SliceRules.class, "INVENTS" }, { SliceRules.class, "VALIDATION" }, { SliceRules.class, "CROSS" },
 		{ SliceRules.class, "CONSTANTS" }, { SliceRules.class, "TOP_LEVEL" }, { SliceRules.class, "WITNESSES" },
 		{ WitnessMerge.class, "MEMORY" }, { WitnessMerge.class, "PREPARED" }, { WitnessMerge.class, "HINTS" },

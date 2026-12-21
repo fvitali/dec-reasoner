@@ -558,7 +558,7 @@ class SlicedValidationTest {
 
 	@Test
 	void aPieceThatIsNotValidIsLookedAtAgainInTheWholeAndTheReportIsJenasOwn() {
-		// the mechanism of before E08-T101a: with sharedBase on, a plain schema takes the errors of the pieces as the errors of the graph (§9.3 of docs/paper/studio-base-comune.md)
+		// the earlier mechanism: with sharedBase on, a plain schema takes the errors of the pieces as the errors of the graph (§9.3 of docs/paper/studio-base-comune.md)
 		System.setProperty(SlicedValidation.SHARED_PROPERTY, "false");
 		Reasoner backend = BaseReasoners.create(OWLMiniReasonerFactory.URI, null, false);
 		Graph[] parts = twoHolders();

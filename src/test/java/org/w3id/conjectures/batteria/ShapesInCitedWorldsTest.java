@@ -21,7 +21,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /**
- * Decision of the user of 2026-11-27 (point B, realised in E03-T015b): the SHACL shapes and the OWL fragments written in
+ * Decision of the user of 2026-11-27 (point B): the SHACL shapes and the OWL fragments written in
  * the data are fragments of worlds, so they apply only in the worlds that a statement cites (with a cognitive predicate or
  * a direct type), and also when the data contain dec: statements. A named graph that nobody cites is plain data: it is
  * neither a source of shapes nor a reason for a report, and what it holds does not touch the default graph. The same data

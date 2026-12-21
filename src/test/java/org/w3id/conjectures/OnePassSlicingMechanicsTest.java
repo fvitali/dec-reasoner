@@ -25,7 +25,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * The mechanics of the slicing with one run of the backend: the backend is run once for the world ({@link EvaluationStats#backendRuns()} is 1, as in {@code SinglePassDefaultTest}) however many slices
- * the world is cut in; the switch {@value Slicing#ONE_PASS_PROPERTY} off gives back what E08-T073a did (no cut with one run, the answer is the run of the whole world); the answer of a world cut with
+ * the world is cut in; the switch {@value Slicing#ONE_PASS_PROPERTY} off gives back what it did before (no cut with one run, the answer is the run of the whole world); the answer of a world cut with
  * the master switch on is not given back for an evaluation that has it off ({@link ClosureMemo.Entry}); the seed 13000052 of OWL Full, whose cut had the copies of the groups of the schema counted by
  * the runs, is in the fixed point of the whole world and has what Jena gives in every run.
  */

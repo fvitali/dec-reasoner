@@ -66,7 +66,7 @@ final class SlicedRounds {
 	/** The pool for the runs of the slices: the unbounded one as it always was, or, with a limit to the size of the slices, one of a fixed number of threads. */
 	private static ExecutorService pool(int slices) {
 		int threads = Math.max(1, Integer.getInteger("dec.opt.slicing.threads", Runtime.getRuntime().availableProcessors()));
-		// hundreds of small slices (a limit to the size, or the stable packing of E08-T149a) are run by as many threads as the processors; a few slices, all at once, as they always were
+		// hundreds of small slices (a limit to the size, or the stable packing) are run by as many threads as the processors; a few slices, all at once, as they always were
 		if (Integer.getInteger(Slicing.MAX_SLICE_PROPERTY, 0) <= 0 && slices <= Math.max(threads, Math.max(2, Runtime.getRuntime().availableProcessors()))) {
 			return POOL;
 		}
@@ -344,7 +344,7 @@ final class SlicedRounds {
 
 	/**
 	 * Takes out of the groups of a slice every one that is a copy of a group of the schema's own (one of the same shape). How many copies a slice has varies from run to run (OWL Full of Jena
-	 * is not repeatable, E08-T065a: the slice has two to four of a shape where the run of the schema alone has two or three), so the ones taken out are the ones the slice has, not as many as the
+	 * is not repeatable: the slice has two to four of a shape where the run of the schema alone has two or three), so the ones taken out are the ones the slice has, not as many as the
 	 * schema's own run has: the answer has the groups of the schema's run, which the slices only repeat, and nothing more of their shape.
 	 */
 	private void giveUpCopy(List<Triple> own, List<List<Triple>> groups) {

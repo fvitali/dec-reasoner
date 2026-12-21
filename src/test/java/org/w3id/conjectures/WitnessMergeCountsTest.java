@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * WitnessMergeCountsTest.java - how many groups of the paintings the merge of E08-T125a puts together (counts, no times).
+ * WitnessMergeCountsTest.java - how many groups of the paintings the merge puts together (counts, no times).
  */
 package org.w3id.conjectures;
 
@@ -98,7 +98,7 @@ class WitnessMergeCountsTest {
 				+ " (" + mergedGroups + " groups), biggest unit " + biggest + " statements in " + biggestGroups + " groups, rounds " + outcome.rounds() + ", merges by individual " + outcome.byIndividual() + " by class "
 				+ outcome.byClass() + ", by schema witness " + outcome.bySchemaWitness() + ", closures " + outcome.analysed() + ", witnesses seen " + outcome.witnesses() + ", seconds " + (System.nanoTime() - started) / 1_000_000_000L);
 			reasons.forEach((reason, n) -> System.out.println("MERGECOUNT   " + n + " x " + reason));
-			// the closure with one run: the groups and the biggest group of the plan, with the merge and with the criterion of E08-T105a alone
+			// the closure with one run: the groups and the biggest group of the plan, with the merge and with the earlier criterion alone
 			System.setProperty(Slicing.PROPERTY, "true");
 			String was = Slicing.witnesses;
 			try {

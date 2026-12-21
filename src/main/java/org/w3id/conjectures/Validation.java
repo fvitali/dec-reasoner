@@ -22,7 +22,7 @@ import org.apache.jena.shacl.validation.Severity;
 
 /**
  * The SHACL validation of a dataset, after the inference and whatever backend produced it. It does not infer: SHACL here only
- * validates (decision of 2026-11-26, "SHACL è separato dall'inferenza"). The shapes declare the world closed for the
+ * validates (decision of 2026-11-26, "SHACL is separate from inference"). The shapes declare the world closed for the
  * properties they constrain, so a missing value is a violation.
  *
  * <p>What a world is validated against follows the permeation (E06): the shapes of the file ({@code dec:shapesFile}) are global

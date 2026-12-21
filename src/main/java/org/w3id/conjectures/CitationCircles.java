@@ -24,7 +24,7 @@ import org.apache.jena.graph.Triple;
 import org.w3id.conjectures.Citations.Citation;
 
 /**
- * The model of the citations between worlds and the circles found on it (decision PM-60-1, docs/architettura.md, voce Circoli). The model has one
+ * The model of the citations between worlds and the circles found on it (docs/architettura.md, the entry on the circles). The model has one
  * node for each named graph and for each form a world without a name is cited with under an owner, and an arc from a node to every world its
  * content cites, declared or received by permeation. The circles are the strongly connected components of more than one node and the nodes that
  * cite themselves; the registry asks, for a world, which group it belongs to ({@link #groupOf}) and builds a circular counterpart where a citation

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * RealityBaseTest.java - a world that receives the reality is validated as the reality (validated once) and what it adds (C3 of E09-T141): the same verdict as the validation of the whole graph, with the switch on and off.
+ * RealityBaseTest.java - a world that receives the reality is validated as the reality (validated once) and what it adds (C3): the same verdict as the validation of the whole graph, with the switch on and off.
  */
 package org.w3id.conjectures;
 

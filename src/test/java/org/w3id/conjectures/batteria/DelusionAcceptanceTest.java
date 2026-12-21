@@ -261,7 +261,7 @@ class DelusionAcceptanceTest {
 	/**
 	 * A delusion declared on a nested world and contradicted by the container makes the container inconsistent, not the reality. The declaration is written
 	 * in the container, with the name of the graph: the type of a world is local to the context that cites it, and the name of a counterpart is never written
-	 * (contratto-api.md, "Tipo diretto di un mondo" and "Controparti annidate").
+	 * (contratto-api.md, "Direct type of a world" and "Nested counterparts").
 	 */
 	@Test
 	void a5_aDeclaredNestedDelusionContradictedByTheContainerMakesTheContainerInconsistent() {

@@ -21,8 +21,8 @@ import org.apache.jena.graph.Triple;
 
 /**
  * Tells, for the worlds of one evaluation, which SHACL shapes they have or receive and whether they hold or receive
- * OWL fragments (decision of 2026-11-26, "forme SHACL e frammenti OWL dentro i mondi"). The shapes written in the data
- * are content like any other and follow the permeation of the world they are written in (E06, PM-6-212-1/2/3): written in a world
+ * OWL fragments (decision of 2026-11-26, "SHACL shapes and OWL fragments inside the worlds"). The shapes written in the data
+ * are content like any other and follow the permeation of the world they are written in: written in a world
  * they hold for that world; written in the default graph they hold for the reality and for the worlds that receive it; written in a shared
  * world they hold for every world that receives shared. So the shapes of a world are read from its closure ({@link DecWorld#core()}), which
  * already holds what it receives.
@@ -39,7 +39,7 @@ import org.apache.jena.graph.Triple;
  * namespace. A world has OWL fragments if it declares one, or if a world it receives from, at any distance, does.
  *
  * <p>State: the answers computed so far; one instance per evaluation, created by {@link Evaluation}
- * after the permeation. Realises the decision "forme SHACL e frammenti OWL dentro i mondi" of docs/architettura.md.
+ * after the permeation. Realises the decision "SHACL shapes and OWL fragments inside the worlds" of docs/architettura.md.
  */
 final class WorldFragments {
 	private final boolean anyShapes;

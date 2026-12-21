@@ -47,7 +47,7 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * rest (a base reasoner with {@code :says rdfs:subPropertyOf :asserts} gives {@code :a :asserts << :b :p :c >>} from
  * {@code :a :says << :b :p :c >>}), as in a plain Fuseki.
  *
- * <p>What a world gives to the worlds that receive it is what it starts from, written and received, not its closure (decision of the user of 2026-12-05, PM-7-389-1: a received
+ * <p>What a world gives to the worlds that receive it is what it starts from, written and received, not its closure (decision of the user of 2026-12-05: a received
  * statement gives what it would give if it were written, the permeation first and then the inference): the receiver reasons once on all of it, so nothing the backend produces
  * (its own vocabulary, a blank node it invented) is handed on, and a statement with a subject in the RDF, RDFS, OWL or XSD namespace that someone wrote passes like any other. What
  * the receiver keeps apart when it writes it, it keeps apart when it receives it ({@link ReceivedStatements}). The worlds closed under an identity or a classic reification still give
@@ -57,8 +57,8 @@ import org.apache.jena.sparql.graph.GraphFactory;
  * context is {@link ContextIdentity}, and the key that lets occurrences with the same input share a result is {@link SharedInput}; this class decides when a world is computed and from what.
  *
  * <p>State: the backend reasoner, the declarations and the deadline (the per-world state lives in {@link DecWorld}). Called once per evaluation by
- * {@link Evaluation}; {@link WorldControls} reuses {@link #isKeptApart}. Realises "permeazione per
- * contesto" with the matrix of {@link DecUtils} and the decision on the fixed point.
+ * {@link Evaluation}; {@link WorldControls} reuses {@link #isKeptApart}. Realises "permeation per
+ * context" with the matrix of {@link DecUtils} and the decision on the fixed point.
  */
 final class Permeation {
 	/**
@@ -529,8 +529,7 @@ final class Permeation {
 	}
 
 	/**
-	 * Tells a world which layers of its core are the closed reality, that it reads by reference with every other world that receives the reality, and which are its own (E09-T062,
-	 * {@link DecWorld#base()}, {@link DecWorld#delta()}): when the core is made of the layers of the core of the reality, among others, the reality's core is the base and the other layers are the
+	 * Tells a world which layers of its core are the closed reality, that it reads by reference with every other world that receives the reality, and which are its own ({@link DecWorld#base()}, {@link DecWorld#delta()}): when the core is made of the layers of the core of the reality, among others, the reality's core is the base and the other layers are the
 	 * delta. Nothing is read, only compared by reference. A world that is not made so (it writes schema, it does not receive the reality, its content was copied) has no base.
 	 */
 	private void tellLayers(DecWorld world, Graph extras) {

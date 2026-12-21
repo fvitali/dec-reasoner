@@ -47,7 +47,7 @@ import org.apache.jena.graph.Triple;
  * which lives as long as the evaluation. Used by {@link SlicedRounds}.
  */
 final class SliceMemo {
-	/** The system property of the memory of the slices: {@code true} (default), {@code false} (no memory, no stable packing: as before E08-T149a), {@code verify}. Read at each evaluation. */
+	/** The system property of the memory of the slices: {@code true} (default), {@code false} (no memory, no stable packing: as before), {@code verify}. Read at each evaluation. */
 	static final String PROPERTY = "dec.opt.sliceMemo";
 	/**
 	 * The system property with the most statements that the memory keeps (the answers and the contents of the keys that are kept; default {@value #DEFAULT_LIMIT}); beyond it the runs are made and not kept, and the

@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
  * of {@code reasoner/ARCHITETTURA.md}: the levels below the root are indexed (rule N1); a circular counterpart, which holds only what it declares, is a clean world if it is valid with the schema of
  * its level and has no result of its own with the shapes (rules C1 and C2), and is listed with every world if it is not; two worlds that have the same statements of their own at a node, or one has
  * all that the other has, are not paired there (rule S1); a world that holds the reality through a donor (a dependency) is paired with the worlds that say something else at a node where it holds the
- * reality's statement (the counterexample of E09-T073: the second case below).
+ * reality's statement (the counterexample: the second case below).
  */
 class WorldIndexNestedDifferentialTest {
 	static {
@@ -218,7 +218,7 @@ class WorldIndexNestedDifferentialTest {
 		cases(shapes -> new Config(shapes, true, false, false, true, true, false), 2);
 	}
 
-	/** The counterexample of E09-T073: a world that holds the reality through the world it accepts, and a belief that says something else than the reality at a node: they are paired, as today. */
+	/** The counterexample: a world that holds the reality through the world it accepts, and a belief that says something else than the reality at a node: they are paired, as today. */
 	@Test
 	void aWorldThatHoldsTheRealityIsPairedWithABeliefThatContradictsIt() {
 		for (String reasoner : List.of("rdfs", "mini")) {

@@ -41,7 +41,7 @@ class SharedBaseConfirmIndependentTest {
 
 	private String witnessesBefore;
 
-	/** These tests say what the refusal of the witnesses does: the default is certify since E08-T125a (sixth part). */
+	/** These tests say what the refusal of the witnesses does: the default is certify. */
 	@org.junit.jupiter.api.BeforeEach
 	void refuseTheWitnesses() {
 		witnessesBefore = Slicing.witnesses;

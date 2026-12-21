@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * IsoKeysTest.java - the keys of content up to the names of the blank nodes (C2 of E09-T141): what they share, what they never share, and the same answers with the switch on and off.
+ * IsoKeysTest.java - the keys of content up to the names of the blank nodes (C2): what they share, what they never share, and the same answers with the switch on and off.
  */
 package org.w3id.conjectures;
 

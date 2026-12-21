@@ -120,7 +120,7 @@ class PairCutDifferentialTest {
 			hub(true, t(":partOf a owl:TransitiveProperty") + t(":partOf a owl:FunctionalProperty") + t(":b owl:differentFrom :z"), t(":a :partOf :b"), t(":b :partOf :c"), t(":a :partOf :z")));
 		cases.put("two disjoint classes that only a subclass relation joins",
 			hub(true, disjoint + t(":Eel rdfs:subClassOf :Fish"), t(":Leo a :Bird"), t(":Leo a :Eel"), t(":Mona :by :Leo")));
-		// the cases of the check of E08-T012b: terms of the vocabularies used as individuals, as objects and as subjects of schema, and written reflexive statements
+		// the cases of the check: terms of the vocabularies used as individuals, as objects and as subjects of schema, and written reflexive statements
 		cases.put("a reflexive identity and a reflexive difference", hub(true, "", t(":b owl:sameAs :b"), t(":b owl:differentFrom :b")));
 		cases.put("a reflexive subclass against a disjointness", hub(true, t(":Z owl:disjointWith :Y"), t(":Z rdfs:subClassOf :Z") + t(":a a :Z"), t(":a a :Y")));
 		cases.put("schema about a property of the vocabulary", hub(true, t(":Z owl:disjointWith :Y"), t("rdfs:subClassOf rdfs:domain :Z"), t(":A rdfs:subClassOf :B") + t(":A a :Y")));

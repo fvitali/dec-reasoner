@@ -46,7 +46,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.w3id.conjectures.DecDataset;
 
 /**
- * Guarantee "nessuna differenza da Fuseki senza dec" (user, PM-68-26, realised on 2026-11-27): when no statement
+ * Guarantee "no difference from Fuseki without dec" (user, realised on 2026-11-27): when no statement
  * has a term in the DEC namespace, the dataset is a Fuseki with the same reasoner as an inference model on the default
  * graph and the named graphs as they are. The reference here is Jena itself: a general dataset whose default model is
  * {@code ModelFactory.createInfModel(reasoner, default graph)} and whose named graphs are the stored ones. Zero

@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: MIT
- * IdentityReduceProbeTest.java - ten worlds made by hand against the reduction of the identities, from the independent review of E08-T130a (W1-W10), for Micro, Mini and Full, raw and closed.
+ * IdentityReduceProbeTest.java - ten worlds made by hand against the reduction of the identities, from the independent review (W1-W10), for Micro, Mini and Full, raw and closed.
  */
 package org.w3id.conjectures;
 

@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The witness of a data node {@code x} ({@code some1b}, {@code min1b} of OWL Full) is a node that no statement of the data has: the ties do not see it, and what the data of {@code x} give it reaches the
- * other groups through the constants of the schema. The worlds here are the ones that the criterion of E08-T105a ({@code witnesses=fine}) lets through and that
+ * other groups through the constants of the schema. The worlds here are the ones that the criterion ({@code witnesses=fine}) lets through and that
  * lose a statement of the closure, and the default ({@code refuse}) does not cut them. Each is a data node with two classes, and a node of another group.
  */
 class SlicingWitnessRefusalTest {
@@ -43,7 +43,7 @@ class SlicingWitnessRefusalTest {
 
 	private static final String W01 = SOME + ALL_C + BC + ENUMERATION + ":m a :B .\n:x a :K , :K1 .\n";
 	private static final String W03 = MIN + ALL_C + BC + ENUMERATION + ":m a :B .\n:x a :K , :K1 .\n";
-	/** No constant in the witness of the prototype of {@code K}: the criterion of E08-T105a does not see the enumeration that only the data of {@code x} give to the witness. */
+	/** No constant in the witness of the prototype of {@code K}: the criterion does not see the enumeration that only the data of {@code x} give to the witness. */
 	private static final String DATA_CONDITIONAL = SOME + ALL_C + ALL_E2 + BC + ":m2 a :B .\n:x a :K , :K1 , :K2 .\n";
 	/** The witness has the class {@code C} by the data of {@code x}, and the rule of disjoint classes gives it a difference with every node {@code B} of any group: no instance of {@code C} among the data. */
 	private static final String DIFFERENCES = SOME + ALL_C + BC + ":y a :B .\n:x a :K , :K1 .\n";
@@ -143,8 +143,8 @@ class SlicingWitnessRefusalTest {
 	}
 
 	/**
-	 * validation: with {@code witnesses=fine} the cut says "valid" where Jena says "not valid" (W01, W03: E08-T121a; the data-conditional one, where the criterion of E08-T105a sees no constant in the witness of the
-	 * schema alone: a hole that is not the one of E08-T121a). The test says what the refusal is for: if it fails, the refusal may be narrower.
+	 * validation: with {@code witnesses=fine} the cut says "valid" where Jena says "not valid" (W01, W03; the data-conditional one, where the criterion sees no constant in the witness of the
+	 * schema alone: a hole that is not the earlier one). The test says what the refusal is for: if it fails, the refusal may be narrower.
 	 */
 	@Test
 	void withFineTheValidationSaysValidWhereJenaDoesNot() {

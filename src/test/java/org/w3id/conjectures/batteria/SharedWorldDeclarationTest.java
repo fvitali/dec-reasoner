@@ -69,7 +69,7 @@ class SharedWorldDeclarationTest {
 		assertFalse(belief.inRoot(":Mammal rdfs:subClassOf :Animal"));
 	}
 
-	/** A class that the schema makes a subclass of {@code dec:sharedWorld} gives nothing to its members (E03-T020a before): the axiom is ignored and the world is not shared. */
+	/** A class that the schema makes a subclass of {@code dec:sharedWorld} gives nothing to its members (as before): the axiom is ignored and the world is not shared. */
 	@ParameterizedTest
 	@EnumSource(value = Profile.class, names = { "IR", "IO" })
 	void aSharedWorldDeclaredByAnAxiomOfTheSchemaWithADecTermIsNotShared(Profile profile) {
